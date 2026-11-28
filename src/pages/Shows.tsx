@@ -95,6 +95,7 @@ function Shows({
   const [shows, setShows] = useState<Show[]>([]);
   const [showsLoading, setShowsLoading] = useState(true);
   const [showsError, setShowsError] = useState("");
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   const [modalOpen, setModalOpen] =
     useState(false);
@@ -112,10 +113,9 @@ function Shows({
   
     async function loadShowsFromApi() {
       try {
-        setShowsLoading(true);
-        setShowsError("");
-  
         const data = await showsApi.list(controller.signal);
+
+        if (controller.signal.aborted) return;
 
         if (!Array.isArray(data)) {
           throw new Error("Resposta inválida da API.");
@@ -142,7 +142,14 @@ function Shows({
     loadShowsFromApi();
   
     return () => controller.abort();
-  }, []);
+  }, [loadAttempt]);
+
+  function retryLoadingShows() {
+    setShowsLoading(true);
+    setShowsError("");
+    setLoadAttempt((attempt) => attempt + 1);
+  }
+
   function openNewShow() {
     setEditingId(null);
 
@@ -428,11 +435,16 @@ function Shows({
   <p role="status">Carregando shows...</p>
 )}
 
-{showsError && (
-  <p role="alert" style={{ color: "#ef4444" }}>
-    {showsError}
-  </p>
-)}
+      {showsError && (
+        <div>
+          <p role="alert" style={{ color: "#ef4444" }}>
+            {showsError}
+          </p>
+          <button type="button" className="secondary-button" onClick={retryLoadingShows}>
+            Tentar novamente
+          </button>
+        </div>
+      )}
 
       <section className="shows-list">
 

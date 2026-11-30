@@ -87,7 +87,7 @@ useEffect(() => {
           </p>
         </div>
 
-        <button className="primary-button">
+        <button type="button" className="primary-button">
           + Novo Show
         </button>
       </header>
@@ -184,11 +184,11 @@ useEffect(() => {
           </div>
 
           <div className="show-actions">
-            <button className="primary-button">
+            <button type="button" className="primary-button">
               Abrir Show
             </button>
 
-            <button className="secondary-button">
+            <button type="button" className="secondary-button">
               Modo Palco
             </button>
           </div>

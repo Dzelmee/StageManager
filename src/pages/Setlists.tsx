@@ -643,6 +643,7 @@ function Setlists({
         </div>
 
         <button
+          type="button"
           className="secondary-button"
           onClick={
             clearSetlist
@@ -872,6 +873,7 @@ function Setlists({
                   </div>
 
                   <button
+                    type="button"
                     className="add-setlist-button"
                     title="Adicionar ao setlist"
                     onClick={() =>
@@ -987,6 +989,7 @@ function Setlists({
                   <div className="setlist-actions">
 
                     <button
+                      type="button"
                       title="Mover para cima"
                       disabled={
                         index === 0
@@ -1004,6 +1007,7 @@ function Setlists({
                     </button>
 
                     <button
+                      type="button"
                       title="Mover para baixo"
                       disabled={
                         index ===
@@ -1023,6 +1027,7 @@ function Setlists({
                     </button>
 
                     <button
+                      type="button"
                       className="remove"
                       title="Remover"
                       onClick={() =>

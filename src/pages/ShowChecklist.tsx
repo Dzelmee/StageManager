@@ -274,6 +274,7 @@ function ShowChecklistContent({
         </h1>
 
         <button
+          type="button"
           className="secondary-button"
           onClick={onBack}
         >
@@ -293,6 +294,7 @@ function ShowChecklistContent({
         <div>
 
           <button
+            type="button"
             className="checklist-back"
             onClick={onBack}
           >
@@ -317,6 +319,7 @@ function ShowChecklistContent({
         <div className="checklist-header-actions">
 
           <button
+            type="button"
             className="secondary-button"
             onClick={resetChecklist}
           >
@@ -325,6 +328,7 @@ function ShowChecklistContent({
           </button>
 
           <button
+            type="button"
             className="primary-button"
             onClick={markAll}
           >
@@ -493,6 +497,7 @@ function ShowChecklistContent({
 
                       return (
                         <button
+                          type="button"
                           key={item.id}
                           className={`checklist-item ${
                             checked

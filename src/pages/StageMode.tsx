@@ -401,6 +401,7 @@ function StageMode() {
 
               return (
                 <button
+                  type="button"
                   key={show.id}
                   className="stage-show-card"
                   onClick={() => selectShow(show.id)}
@@ -528,6 +529,7 @@ function StageMode() {
       <div className="stage-empty-screen">
 
         <button
+          type="button"
           className="stage-back-button"
           onClick={backToShows}
         >
@@ -575,6 +577,7 @@ function StageMode() {
       <header className="stage-topbar">
 
         <button
+          type="button"
           className="stage-back-button"
           onClick={backToShows}
         >
@@ -600,6 +603,7 @@ function StageMode() {
         <div className="stage-top-actions">
 
           <button
+            type="button"
             title="Reiniciar setlist"
             aria-label="Reiniciar setlist"
             onClick={
@@ -612,6 +616,7 @@ function StageMode() {
           </button>
 
           <button
+            type="button"
             title="Tela cheia"
             aria-label="Alternar tela cheia"
             onClick={
@@ -825,6 +830,7 @@ function StageMode() {
       <footer className="stage-controls">
 
         <button
+          type="button"
           onClick={
             previous
           }
@@ -848,6 +854,7 @@ function StageMode() {
         </div>
 
         <button
+          type="button"
           className="stage-next-button"
           onClick={
             next

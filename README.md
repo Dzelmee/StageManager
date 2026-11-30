@@ -87,6 +87,58 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 Sem SMTP configurado, os links de confirmação de e-mail e redefinição de senha
 são impressos no console da API em ambiente de desenvolvimento.
 
+## Rotas da API
+
+Todas ficam em `http://localhost:3333`. As rotas de `/api/auth` ficam antes do
+guarda de sessão (as de `/me` e `/logout-all` exigem login); o resto de `/api`
+exige sessão válida.
+
+### Públicas
+
+| Método | Rota          | O que faz             |
+| ------ | ------------- | --------------------- |
+| GET    | `/`           | Status da API         |
+| GET    | `/api/health` | Health check          |
+
+### Autenticação (`/api/auth`)
+
+| Método | Rota                | O que faz                                   |
+| ------ | ------------------- | ------------------------------------------- |
+| GET    | `/providers`        | Lista os logins sociais configurados        |
+| POST   | `/register`         | Cria a conta e o workspace da banda         |
+| POST   | `/login`            | Abre a sessão                               |
+| POST   | `/logout`           | Encerra a sessão atual                      |
+| POST   | `/logout-all`       | Encerra todas as sessões                    |
+| GET    | `/me`               | Dados da conta logada                       |
+| PUT    | `/me`               | Atualiza o perfil                           |
+| DELETE | `/me`               | Exclui a conta (LGPD)                       |
+| POST   | `/me/password`      | Troca a senha e derruba as outras sessões   |
+| GET    | `/me/sessions`      | Lista as sessões ativas                     |
+| DELETE | `/me/sessions/:id`  | Encerra uma sessão específica               |
+| GET    | `/me/export`        | Exporta os dados da conta (LGPD)            |
+| GET    | `/verify-email`     | Confirma o e-mail pelo link enviado         |
+| POST   | `/forgot-password`  | Envia o link de redefinição de senha        |
+| POST   | `/reset-password`   | Define a nova senha                         |
+
+### Banda, repertório, setlists e shows
+
+| Método | Rota                               | O que faz                          |
+| ------ | ---------------------------------- | ---------------------------------- |
+| GET    | `/api/bands`                       | Lista as bandas da conta           |
+| GET    | `/api/songs`                       | Lista o repertório                 |
+| POST   | `/api/songs`                       | Cadastra uma música                |
+| PUT    | `/api/songs/:id`                   | Edita uma música                   |
+| DELETE | `/api/songs/:id`                   | Remove uma música                  |
+| GET    | `/api/setlists`                    | Lista as setlists                  |
+| POST   | `/api/setlists`                    | Cria uma setlist                   |
+| POST   | `/api/setlists/:id/songs`          | Adiciona uma música à setlist      |
+| DELETE | `/api/setlists/:id/songs/:itemId`  | Tira uma música da setlist         |
+| PUT    | `/api/setlists/:id/reorder`        | Reordena as músicas                |
+| GET    | `/api/setlists/:id/duration`       | Duração total da setlist           |
+| GET    | `/api/shows`                       | Lista os shows                     |
+| POST   | `/api/shows`                       | Cria um show                       |
+| PUT    | `/api/shows/:id`                   | Edita um show                      |
+
 ## Autenticação e segurança
 
 - Cadastro exige aceite dos Termos de Uso e da Política de Privacidade

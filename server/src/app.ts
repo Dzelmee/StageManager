@@ -8,6 +8,8 @@ import authRouter from "./routes/auth";
 
 const app = express();
 
+const SONG_STATUSES = ["Pronta", "Ensaiando", "Nova", "Pausada"];
+
 // Atrás do proxy/túnel (Cloudflare, Render, etc.) o IP real vem em
 // X-Forwarded-For. `1` confia apenas no primeiro proxy.
 app.set("trust proxy", 1);
@@ -97,13 +99,21 @@ app.get("/api/bands", async (request, response) => {
 app.post("/api/songs", async (request, response) => {
   try {
     const bandId = request.auth!.bandId;
-    const { title, artist, bpm, key, tuning, duration } =
+    const { title, artist, bpm, key, tuning, duration, status } =
       request.body ?? {};
 
     if (typeof title !== "string" || !title.trim()) {
       response.status(400).json({
         error: "O título da música é obrigatório.",
       });
+      return;
+    }
+
+    if (
+      status !== undefined &&
+      (typeof status !== "string" || !SONG_STATUSES.includes(status))
+    ) {
+      response.status(400).json({ error: "Status inválido." });
       return;
     }
 
@@ -115,6 +125,7 @@ app.post("/api/songs", async (request, response) => {
         key: key ?? null,
         tuning: tuning ?? null,
         duration: duration ?? null,
+        ...(status !== undefined ? { status } : {}),
         bandId,
       },
     });
@@ -214,7 +225,7 @@ app.put("/api/songs/:id", async (request, response) => {
     if (status !== undefined) {
       if (
         typeof status !== "string" ||
-        !["Pronta", "Ensaiando", "Nova", "Pausada"].includes(status)
+        !SONG_STATUSES.includes(status)
       ) {
         response.status(400).json({ error: "Status inválido." });
         return;

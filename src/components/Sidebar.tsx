@@ -45,6 +45,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
 
       <nav className="menu">
         <button
+          type="button"
           className={
             page === "dashboard" ? "menu-item active" : "menu-item"
           }
@@ -55,6 +56,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
         </button>
 
         <button
+          type="button"
           className={
             page === "shows" ? "menu-item active" : "menu-item"
           }
@@ -65,6 +67,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
         </button>
 
         <button
+          type="button"
           className={
             page === "setlists" ? "menu-item active" : "menu-item"
           }
@@ -75,6 +78,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
         </button>
 
         <button
+          type="button"
           className={
             page === "repertoire" ? "menu-item active" : "menu-item"
           }
@@ -85,6 +89,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
         </button>
 
         <button
+          type="button"
           className={
             page === "members" ? "menu-item active" : "menu-item"
           }
@@ -95,6 +100,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
         </button>
 
         <button
+          type="button"
           className={
             page === "equipment" ? "menu-item active" : "menu-item"
           }
@@ -105,6 +111,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
         </button>
 
         <button
+          type="button"
           className={
             page === "files" ? "menu-item active" : "menu-item"
           }
@@ -116,6 +123,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
       </nav>
 
       <button
+        type="button"
         className="stage-mode-button"
         onClick={() => setPage("stage")}
       >

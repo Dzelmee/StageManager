@@ -839,10 +839,10 @@ app.post("/api/shows", async (request, response) => {
     if (
       duration !== undefined &&
       duration !== null &&
-      (!Number.isInteger(duration) || duration < 0)
+      (!Number.isInteger(duration) || duration <= 0)
     ) {
       response.status(400).json({
-        error: "A duração deve ser um inteiro não negativo.",
+        error: "A duração deve ser um inteiro positivo.",
       });
       return;
     }

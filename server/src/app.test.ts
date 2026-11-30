@@ -276,6 +276,40 @@ describe("autenticação", () => {
   });
 });
 
+describe("POST /api/songs", () => {
+  it("salva o status enviado no cadastro", async () => {
+    const { cookie } = await registerAccount();
+
+    const song = await api<{ status: string }>(
+      "/api/songs",
+      {
+        method: "POST",
+        body: JSON.stringify({ title: "Nova no ensaio", status: "Ensaiando" }),
+      },
+      cookie
+    );
+
+    assert.equal(song.status, 201);
+    assert.equal(song.body.status, "Ensaiando");
+  });
+
+  it("responde 400 quando bpm não é número", async () => {
+    const { cookie } = await registerAccount();
+
+    const song = await api<{ error: string }>(
+      "/api/songs",
+      {
+        method: "POST",
+        body: JSON.stringify({ title: "BPM errado", bpm: "120" }),
+      },
+      cookie
+    );
+
+    assert.equal(song.status, 400);
+    assert.equal(song.body.error, "bpm deve ser um inteiro não negativo.");
+  });
+});
+
 describe("POST /api/setlists/:id/songs", () => {
   it("recusa a mesma música duas vezes na mesma setlist", async () => {
     const { cookie, user } = await registerAccount();

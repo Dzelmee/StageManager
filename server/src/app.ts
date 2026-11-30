@@ -117,6 +117,27 @@ app.post("/api/songs", async (request, response) => {
       return;
     }
 
+    // Mesmas regras do PUT: tipo errado vira 400, não erro do Prisma.
+    for (const [field, value] of Object.entries({ artist, key, tuning })) {
+      if (value !== undefined && value !== null && typeof value !== "string") {
+        response.status(400).json({ error: `${field} deve ser um texto.` });
+        return;
+      }
+    }
+
+    for (const [field, value] of Object.entries({ bpm, duration })) {
+      if (
+        value !== undefined &&
+        value !== null &&
+        (!Number.isInteger(value) || value < 0)
+      ) {
+        response.status(400).json({
+          error: `${field} deve ser um inteiro não negativo.`,
+        });
+        return;
+      }
+    }
+
     const song = await prisma.song.create({
       data: {
         title: title.trim(),

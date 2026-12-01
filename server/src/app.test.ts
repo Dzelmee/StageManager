@@ -308,6 +308,33 @@ describe("POST /api/songs", () => {
     assert.equal(song.status, 400);
     assert.equal(song.body.error, "bpm deve ser um inteiro não negativo.");
   });
+
+  it("remove espaços extras e grava texto vazio como null", async () => {
+    const { cookie } = await registerAccount();
+
+    const song = await api<{
+      artist: string | null;
+      key: string | null;
+      tuning: string | null;
+    }>(
+      "/api/songs",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          title: "Com espaços",
+          artist: "  Banda X  ",
+          key: "   ",
+          tuning: " Drop D ",
+        }),
+      },
+      cookie
+    );
+
+    assert.equal(song.status, 201);
+    assert.equal(song.body.artist, "Banda X");
+    assert.equal(song.body.key, null);
+    assert.equal(song.body.tuning, "Drop D");
+  });
 });
 
 describe("POST /api/setlists/:id/songs", () => {

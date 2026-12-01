@@ -75,7 +75,6 @@ useEffect(() => {
           : "Conectando ao servidor..."}
     </div>
 
-    <header className="page-header"></header>
       <header className="page-header">
         <div>
           <span className="eyebrow">VISÃO GERAL</span>

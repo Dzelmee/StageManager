@@ -23,17 +23,33 @@ async function request<T>(
 ): Promise<T> {
   const hasBody = options.body !== undefined;
 
-  const response = await fetch(`${API_URL}${path}`, {
-    method: options.method ?? "GET",
-    headers: hasBody
-      ? { "Content-Type": "application/json" }
-      : undefined,
-    body: hasBody ? JSON.stringify(options.body) : undefined,
-    // A sessão vive em cookie HttpOnly: o navegador só o envia
-    // quando pedimos credenciais explicitamente.
-    credentials: "include",
-    signal: options.signal,
-  });
+  let response: Response;
+
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      method: options.method ?? "GET",
+      headers: hasBody
+        ? { "Content-Type": "application/json" }
+        : undefined,
+      body: hasBody ? JSON.stringify(options.body) : undefined,
+      // A sessão vive em cookie HttpOnly: o navegador só o envia
+      // quando pedimos credenciais explicitamente.
+      credentials: "include",
+      signal: options.signal,
+    });
+  } catch (error) {
+    // Cancelamento é intencional: quem chamou decide o que fazer.
+    if (error instanceof DOMException && error.name === "AbortError") {
+      throw error;
+    }
+
+    // Sem isso a tela mostraria "Failed to fetch" quando a API
+    // está fora do ar ou a conexão caiu.
+    throw new ApiError(
+      0,
+      "Não foi possível conectar ao servidor. Verifique sua conexão."
+    );
+  }
 
   if (!response.ok) {
     const payload = (await response

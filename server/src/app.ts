@@ -10,6 +10,12 @@ const app = express();
 
 const SONG_STATUSES = ["Pronta", "Ensaiando", "Nova", "Pausada"];
 
+// Texto opcional: tira espaços das pontas e grava vazio como null,
+// para " " não aparecer como artista/tom/afinação preenchidos.
+function optionalText(value: string | null | undefined) {
+  return value?.trim() || null;
+}
+
 // Atrás do proxy/túnel (Cloudflare, Render, etc.) o IP real vem em
 // X-Forwarded-For. `1` confia apenas no primeiro proxy.
 app.set("trust proxy", 1);
@@ -141,10 +147,10 @@ app.post("/api/songs", async (request, response) => {
     const song = await prisma.song.create({
       data: {
         title: title.trim(),
-        artist: artist ?? null,
+        artist: optionalText(artist),
         bpm: bpm ?? null,
-        key: key ?? null,
-        tuning: tuning ?? null,
+        key: optionalText(key),
+        tuning: optionalText(tuning),
         duration: duration ?? null,
         ...(status !== undefined ? { status } : {}),
         bandId,
@@ -221,7 +227,7 @@ app.put("/api/songs/:id", async (request, response) => {
           });
           return;
         }
-        Object.assign(data, { [field]: value });
+        Object.assign(data, { [field]: optionalText(value) });
       }
     }
 

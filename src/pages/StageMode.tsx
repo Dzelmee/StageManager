@@ -81,10 +81,15 @@ function loadShowSetlist(
 function durationToSeconds(
   duration: string
 ) {
+  const parts = duration.split(":");
+
+  // sem o ":" o segundo valor viria undefined e a soma daria NaN
+  if (parts.length !== 2) {
+    return 0;
+  }
+
   const [minutes, seconds] =
-    duration
-      .split(":")
-      .map(Number);
+    parts.map(Number);
 
   if (
     Number.isNaN(minutes) ||

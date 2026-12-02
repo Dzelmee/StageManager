@@ -704,6 +704,7 @@ function Shows({
               <button
                 type="button"
                 className="close-button"
+                aria-label="Fechar formulário"
                 disabled={saving}
                 onClick={
                   dismissModal

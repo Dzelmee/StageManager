@@ -1126,6 +1126,7 @@ useEffect(() => {
                 type="button"
 
                 className="close-button"
+                aria-label="Fechar formulário"
 
                 onClick={
 

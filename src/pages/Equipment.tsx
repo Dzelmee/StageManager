@@ -452,6 +452,7 @@ function Equipment() {
               <button
                 type="button"
                 className="close-button"
+                aria-label="Fechar formulário"
                 onClick={closeModal}
               >
                 <X size={20} />

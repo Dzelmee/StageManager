@@ -121,8 +121,9 @@ function Equipment() {
 
     const quantity = Number(form.quantity);
 
+    // quantidade é contagem de unidades, então só aceita inteiros
     if (
-      Number.isNaN(quantity) ||
+      !Number.isInteger(quantity) ||
       quantity < 1
     ) {
       return;
@@ -525,6 +526,7 @@ function Equipment() {
                     id="equipment-quantity"
                     type="number"
                     min="1"
+                    step="1"
                     value={form.quantity}
                     onChange={(event) =>
                       setForm({

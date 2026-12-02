@@ -75,6 +75,33 @@ function Equipment() {
       saveEquipment(equipment);
     }, [equipment]);
 
+  useEffect(() => {
+    if (!modalOpen && deleteId === null) {
+      return;
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") {
+        return;
+      }
+
+      if (deleteId !== null) {
+        setDeleteId(null);
+        return;
+      }
+
+      setModalOpen(false);
+      setEditingId(null);
+      setForm(emptyForm);
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [modalOpen, deleteId]);
+
   function openNewEquipment() {
     setEditingId(null);
     setForm(emptyForm);
@@ -425,6 +452,8 @@ function Equipment() {
 
           <div
             className="modal"
+            role="dialog"
+            aria-modal="true"
             onMouseDown={(event) =>
               event.stopPropagation()
             }
@@ -678,6 +707,8 @@ function Equipment() {
 
           <div
             className="delete-modal"
+            role="alertdialog"
+            aria-modal="true"
             onMouseDown={(event) =>
               event.stopPropagation()
             }

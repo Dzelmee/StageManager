@@ -618,8 +618,11 @@ function Members() {
             </h2>
 
             <p>
-              O integrante será removido
-              da banda.
+              {members.find(
+                (member) =>
+                  member.id === deleteId
+              )?.name ?? "O integrante"}{" "}
+              será removido da banda.
             </p>
 
             <div className="delete-actions">

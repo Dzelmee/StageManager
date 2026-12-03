@@ -211,6 +211,18 @@ describe("GET /api/health", () => {
   });
 });
 
+describe("corpo inválido", () => {
+  it("responde 400 em JSON quando o corpo não é JSON válido", async () => {
+    const response = await api<{ error: string }>("/api/auth/login", {
+      method: "POST",
+      body: "{ email: ",
+    });
+
+    assert.equal(response.status, 400);
+    assert.equal(response.body.error, "JSON inválido no corpo da requisição.");
+  });
+});
+
 describe("autenticação", () => {
   it("bloqueia rotas de dados sem sessão", async () => {
     const response = await api<{ error: string }>("/api/songs");

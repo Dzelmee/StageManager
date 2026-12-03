@@ -281,7 +281,7 @@ function Profile() {
           <small>
             Conta criada em {formatDate(user.createdAt)}
             {user.consentedAt
-              ? ` · consentimento LGPD v${user.consentVersion} em ${formatDate(user.consentedAt)}`
+              ? ` · consentimento LGPD${user.consentVersion ? ` v${user.consentVersion}` : ""} em ${formatDate(user.consentedAt)}`
               : ""}
           </small>
         </div>

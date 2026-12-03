@@ -253,7 +253,9 @@ function Members() {
               <div className="member-actions">
 
                 <button
+                  type="button"
                   title="Editar integrante"
+                  aria-label={`Editar ${member.name}`}
                   onClick={() =>
                     openEditMember(member)
                   }
@@ -262,8 +264,10 @@ function Members() {
                 </button>
 
                 <button
+                  type="button"
                   className="danger"
                   title="Excluir integrante"
+                  aria-label={`Excluir ${member.name}`}
                   onClick={() =>
                     setDeleteId(member.id)
                   }

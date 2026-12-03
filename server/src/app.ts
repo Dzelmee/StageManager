@@ -1073,4 +1073,29 @@ app.put("/api/shows/:id", async (request, response) => {
   }
 });
 
+// Corpo inválido (JSON quebrado ou grande demais) cai aqui antes de
+// chegar nas rotas. Sem isso o Express devolve uma página HTML.
+app.use(
+  (
+    error: { type?: string; status?: number },
+    _request: express.Request,
+    response: express.Response,
+    next: express.NextFunction
+  ) => {
+    if (error?.type === "entity.parse.failed") {
+      response
+        .status(400)
+        .json({ error: "JSON inválido no corpo da requisição." });
+      return;
+    }
+
+    if (error?.type === "entity.too.large") {
+      response.status(413).json({ error: "Requisição grande demais." });
+      return;
+    }
+
+    next(error);
+  }
+);
+
 export default app;

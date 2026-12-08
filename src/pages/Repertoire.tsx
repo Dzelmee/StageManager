@@ -1008,7 +1008,7 @@ useEffect(() => {
 
 
 
-        {filteredSongs.length ===
+        {!apiLoading && filteredSongs.length ===
 
           0 && (
 
@@ -1022,9 +1022,9 @@ useEffect(() => {
 
             <strong>
 
-              Nenhuma música
-
-              encontrada
+              {songs.length === 0
+                ? "Nenhuma música cadastrada"
+                : "Nenhuma música encontrada"}
 
             </strong>
 
@@ -1032,9 +1032,9 @@ useEffect(() => {
 
             <span>
 
-              Tente buscar outro nome,
-
-              artista, tom ou afinação.
+              {songs.length === 0
+                ? "Adicione a primeira música da banda."
+                : "Tente buscar outro nome, artista, tom ou afinação."}
 
             </span>
 

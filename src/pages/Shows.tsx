@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { showsApi } from "../services/api";
+import { saveShows } from "../services/storage";
 
 import type {
   ApiShow,
@@ -143,6 +144,14 @@ function Shows({
   
     return () => controller.abort();
   }, []);
+
+  // Modo Palco, checklist e arquivos técnicos leem os shows desta cópia local.
+  useEffect(() => {
+    if (showsLoading || showsError) return;
+
+    saveShows(shows);
+  }, [shows, showsLoading, showsError]);
+
   function openNewShow() {
     setEditingId(null);
 

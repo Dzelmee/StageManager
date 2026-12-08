@@ -4,7 +4,7 @@ import {
 } from "react";
 
 import {
-  saveShowSetlist,
+  setStorageItem,
 } from "../services/storage";
 
 import {
@@ -340,36 +340,21 @@ function Setlists({
         ) ?? null;
 
   /*
-    IMPORTANTE:
-
-    Quando mudamos de um show
-    para outro, carregamos o
-    setlist daquele show.
-  */
-
-    useEffect(() => {
-      if (showId === null) {
-        return;
-      }
-    
-      saveShowSetlist(
-        showId,
-        setlist
-      );
-    }, [setlist, showId]);
-
-  /*
-    Salva o setlist utilizando
-    uma chave específica
-    para cada show.
+    Cada show tem a sua chave, usada pelo Modo Palco.
+    Só grava depois de carregar, para não apagar a cópia
+    salva se a API falhar.
   */
 
   useEffect(() => {
-    localStorage.setItem(
+    if (setlistLoading || setlistError) {
+      return;
+    }
+
+    setStorageItem(
       getStorageKey(showId),
-      JSON.stringify(setlist)
+      setlist
     );
-  }, [setlist, showId]);
+  }, [setlist, showId, setlistLoading, setlistError]);
 
   const availableSongs =
     repertoire.filter(

@@ -22,6 +22,7 @@ import {
 
   useEffect,
 
+  useRef,
   useState,
 
 } from "react";
@@ -235,6 +236,9 @@ function Repertoire() {
 
 
 
+  const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
+
     const [apiLoading, setApiLoading] = useState(true);
 
 const [apiError, setApiError] = useState("");
@@ -440,6 +444,7 @@ useEffect(() => {
   ) {
 
     event.preventDefault();
+    if (savingRef.current) return;
 
 
 
@@ -495,6 +500,9 @@ useEffect(() => {
 
 
 
+    savingRef.current = true;
+    setSaving(true);
+
     try {
 
       const savedSong = await saveSongToApi(form, editingId);
@@ -541,6 +549,9 @@ useEffect(() => {
 
       );
 
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
     }
 
   }
@@ -1698,11 +1709,13 @@ useEffect(() => {
 
                   className="primary-button"
 
+                  disabled={saving}
+
                 >
 
 
 
-                  {editingId !== null
+                  {saving ? "Salvando..." : editingId !== null
 
                     ? "Salvar Alterações"
 

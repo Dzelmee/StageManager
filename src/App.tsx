@@ -9,6 +9,7 @@ import Members from "./pages/Members";
 import Profile from "./pages/Profile";
 import Repertoire from "./pages/Repertoire";
 import Setlists from "./pages/Setlists";
+import ShowChecklist from "./pages/ShowChecklist";
 import Shows from "./pages/Shows";
 import StageMode from "./pages/StageMode";
 import TechnicalFiles from "./pages/TechnicalFiles";
@@ -70,6 +71,18 @@ function App() {
 
       case "setlists":
         return <Setlists showId={selectedShowId} />;
+
+      case "checklist":
+        if (selectedShowId === null) {
+          return <Dashboard />;
+        }
+
+        return (
+          <ShowChecklist
+            showId={selectedShowId}
+            onBack={() => setPage("shows")}
+          />
+        );
 
       case "members":
         return <Members />;

@@ -16,12 +16,22 @@ type RateLimitOptions = {
   message?: string;
 };
 
+const stores = new Set<Map<string, Entry>>();
+
+/** Zera todos os contadores. Usado pelos testes, que criam muitas contas seguidas no mesmo IP. */
+export function resetRateLimits() {
+  for (const store of stores) {
+    store.clear();
+  }
+}
+
 /**
  * Rate limit em memória, suficiente para uma instância.
  * Para várias réplicas, trocar por Redis mantendo a mesma interface.
  */
 export function createRateLimit(options: RateLimitOptions) {
   const store = new Map<string, Entry>();
+  stores.add(store);
   let lastCleanup = Date.now();
 
   return function rateLimit(

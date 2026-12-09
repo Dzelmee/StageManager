@@ -5,6 +5,7 @@ import path from "node:path";
 import { after, before, describe, it } from "node:test";
 
 import type { Server } from "node:http";
+import { resetRateLimits } from "./auth/rateLimit";
 
 /**
  * Testes de integração da API.
@@ -143,6 +144,8 @@ let accountCounter = 0;
 
 async function registerAccount(): Promise<RegisteredAccount> {
   accountCounter += 1;
+  // a suíte cria mais contas que o limite de cadastros por IP permite
+  resetRateLimits();
 
   const email = `teste${accountCounter}.${Date.now()}@stagemanager.test`;
   const response = await api<{

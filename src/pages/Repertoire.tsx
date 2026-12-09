@@ -716,6 +716,8 @@ useEffect(() => {
 
             type="text"
 
+            aria-label="Buscar música, artista ou tom"
+
             placeholder="Buscar música, artista, tom..."
 
             value={search}

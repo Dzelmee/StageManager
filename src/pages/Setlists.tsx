@@ -814,6 +814,7 @@ function Setlists({
 
             <input
               type="text"
+              aria-label="Buscar música"
               placeholder="Buscar música..."
               value={search}
               onChange={(

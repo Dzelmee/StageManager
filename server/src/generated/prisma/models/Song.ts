@@ -246,7 +246,7 @@ export type SongGroupByOutputType = {
   _max: SongMaxAggregateOutputType | null
 }
 
-type GetSongGroupByPayload<T extends SongGroupByArgs> = Prisma.PrismaPromise<
+export type GetSongGroupByPayload<T extends SongGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<SongGroupByOutputType, T['by']> &
       {
@@ -1524,6 +1524,11 @@ export type SongFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Skip the first `n` Songs.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Songs.
+   */
   distinct?: Prisma.SongScalarFieldEnum | Prisma.SongScalarFieldEnum[]
 }
 

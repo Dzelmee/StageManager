@@ -172,7 +172,7 @@ export type AccountTokenGroupByOutputType = {
   _max: AccountTokenMaxAggregateOutputType | null
 }
 
-type GetAccountTokenGroupByPayload<T extends AccountTokenGroupByArgs> = Prisma.PrismaPromise<
+export type GetAccountTokenGroupByPayload<T extends AccountTokenGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<AccountTokenGroupByOutputType, T['by']> &
       {
@@ -1192,6 +1192,11 @@ export type AccountTokenFindManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Skip the first `n` AccountTokens.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of AccountTokens.
+   */
   distinct?: Prisma.AccountTokenScalarFieldEnum | Prisma.AccountTokenScalarFieldEnum[]
 }
 

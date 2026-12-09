@@ -224,7 +224,7 @@ export type BandMemberGroupByOutputType = {
   _max: BandMemberMaxAggregateOutputType | null
 }
 
-type GetBandMemberGroupByPayload<T extends BandMemberGroupByArgs> = Prisma.PrismaPromise<
+export type GetBandMemberGroupByPayload<T extends BandMemberGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<BandMemberGroupByOutputType, T['by']> &
       {
@@ -1449,6 +1449,11 @@ export type BandMemberFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Skip the first `n` BandMembers.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of BandMembers.
+   */
   distinct?: Prisma.BandMemberScalarFieldEnum | Prisma.BandMemberScalarFieldEnum[]
 }
 

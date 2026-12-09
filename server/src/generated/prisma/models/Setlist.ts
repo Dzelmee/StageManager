@@ -207,7 +207,7 @@ export type SetlistGroupByOutputType = {
   _max: SetlistMaxAggregateOutputType | null
 }
 
-type GetSetlistGroupByPayload<T extends SetlistGroupByArgs> = Prisma.PrismaPromise<
+export type GetSetlistGroupByPayload<T extends SetlistGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<SetlistGroupByOutputType, T['by']> &
       {
@@ -1451,6 +1451,11 @@ export type SetlistFindManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Skip the first `n` Setlists.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Setlists.
+   */
   distinct?: Prisma.SetlistScalarFieldEnum | Prisma.SetlistScalarFieldEnum[]
 }
 

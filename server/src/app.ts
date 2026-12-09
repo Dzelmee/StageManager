@@ -1073,6 +1073,11 @@ app.put("/api/shows/:id", async (request, response) => {
   }
 });
 
+// Rota /api inexistente: responde JSON em vez da página HTML padrão.
+app.use("/api", (_request, response) => {
+  response.status(404).json({ error: "Rota não encontrada." });
+});
+
 // Corpo inválido (JSON quebrado ou grande demais) cai aqui antes de
 // chegar nas rotas. Sem isso o Express devolve uma página HTML.
 app.use(

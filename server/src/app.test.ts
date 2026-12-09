@@ -226,6 +226,21 @@ describe("corpo inválido", () => {
   });
 });
 
+describe("rotas inexistentes", () => {
+  it("responde 404 em JSON para uma rota /api que não existe", async () => {
+    const { cookie } = await registerAccount();
+
+    const response = await api<{ error: string }>(
+      "/api/nao-existe",
+      {},
+      cookie
+    );
+
+    assert.equal(response.status, 404);
+    assert.equal(response.body.error, "Rota não encontrada.");
+  });
+});
+
 describe("autenticação", () => {
   it("bloqueia rotas de dados sem sessão", async () => {
     const response = await api<{ error: string }>("/api/songs");

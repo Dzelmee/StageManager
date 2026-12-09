@@ -733,11 +733,12 @@ function Shows({
 
               <div className="form-group">
 
-                <label>
+                <label htmlFor="show-form-name">
                   Nome / Evento
                 </label>
 
                 <input
+                  id="show-form-name"
                   type="text"
                   placeholder="Ex: Rock Festival"
                   value={
@@ -762,11 +763,12 @@ function Shows({
 
                 <div className="form-group">
 
-                  <label>
+                  <label htmlFor="show-form-venue">
                     Casa / Local
                   </label>
 
                   <input
+                  id="show-form-venue"
                     type="text"
                     placeholder="Ex: Rock'n Beer"
                     value={
@@ -789,11 +791,12 @@ function Shows({
 
                 <div className="form-group">
 
-                  <label>
+                  <label htmlFor="show-form-city">
                     Cidade
                   </label>
 
                   <input
+                  id="show-form-city"
                     type="text"
                     placeholder="Ex: Rio de Janeiro"
                     value={
@@ -820,11 +823,12 @@ function Shows({
 
                 <div className="form-group">
 
-                  <label>
+                  <label htmlFor="show-form-date">
                     Data
                   </label>
 
                   <input
+                  id="show-form-date"
                     type="date"
                     value={
                       form.date
@@ -846,11 +850,12 @@ function Shows({
 
                 <div className="form-group">
 
-                  <label>
+                  <label htmlFor="show-form-show-time">
                     Horário do show
                   </label>
 
                   <input
+                  id="show-form-show-time"
                     type="time"
                     value={
                       form.showTime
@@ -876,11 +881,12 @@ function Shows({
 
                 <div className="form-group">
 
-                  <label>
+                  <label htmlFor="show-form-load-in">
                     Load-in
                   </label>
 
                   <input
+                  id="show-form-load-in"
                     type="time"
                     value={
                       form.loadIn
@@ -901,11 +907,12 @@ function Shows({
 
                 <div className="form-group">
 
-                  <label>
+                  <label htmlFor="show-form-soundcheck">
                     Passagem de som
                   </label>
 
                   <input
+                  id="show-form-soundcheck"
                     type="time"
                     value={
                       form.soundcheck
@@ -930,11 +937,12 @@ function Shows({
 
                 <div className="form-group">
 
-                  <label>
+                  <label htmlFor="show-form-duration">
                     Duração máxima
                   </label>
 
                   <input
+                  id="show-form-duration"
                     type="number"
                     min="1"
                     placeholder="60"
@@ -958,11 +966,12 @@ function Shows({
 
                 <div className="form-group">
 
-                  <label>
+                  <label htmlFor="show-form-status">
                     Status
                   </label>
 
                   <select
+                  id="show-form-status"
                     value={
                       form.status
                     }
@@ -1003,11 +1012,12 @@ function Shows({
 
               <div className="form-group">
 
-                <label>
+                <label htmlFor="show-form-notes">
                   Observações
                 </label>
 
                 <textarea
+                  id="show-form-notes"
                   className="form-textarea"
                   placeholder="Informações de produção, contato, estacionamento..."
                   value={

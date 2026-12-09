@@ -1085,13 +1085,14 @@ function Setlists({
 
           <div className="time-form">
 
-            <label>
+            <label htmlFor="setlist-show-limit">
               Limite do show
             </label>
 
             <div className="time-input">
 
               <input
+                id="setlist-show-limit"
                 type="number"
                 min="1"
                 value={
@@ -1118,7 +1119,7 @@ function Setlists({
 
             </div>
 
-            <label>
+            <label htmlFor="setlist-extra-minutes">
               Falas / pausas /
               trocas
             </label>
@@ -1126,6 +1127,7 @@ function Setlists({
             <div className="time-input">
 
               <input
+                id="setlist-extra-minutes"
                 type="number"
                 min="0"
                 value={

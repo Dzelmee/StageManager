@@ -6,8 +6,10 @@ export type ApiHealth = {
   timestamp: string;
 };
 
-export async function getApiHealth(): Promise<ApiHealth> {
-  return http.get<ApiHealth>("/api/health");
+export async function getApiHealth(
+  signal?: AbortSignal
+): Promise<ApiHealth> {
+  return http.get<ApiHealth>("/api/health", signal);
 }
 
 /* =====================================

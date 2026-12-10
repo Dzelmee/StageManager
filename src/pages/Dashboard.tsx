@@ -22,13 +22,20 @@ const [apiError, setApiError] =
   useState(false);
 
 useEffect(() => {
+  const controller = new AbortController();
+
   async function checkApi() {
     try {
-      const health = await getApiHealth();
+      const health = await getApiHealth(controller.signal);
 
       setApiHealth(health);
       setApiError(false);
     } catch (error) {
+      // Saiu do dashboard antes da resposta: não é servidor offline.
+      if (controller.signal.aborted) {
+        return;
+      }
+
       console.error(
         "Erro ao conectar com a API:",
         error
@@ -40,6 +47,8 @@ useEffect(() => {
   }
 
   checkApi();
+
+  return () => controller.abort();
 }, []);
 
       return (

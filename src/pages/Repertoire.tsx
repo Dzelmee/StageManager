@@ -448,18 +448,6 @@ useEffect(() => {
 
 
 
-    console.log("SALVAR CLICADO", {
-
-      editingId,
-
-      status: form.status,
-
-      title: form.title,
-
-    });
-
-
-
     if (
 
       !form.title.trim() ||

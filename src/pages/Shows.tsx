@@ -244,8 +244,6 @@ function Shows({
           );
 
           closeModal();
-
-          console.log("Show atualizado no PostgreSQL:", savedShow);
         } catch (error) {
           console.error("Erro ao editar show:", error);
 
@@ -279,8 +277,6 @@ function Shows({
         ]);
 
         closeModal();
-
-        console.log("Show salvo no PostgreSQL:", savedShow);
       } catch (error) {
         console.error("Erro ao criar show:", error);
 

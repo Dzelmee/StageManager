@@ -100,7 +100,7 @@ export const authApi = {
     http.get<{ sessions: ApiSession[] }>("/api/auth/me/sessions"),
 
   revokeSession: (id: string) =>
-    http.delete(`/api/auth/me/sessions/${id}`),
+    http.delete(`/api/auth/me/sessions/${encodeURIComponent(id)}`),
 
   logoutAll: () => http.post<void>("/api/auth/logout-all"),
 

@@ -129,6 +129,11 @@ export const authApi = {
     });
 
     if (!response.ok) {
+      // Mesmo comportamento do cliente http: sessão expirada volta ao login.
+      if (response.status === 401) {
+        window.dispatchEvent(new Event("sm:unauthorized"));
+      }
+
       throw new Error(
         "Não foi possível gerar o arquivo dos seus dados."
       );

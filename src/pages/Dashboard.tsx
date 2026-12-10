@@ -55,6 +55,7 @@ useEffect(() => {
   <div className="dashboard">
 
     <div
+      role="status"
       style={{
         display: "flex",
         alignItems: "center",
@@ -65,6 +66,7 @@ useEffect(() => {
       }}
     >
       <span
+        aria-hidden="true"
         style={{
           width: "8px",
           height: "8px",

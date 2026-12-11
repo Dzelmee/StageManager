@@ -23,7 +23,18 @@ export function getStorageItem<T>(
       return fallback;
     }
 
-    return JSON.parse(saved) as T;
+    const parsed: unknown = JSON.parse(saved);
+
+    // Valor corrompido ou de outro formato (null, objeto no lugar
+    // de lista) quebraria as telas no .map, então volta ao padrão.
+    if (
+      parsed === null ||
+      Array.isArray(parsed) !== Array.isArray(fallback)
+    ) {
+      return fallback;
+    }
+
+    return parsed as T;
   } catch (error) {
     console.error(
       `Erro ao carregar "${key}" do storage:`,

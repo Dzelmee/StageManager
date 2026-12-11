@@ -367,6 +367,9 @@ function Members() {
 
           <div
             className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="member-modal-title"
             onMouseDown={(event) =>
               event.stopPropagation()
             }
@@ -379,7 +382,7 @@ function Members() {
                   BANDA
                 </span>
 
-                <h2>
+                <h2 id="member-modal-title">
                   {editingId !== null
                     ? "Editar Integrante"
                     : "Novo Integrante"}
@@ -604,6 +607,9 @@ function Members() {
 
           <div
             className="delete-modal"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="member-delete-title"
             onMouseDown={(event) =>
               event.stopPropagation()
             }
@@ -613,7 +619,7 @@ function Members() {
               <UserRound size={22} />
             </div>
 
-            <h2>
+            <h2 id="member-delete-title">
               Excluir integrante?
             </h2>
 

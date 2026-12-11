@@ -15,6 +15,12 @@ import {
   RotateCcw,
 } from "lucide-react";
 
+import {
+  getEquipment,
+  getMembers,
+  getShows,
+} from "../services/storage";
+
 type Show = {
   id: number;
   name: string;
@@ -55,63 +61,15 @@ type ShowChecklistProps = {
 };
 
 function loadShows(): Show[] {
-  try {
-    const saved = localStorage.getItem(
-      "stagemanager-shows"
-    );
-
-    if (!saved) {
-      return [];
-    }
-
-    const parsed = JSON.parse(saved);
-
-    return Array.isArray(parsed)
-      ? parsed
-      : [];
-  } catch {
-    return [];
-  }
+  return getShows<Show[]>();
 }
 
 function loadEquipment(): EquipmentItem[] {
-  try {
-    const saved = localStorage.getItem(
-      "stagemanager-equipment"
-    );
-
-    if (!saved) {
-      return [];
-    }
-
-    const parsed = JSON.parse(saved);
-
-    return Array.isArray(parsed)
-      ? parsed
-      : [];
-  } catch {
-    return [];
-  }
+  return getEquipment<EquipmentItem[]>();
 }
 
 function loadMembers(): Member[] {
-  try {
-    const saved = localStorage.getItem(
-      "stagemanager-members"
-    );
-
-    if (!saved) {
-      return [];
-    }
-
-    const parsed = JSON.parse(saved);
-
-    return Array.isArray(parsed)
-      ? parsed
-      : [];
-  } catch {
-    return [];
-  }
+  return getMembers<Member[]>();
 }
 
 function loadChecklist(

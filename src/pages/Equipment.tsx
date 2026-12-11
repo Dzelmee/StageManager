@@ -454,6 +454,7 @@ function Equipment() {
             className="modal"
             role="dialog"
             aria-modal="true"
+            aria-labelledby="equipment-modal-title"
             onMouseDown={(event) =>
               event.stopPropagation()
             }
@@ -466,7 +467,7 @@ function Equipment() {
                   INVENTÁRIO
                 </span>
 
-                <h2>
+                <h2 id="equipment-modal-title">
                   {editingId !== null
                     ? "Editar Equipamento"
                     : "Novo Equipamento"}
@@ -709,6 +710,7 @@ function Equipment() {
             className="delete-modal"
             role="alertdialog"
             aria-modal="true"
+            aria-labelledby="equipment-delete-title"
             onMouseDown={(event) =>
               event.stopPropagation()
             }
@@ -718,7 +720,7 @@ function Equipment() {
               <Trash2 size={22} />
             </div>
 
-            <h2>
+            <h2 id="equipment-delete-title">
               Excluir equipamento?
             </h2>
 

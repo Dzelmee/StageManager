@@ -14,7 +14,7 @@ isolado e todas as rotas de dados usam a banda vinculada à sessão.
 
 ## Requisitos
 
-- Node.js 20 ou superior
+- Node.js 22.13 ou superior (o CI usa a versão 24)
 - PostgreSQL 15 ou superior
 
 ## Como rodar

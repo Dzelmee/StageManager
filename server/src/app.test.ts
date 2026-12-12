@@ -306,6 +306,31 @@ describe("autenticação", () => {
   });
 });
 
+describe("limite de tentativas de login", () => {
+  it("responde 429 com Retry-After depois de 10 tentativas", async () => {
+    resetRateLimits();
+
+    const attempt = () =>
+      fetch(`${baseUrl}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: "limite@stagemanager.test",
+          password: "senhaErrada123",
+        }),
+      });
+
+    for (let index = 0; index < 10; index++) {
+      assert.equal((await attempt()).status, 401);
+    }
+
+    const blocked = await attempt();
+
+    assert.equal(blocked.status, 429);
+    assert.ok(Number(blocked.headers.get("retry-after")) > 0);
+  });
+});
+
 describe("POST /api/songs", () => {
   it("salva o status enviado no cadastro", async () => {
     const { cookie } = await registerAccount();

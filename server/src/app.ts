@@ -10,6 +10,9 @@ const app = express();
 
 const SONG_STATUSES = ["Pronta", "Ensaiando", "Nova", "Pausada"];
 
+// Limite da coluna Int do banco: acima disso o Prisma falha com 500.
+const MAX_INT = 2_147_483_647;
+
 // Texto opcional: tira espaços das pontas e grava vazio como null,
 // para " " não aparecer como artista/tom/afinação preenchidos.
 function optionalText(value: string | null | undefined) {
@@ -135,7 +138,7 @@ app.post("/api/songs", async (request, response) => {
       if (
         value !== undefined &&
         value !== null &&
-        (!Number.isInteger(value) || value < 0)
+        (!Number.isInteger(value) || value < 0 || value > MAX_INT)
       ) {
         response.status(400).json({
           error: `${field} deve ser um inteiro não negativo.`,
@@ -238,7 +241,7 @@ app.put("/api/songs/:id", async (request, response) => {
       if (value !== undefined) {
         if (
           value !== null &&
-          (!Number.isInteger(value) || value < 0)
+          (!Number.isInteger(value) || value < 0 || value > MAX_INT)
         ) {
           response.status(400).json({
             error: `${field} deve ser um inteiro não negativo.`,
@@ -845,7 +848,7 @@ app.post("/api/shows", async (request, response) => {
     if (
       duration !== undefined &&
       duration !== null &&
-      (!Number.isInteger(duration) || duration <= 0)
+      (!Number.isInteger(duration) || duration <= 0 || duration > MAX_INT)
     ) {
       response.status(400).json({
         error: "A duração deve ser um inteiro positivo.",
@@ -959,7 +962,7 @@ app.put("/api/shows/:id", async (request, response) => {
     if (
       duration !== undefined &&
       duration !== null &&
-      (!Number.isInteger(duration) || duration <= 0)
+      (!Number.isInteger(duration) || duration <= 0 || duration > MAX_INT)
     ) {
       response.status(400).json({
         error: "A duração deve ser um inteiro positivo.",

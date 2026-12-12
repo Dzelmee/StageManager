@@ -367,6 +367,37 @@ describe("POST /api/songs", () => {
   });
 });
 
+describe("limites numéricos", () => {
+  it("responde 400 quando o número não cabe na coluna do banco", async () => {
+    const account = await registerAccount();
+
+    const song = await api(
+      "/api/songs",
+      {
+        method: "POST",
+        body: JSON.stringify({ title: "Longa", duration: 3_000_000_000 }),
+      },
+      account.cookie
+    );
+    assert.equal(song.status, 400);
+
+    const show = await api(
+      "/api/shows",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          name: "Festival",
+          venue: "Arena",
+          date: "2026-12-20",
+          duration: 3_000_000_000,
+        }),
+      },
+      account.cookie
+    );
+    assert.equal(show.status, 400);
+  });
+});
+
 describe("POST /api/setlists/:id/songs", () => {
   it("recusa a mesma música duas vezes na mesma setlist", async () => {
     const { cookie, user } = await registerAccount();

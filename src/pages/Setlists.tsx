@@ -552,6 +552,11 @@ function Setlists({
             setlistId,
             entry.itemId
           );
+
+          // Se uma remoção falhar no meio, a tela já reflete as anteriores.
+          setSetlist((current) =>
+            current.filter((song) => song.itemId !== entry.itemId)
+          );
         }
       }
 

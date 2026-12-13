@@ -766,11 +766,14 @@ function StageMode() {
               </strong>
 
               <small>
-                {nextSong.key}
-                {" • "}
-                {nextSong.bpm} BPM
-                {" • "}
-                {nextSong.tuning}
+                {[
+                  nextSong.key,
+                  // Música sem BPM chega como 0.
+                  nextSong.bpm ? `${nextSong.bpm} BPM` : "",
+                  nextSong.tuning,
+                ]
+                  .filter(Boolean)
+                  .join(" • ")}
               </small>
 
             </>

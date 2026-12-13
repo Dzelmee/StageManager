@@ -70,7 +70,13 @@ function App() {
         );
 
       case "setlists":
-        return <Setlists showId={selectedShowId} />;
+        // A key recria a tela ao trocar de setlist, sem herdar as músicas da anterior.
+        return (
+          <Setlists
+            key={selectedShowId ?? "geral"}
+            showId={selectedShowId}
+          />
+        );
 
       case "checklist":
         if (selectedShowId === null) {

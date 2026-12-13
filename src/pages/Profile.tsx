@@ -154,17 +154,24 @@ function Profile() {
       setPasswordMessage(
         "Senha alterada. As outras sessões foram encerradas."
       );
-
-      const result = await authApi.sessions();
-      setSessions(result.sessions);
     } catch (error) {
       setPasswordError(
         error instanceof Error
           ? error.message
           : "Não foi possível trocar a senha."
       );
+      return;
     } finally {
       setSavingPassword(false);
+    }
+
+    // A senha já mudou: falhar aqui não pode parecer erro na troca.
+    try {
+      const result = await authApi.sessions();
+      setSessions(result.sessions);
+      setSessionsError("");
+    } catch {
+      setSessionsError("Não foi possível atualizar a lista de sessões.");
     }
   }
 

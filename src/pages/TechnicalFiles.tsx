@@ -584,11 +584,12 @@ function TechnicalFiles() {
 
                 <div className="form-group">
 
-                  <label>
+                  <label htmlFor="technical-file-name">
                     Nome
                   </label>
 
                   <input
+                    id="technical-file-name"
                     type="text"
                     placeholder="Ex: Rider Técnico 2026"
                     value={form.name}
@@ -606,11 +607,12 @@ function TechnicalFiles() {
 
                 <div className="form-group">
 
-                  <label>
+                  <label htmlFor="technical-file-category">
                     Categoria
                   </label>
 
                   <select
+                    id="technical-file-category"
                     value={form.category}
                     onChange={(event) =>
                       setForm({
@@ -641,7 +643,7 @@ function TechnicalFiles() {
 
               <div className="form-group">
 
-                <label>
+                <label htmlFor="technical-file-upload">
                   Arquivo
                 </label>
 
@@ -667,6 +669,7 @@ function TechnicalFiles() {
                   </div>
 
                   <input
+                    id="technical-file-upload"
                     type="file"
                     onChange={(event) => {
 
@@ -692,11 +695,12 @@ function TechnicalFiles() {
 
               <div className="form-group">
 
-                <label>
+                <label htmlFor="technical-file-show">
                   Vincular ao show
                 </label>
 
                 <select
+                  id="technical-file-show"
                   value={form.showId}
                   onChange={(event) =>
                     setForm({
@@ -730,11 +734,12 @@ function TechnicalFiles() {
 
               <div className="form-group">
 
-                <label>
+                <label htmlFor="technical-file-notes">
                   Observações
                 </label>
 
                 <textarea
+                  id="technical-file-notes"
                   className="form-textarea"
                   placeholder="Ex: versão atual enviada para produção..."
                   value={form.notes}

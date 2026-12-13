@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useRef,
   useState,
 } from "react";
 
@@ -270,6 +271,8 @@ function Setlists({
   const [setlistLoading, setSetlistLoading] = useState(true);
   const [setlistError, setSetlistError] = useState("");
   const [showLimit, setShowLimit] = useState(60);
+  const [adding, setAdding] = useState(false);
+  const addingRef = useRef(false);
     
     useEffect(() => {
       let active = true;
@@ -412,11 +415,17 @@ function Setlists({
     difference < 0;
 
   async function addSong(song: Song) {
+    // Dois cliques seguidos numa setlist ainda não criada gerariam duas.
+    if (addingRef.current) return;
+
     // O backend também recusa duplicata (409), mas evitamos a viagem.
     if (setlist.some((item) => item.id === song.id)) {
       alert("Esta música já está na setlist.");
       return;
     }
+
+    addingRef.current = true;
+    setAdding(true);
 
     try {
       let targetSetlistId = setlistId;
@@ -454,6 +463,9 @@ function Setlists({
           ? error.message
           : "Não foi possível adicionar a música."
       );
+    } finally {
+      addingRef.current = false;
+      setAdding(false);
     }
   }
 
@@ -867,6 +879,7 @@ function Setlists({
                     type="button"
                     className="add-setlist-button"
                     title="Adicionar ao setlist"
+                    disabled={adding}
                     onClick={() =>
                       addSong(song)
                     }

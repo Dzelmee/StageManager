@@ -19,6 +19,7 @@ import {
   getEquipment,
   getMembers,
   getShows,
+  saveShowChecklist,
 } from "../services/storage";
 
 type Show = {
@@ -137,10 +138,7 @@ function ShowChecklistContent({
     ) ?? null;
 
   useEffect(() => {
-    localStorage.setItem(
-      `stagemanager-checklist-${showId}`,
-      JSON.stringify(checklist)
-    );
+    saveShowChecklist(showId, checklist);
   }, [checklist, showId]);
 
   const completedCount =

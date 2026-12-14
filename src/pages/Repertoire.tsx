@@ -8,6 +8,8 @@ import {
 
 import { songsApi } from "../services/api";
 
+import { normalizeSearch } from "../services/text";
+
 import type {
 
   ApiSong,
@@ -333,33 +335,25 @@ useEffect(() => {
 
       const term =
 
-        search.toLowerCase();
+        normalizeSearch(search);
 
 
 
       return (
 
-        song.title
-
-          .toLowerCase()
+        normalizeSearch(song.title)
 
           .includes(term) ||
 
-        song.artist
-
-          .toLowerCase()
+        normalizeSearch(song.artist)
 
           .includes(term) ||
 
-        song.key
-
-          .toLowerCase()
+        normalizeSearch(song.key)
 
           .includes(term) ||
 
-        song.tuning
-
-          .toLowerCase()
+        normalizeSearch(song.tuning)
 
           .includes(term)
 

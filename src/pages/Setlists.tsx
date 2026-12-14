@@ -14,6 +14,8 @@ import {
   songsApi,
 } from "../services/api";
 
+import { normalizeSearch } from "../services/text";
+
 import type {
   ApiSetlist,
   ApiSetlistItem,
@@ -370,14 +372,12 @@ function Setlists({
           );
 
         const term =
-          search.toLowerCase();
+          normalizeSearch(search);
 
         const matchesSearch =
-          song.title
-            .toLowerCase()
+          normalizeSearch(song.title)
             .includes(term) ||
-          song.artist
-            .toLowerCase()
+          normalizeSearch(song.artist)
             .includes(term);
 
         return (

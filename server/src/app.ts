@@ -13,6 +13,11 @@ const SONG_STATUSES = ["Pronta", "Ensaiando", "Nova", "Pausada"];
 // Limite da coluna Int do banco: acima disso o Prisma falha com 500.
 const MAX_INT = 2_147_483_647;
 
+function isValidId(value: unknown): value is number {
+  const id = value as number;
+  return Number.isInteger(id) && id > 0 && id <= MAX_INT;
+}
+
 // Texto opcional: tira espaços das pontas e grava vazio como null,
 // para " " não aparecer como artista/tom/afinação preenchidos.
 function optionalText(value: string | null | undefined) {
@@ -192,7 +197,7 @@ app.put("/api/songs/:id", async (request, response) => {
     const id = Number(request.params.id);
     const bandId = request.auth!.bandId;
 
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!isValidId(id)) {
       response.status(400).json({ error: "ID inválido." });
       return;
     }
@@ -289,7 +294,7 @@ app.delete("/api/songs/:id", async (request, response) => {
     const id = Number(request.params.id);
     const bandId = request.auth!.bandId;
 
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!isValidId(id)) {
       response.status(400).json({ error: "ID inválido." });
       return;
     }
@@ -372,7 +377,7 @@ app.post("/api/setlists", async (request, response) => {
     if (
       showId !== undefined &&
       showId !== null &&
-      (!Number.isInteger(showId) || showId <= 0)
+      !isValidId(showId)
     ) {
       response.status(400).json({
         error: "showId inválido.",
@@ -430,10 +435,8 @@ app.post("/api/setlists/:id/songs", async (request, response) => {
     const songId = request.body?.songId;
 
     if (
-      !Number.isInteger(setlistId) ||
-      setlistId <= 0 ||
-      !Number.isInteger(songId) ||
-      songId <= 0
+      !isValidId(setlistId) ||
+      !isValidId(songId)
     ) {
       response.status(400).json({
         error: "IDs inválidos.",
@@ -512,7 +515,7 @@ app.get("/api/setlists/:id/duration", async (request, response) => {
   try {
     const id = Number(request.params.id);
 
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!isValidId(id)) {
       response.status(400).json({
         error: "ID inválido.",
       });
@@ -579,10 +582,8 @@ app.delete(
       const itemId = Number(request.params.itemId);
 
       if (
-        !Number.isInteger(setlistId) ||
-        setlistId <= 0 ||
-        !Number.isInteger(itemId) ||
-        itemId <= 0
+        !isValidId(setlistId) ||
+        !isValidId(itemId)
       ) {
         response.status(400).json({
           error: "IDs inválidos.",
@@ -675,14 +676,14 @@ app.put("/api/setlists/:id/reorder", async (request, response) => {
     // porque os valores são IDs de SetlistSong, não de Song.
     const itemIds = request.body?.itemIds ?? request.body?.songIds;
 
-    if (!Number.isInteger(setlistId) || setlistId <= 0) {
+    if (!isValidId(setlistId)) {
       response.status(400).json({ error: "ID da setlist inválido." });
       return;
     }
 
     if (
       !Array.isArray(itemIds) ||
-      !itemIds.every((id) => Number.isInteger(id) && id > 0) ||
+      !itemIds.every(isValidId) ||
       new Set(itemIds).size !== itemIds.length
     ) {
       response.status(400).json({
@@ -909,7 +910,7 @@ app.put("/api/shows/:id", async (request, response) => {
     const bandId = request.auth!.bandId;
     const showId = Number(request.params.id);
 
-    if (!Number.isInteger(showId) || showId <= 0) {
+    if (!isValidId(showId)) {
       response.status(400).json({
         error: "ID do show inválido.",
       });

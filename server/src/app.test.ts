@@ -635,3 +635,31 @@ describe("escopo por conta", () => {
     assert.equal(deleted, null);
   });
 });
+
+describe("ids fora do limite do banco", () => {
+  it("responde 400 em vez de 500", async () => {
+    const owner = await registerAccount();
+    const big = 9999999999;
+
+    const attempts: [string, RequestInit][] = [
+      [`/api/songs/${big}`, { method: "DELETE" }],
+      [`/api/shows/${big}`, { method: "PUT", body: "{}" }],
+      [`/api/setlists/${big}/duration`, { method: "GET" }],
+      [`/api/setlists/${big}/songs/1`, { method: "DELETE" }],
+      [
+        "/api/setlists/1/songs",
+        { method: "POST", body: JSON.stringify({ songId: big }) },
+      ],
+      [
+        "/api/setlists",
+        { method: "POST", body: JSON.stringify({ name: "x", showId: big }) },
+      ],
+    ];
+
+    for (const [route, init] of attempts) {
+      const response = await api(route, init, owner.cookie);
+
+      assert.equal(response.status, 400, `${init.method} ${route}`);
+    }
+  });
+});

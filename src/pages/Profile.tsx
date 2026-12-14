@@ -199,8 +199,14 @@ function Profile() {
   async function endAllSessions() {
     try {
       await authApi.logoutAll();
-    } finally {
       window.location.reload();
+    } catch (error) {
+      // Recarregar aqui daria a impressão de que as sessões caíram.
+      setSessionsError(
+        error instanceof Error
+          ? error.message
+          : "Não foi possível encerrar as sessões."
+      );
     }
   }
 

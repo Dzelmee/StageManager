@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 import {
+  getShows,
   getShowSetlist,
   getStagePosition,
   saveStagePosition,
@@ -47,28 +48,6 @@ type Show = {
   status: string;
   notes: string;
 };
-
-function loadShows(): Show[] {
-  try {
-    const saved =
-      localStorage.getItem(
-        "stagemanager-shows"
-      );
-
-    if (!saved) {
-      return [];
-    }
-
-    const parsed =
-      JSON.parse(saved);
-
-    return Array.isArray(parsed)
-      ? parsed
-      : [];
-  } catch {
-    return [];
-  }
-}
 
 function loadShowSetlist(
   showId: number
@@ -166,8 +145,8 @@ function formatDate(
 
 function StageMode() {
   const [shows] =
-    useState<Show[]>(
-      loadShows
+    useState<Show[]>(() =>
+      getShows<Show[]>()
     );
 
   const [

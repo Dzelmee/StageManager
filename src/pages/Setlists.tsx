@@ -1120,15 +1120,16 @@ function Setlists({
                 id="setlist-show-limit"
                 type="number"
                 min="1"
+                // 0 é o campo vazio, enquanto o número é redigitado.
                 value={
-                  showLimit
+                  showLimit || ""
                 }
                 onChange={(
                   event
                 ) =>
                   setShowLimit(
                     Math.max(
-                      1,
+                      0,
                       Number(
                         event.target
                           .value

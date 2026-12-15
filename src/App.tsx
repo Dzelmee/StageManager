@@ -56,7 +56,7 @@ function App() {
   function renderPage() {
     switch (page) {
       case "dashboard":
-        return <Dashboard />;
+        return <Dashboard onNavigate={setPage} />;
 
       case "repertoire":
         return <Repertoire />;
@@ -80,7 +80,7 @@ function App() {
 
       case "checklist":
         if (selectedShowId === null) {
-          return <Dashboard />;
+          return <Dashboard onNavigate={setPage} />;
         }
 
         return (
@@ -106,7 +106,7 @@ function App() {
         return <StageMode />;
 
       default:
-        return <Dashboard />;
+        return <Dashboard onNavigate={setPage} />;
     }
   }
 

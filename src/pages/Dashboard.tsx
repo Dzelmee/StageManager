@@ -13,7 +13,11 @@ import {
   type ApiHealth,
 } from "../services/api";
 
-function Dashboard() {
+type DashboardProps = {
+  onNavigate: (page: string) => void;
+};
+
+function Dashboard({ onNavigate }: DashboardProps) {
 
   const [apiHealth, setApiHealth] =
   useState<ApiHealth | null>(null);
@@ -97,7 +101,11 @@ useEffect(() => {
           </p>
         </div>
 
-        <button type="button" className="primary-button">
+        <button
+          type="button"
+          className="primary-button"
+          onClick={() => onNavigate("shows")}
+        >
           + Novo Show
         </button>
       </header>
@@ -194,11 +202,19 @@ useEffect(() => {
           </div>
 
           <div className="show-actions">
-            <button type="button" className="primary-button">
+            <button
+              type="button"
+              className="primary-button"
+              onClick={() => onNavigate("shows")}
+            >
               Abrir Show
             </button>
 
-            <button type="button" className="secondary-button">
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => onNavigate("stage")}
+            >
               Modo Palco
             </button>
           </div>

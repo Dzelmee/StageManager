@@ -50,6 +50,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
             page === "dashboard" ? "menu-item active" : "menu-item"
           }
           onClick={() => setPage("dashboard")}
+          aria-current={page === "dashboard" ? "page" : undefined}
         >
           <LayoutDashboard size={19} />
           Dashboard
@@ -61,6 +62,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
             page === "shows" ? "menu-item active" : "menu-item"
           }
           onClick={() => setPage("shows")}
+          aria-current={page === "shows" ? "page" : undefined}
         >
           <CalendarDays size={19} />
           Shows
@@ -72,6 +74,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
             page === "setlists" ? "menu-item active" : "menu-item"
           }
           onClick={() => setPage("setlists")}
+          aria-current={page === "setlists" ? "page" : undefined}
         >
           <ListMusic size={19} />
           Setlists
@@ -83,6 +86,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
             page === "repertoire" ? "menu-item active" : "menu-item"
           }
           onClick={() => setPage("repertoire")}
+          aria-current={page === "repertoire" ? "page" : undefined}
         >
           <Music2 size={19} />
           Repertório
@@ -94,6 +98,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
             page === "members" ? "menu-item active" : "menu-item"
           }
           onClick={() => setPage("members")}
+          aria-current={page === "members" ? "page" : undefined}
         >
           <Users size={19} />
           Integrantes
@@ -105,6 +110,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
             page === "equipment" ? "menu-item active" : "menu-item"
           }
           onClick={() => setPage("equipment")}
+          aria-current={page === "equipment" ? "page" : undefined}
         >
           <Guitar size={19} />
           Equipamentos
@@ -116,6 +122,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
             page === "files" ? "menu-item active" : "menu-item"
           }
           onClick={() => setPage("files")}
+          aria-current={page === "files" ? "page" : undefined}
         >
           <FileText size={19} />
           Arquivos
@@ -126,6 +133,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
         type="button"
         className="stage-mode-button"
         onClick={() => setPage("stage")}
+        aria-current={page === "stage" ? "page" : undefined}
       >
         <Radio size={18} />
         Modo Palco
@@ -139,6 +147,7 @@ function Sidebar({ page, setPage }: SidebarProps) {
               page === "profile" ? " active" : ""
             }`}
             onClick={() => setPage("profile")}
+            aria-current={page === "profile" ? "page" : undefined}
             title="Abrir perfil"
           >
             <span className="sidebar-avatar">

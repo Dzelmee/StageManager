@@ -275,6 +275,7 @@ function Setlists({
   const [showLimit, setShowLimit] = useState(60);
   const [adding, setAdding] = useState(false);
   const addingRef = useRef(false);
+  const movingRef = useRef(false);
     
     useEffect(() => {
       let active = true;
@@ -514,6 +515,10 @@ function Setlists({
       return;
     }
 
+    // Outro clique antes da resposta partiria da ordem antiga.
+    if (movingRef.current) return;
+    movingRef.current = true;
+
     const updated = [...setlist];
 
     [updated[index], updated[newIndex]] = [
@@ -539,6 +544,8 @@ function Setlists({
           ? error.message
           : "Não foi possível reorganizar as músicas."
       );
+    } finally {
+      movingRef.current = false;
     }
   }
 

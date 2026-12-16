@@ -538,6 +538,9 @@ function TechnicalFiles() {
 
           <div
             className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="technical-file-modal-title"
             onMouseDown={(event) =>
               event.stopPropagation()
             }
@@ -551,7 +554,7 @@ function TechnicalFiles() {
                   PRODUÇÃO
                 </span>
 
-                <h2>
+                <h2 id="technical-file-modal-title">
                   {editingId !== null
                     ? "Editar Arquivo"
                     : "Novo Arquivo"}
@@ -796,6 +799,9 @@ function TechnicalFiles() {
 
           <div
             className="delete-modal"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="technical-file-delete-title"
             onMouseDown={(event) =>
               event.stopPropagation()
             }
@@ -805,7 +811,7 @@ function TechnicalFiles() {
               <Trash2 size={22} />
             </div>
 
-            <h2>
+            <h2 id="technical-file-delete-title">
               Excluir arquivo?
             </h2>
 

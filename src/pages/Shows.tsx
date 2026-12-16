@@ -213,8 +213,8 @@ function Shows({
   
     const duration = Number(form.duration);
   
-    if (!Number.isFinite(duration) || duration <= 0) {
-      alert("Informe uma duração válida.");
+    if (!Number.isInteger(duration) || duration <= 0) {
+      alert("Informe a duração em minutos inteiros.");
       return;
     }
   
@@ -941,6 +941,7 @@ function Shows({
                   id="show-form-duration"
                     type="number"
                     min="1"
+                    step="1"
                     placeholder="60"
                     value={
                       form.duration

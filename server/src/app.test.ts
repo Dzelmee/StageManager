@@ -542,6 +542,30 @@ describe("PUT /api/setlists/:id/reorder", () => {
   });
 });
 
+describe("duração do show", () => {
+  it("responde 400 para duração zero, negativa ou com casas decimais", async () => {
+    const { cookie } = await registerAccount();
+
+    for (const duration of [0, -30, 1.5]) {
+      const response = await api(
+        "/api/shows",
+        {
+          method: "POST",
+          body: JSON.stringify({
+            name: "Festival",
+            venue: "Arena",
+            date: "2026-12-20",
+            duration,
+          }),
+        },
+        cookie
+      );
+
+      assert.equal(response.status, 400, `duração ${duration}`);
+    }
+  });
+});
+
 describe("PUT /api/shows/:id", () => {
   it("atualiza só os campos enviados e preserva loadIn/soundcheck", async () => {
     const { cookie } = await registerAccount();

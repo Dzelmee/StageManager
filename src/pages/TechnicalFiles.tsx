@@ -507,11 +507,15 @@ function TechnicalFiles() {
       />
 
       <h3>
-        Nenhum arquivo encontrado
+        {files.length === 0
+          ? "Nenhum arquivo cadastrado"
+          : "Nenhum arquivo nesta categoria"}
       </h3>
 
       <p>
-        Adicione documentos técnicos da banda.
+        {files.length === 0
+          ? "Adicione documentos técnicos da banda."
+          : "Escolha outro filtro para ver os demais arquivos."}
       </p>
 
       <button

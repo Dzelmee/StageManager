@@ -113,14 +113,18 @@ function Equipment() {
   ) {
     setEditingId(item.id);
 
+    // Se o integrante foi removido, o select não tem a opção dele.
+    const hasResponsible = members.some(
+      (member) => member.id === item.responsibleId
+    );
+
     setForm({
       name: item.name,
       category: item.category,
       quantity: String(item.quantity),
-      responsibleId:
-        item.responsibleId === null
-          ? ""
-          : String(item.responsibleId),
+      responsibleId: hasResponsible
+        ? String(item.responsibleId)
+        : "",
       status: item.status,
       notes: item.notes,
     });

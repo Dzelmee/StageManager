@@ -313,8 +313,8 @@ function Shows({
     ...shows,
   ].sort(
     (a, b) =>
-      new Date(a.date).getTime() -
-      new Date(b.date).getTime()
+      a.date.localeCompare(b.date) ||
+      a.showTime.localeCompare(b.showTime)
   );
 
   return (

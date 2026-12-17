@@ -116,14 +116,18 @@ function TechnicalFiles() {
   ) {
     setEditingId(file.id);
 
+    // Show removido não aparece no select, então o vínculo é limpo.
+    const hasShow = shows.some(
+      (show) => show.id === file.showId
+    );
+
     setForm({
       name: file.name,
       category: file.category,
       fileName: file.fileName,
-      showId:
-        file.showId === null
-          ? ""
-          : String(file.showId),
+      showId: hasShow
+        ? String(file.showId)
+        : "",
       notes: file.notes,
     });
 

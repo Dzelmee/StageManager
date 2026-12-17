@@ -678,6 +678,9 @@ function Shows({
 
           <div
             className="modal show-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="show-modal-title"
             onMouseDown={(
               event
             ) =>
@@ -693,7 +696,7 @@ function Shows({
                   AGENDA
                 </span>
 
-                <h2>
+                <h2 id="show-modal-title">
                   {editingId !== null
                     ? "Editar Show"
                     : "Novo Show"}
@@ -1080,6 +1083,9 @@ function Shows({
 
           <div
             className="delete-modal"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="show-delete-title"
             onMouseDown={(
               event
             ) =>
@@ -1091,7 +1097,7 @@ function Shows({
               <Trash2 size={22} />
             </div>
 
-            <h2>
+            <h2 id="show-delete-title">
               Excluir show?
             </h2>
 

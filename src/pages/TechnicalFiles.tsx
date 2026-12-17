@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import {
+  getShows,
   getTechnicalFiles,
   saveTechnicalFiles,
 } from "../services/storage";
@@ -52,24 +53,6 @@ const emptyForm = {
   notes: "",
 };
 
-function loadShows(): Show[] {
-  try {
-    const saved = localStorage.getItem(
-      "stagemanager-shows"
-    );
-
-    if (!saved) {
-      return [];
-    }
-
-    const parsed = JSON.parse(saved);
-
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
 function TechnicalFiles() {
   const [files, setFiles] =
   useState<TechnicalFile[]>(() =>
@@ -77,7 +60,9 @@ function TechnicalFiles() {
   );
 
   const [shows] =
-    useState<Show[]>(loadShows);
+    useState<Show[]>(() =>
+      getShows<Show[]>()
+    );
 
   const [modalOpen, setModalOpen] =
     useState(false);

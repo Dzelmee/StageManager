@@ -83,6 +83,33 @@ function TechnicalFiles() {
       saveTechnicalFiles(files);
     }, [files]);
 
+  useEffect(() => {
+    if (!modalOpen && deleteId === null) {
+      return;
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") {
+        return;
+      }
+
+      if (deleteId !== null) {
+        setDeleteId(null);
+        return;
+      }
+
+      setModalOpen(false);
+      setEditingId(null);
+      setForm(emptyForm);
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [modalOpen, deleteId]);
+
   const categories: FileCategory[] = [
     "Rider Técnico",
     "Stage Plot",

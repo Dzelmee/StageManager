@@ -205,6 +205,18 @@ npm test
 
 Defina `TEST_DATABASE_URL` se quiser usar outro banco de teste.
 
+## Dados guardados no navegador
+
+Parte dos dados fica no `localStorage`, com chaves que começam com
+`stagemanager-`: músicas, shows, integrantes, equipamentos, arquivos técnicos,
+a setlist e o checklist de cada show e a posição no Modo Palco. Alguns módulos
+(Modo Palco, checklist e arquivos técnicos) leem os shows dessa cópia local, não
+direto da API.
+
+Se uma tela mostrar dados antigos durante o desenvolvimento, limpe as chaves
+`stagemanager-*` em Application > Local Storage nas ferramentas do navegador e
+recarregue a página.
+
 ## Problemas comuns no ambiente local
 
 Alguns pontos que vale conferir quando o projeto não inicia corretamente:

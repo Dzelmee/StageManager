@@ -566,6 +566,53 @@ describe("duração do show", () => {
   });
 });
 
+describe("POST /api/setlists", () => {
+  it("responde 400 quando o nome está vazio ou não é texto", async () => {
+    const { cookie } = await registerAccount();
+
+    for (const name of ["", "   ", 42, null]) {
+      const response = await api(
+        "/api/setlists",
+        { method: "POST", body: JSON.stringify({ name }) },
+        cookie
+      );
+
+      assert.equal(response.status, 400, `nome ${JSON.stringify(name)}`);
+    }
+  });
+
+  it("responde 404 quando o show é de outra conta", async () => {
+    const owner = await registerAccount();
+    const other = await registerAccount();
+
+    const show = await api<{ id: number }>(
+      "/api/shows",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          name: "Festival",
+          venue: "Arena",
+          date: "2026-12-20",
+        }),
+      },
+      owner.cookie
+    );
+
+    assert.equal(show.status, 201);
+
+    const response = await api(
+      "/api/setlists",
+      {
+        method: "POST",
+        body: JSON.stringify({ name: "Setlist", showId: show.body.id }),
+      },
+      other.cookie
+    );
+
+    assert.equal(response.status, 404);
+  });
+});
+
 describe("PUT /api/shows/:id", () => {
   it("atualiza só os campos enviados e preserva loadIn/soundcheck", async () => {
     const { cookie } = await registerAccount();

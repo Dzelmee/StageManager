@@ -152,6 +152,25 @@ function Shows({
     saveShows(shows);
   }, [shows, showsLoading, showsError]);
 
+  useEffect(() => {
+    if (!modalOpen && deleteId === null) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+
+      if (deleteId !== null) {
+        setDeleteId(null);
+        return;
+      }
+
+      if (!savingRef.current) closeModal();
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [modalOpen, deleteId]);
+
   function openNewShow() {
     setEditingId(null);
 

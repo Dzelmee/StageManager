@@ -1058,6 +1058,9 @@ useEffect(() => {
           <div
 
             className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="song-modal-title"
 
             onMouseDown={(
 
@@ -1089,7 +1092,7 @@ useEffect(() => {
 
 
 
-                <h2>
+                <h2 id="song-modal-title">
 
                   {editingId !== null
 
@@ -1753,6 +1756,9 @@ useEffect(() => {
           <div
 
             className="delete-modal"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="song-delete-title"
 
             onMouseDown={(
 
@@ -1776,7 +1782,7 @@ useEffect(() => {
 
 
 
-            <h2>
+            <h2 id="song-delete-title">
 
               Excluir música?
 

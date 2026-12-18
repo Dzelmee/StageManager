@@ -466,9 +466,10 @@ useEffect(() => {
 
 
 
+    // a API só aceita BPM inteiro
     if (
 
-      !Number.isFinite(bpm) ||
+      !Number.isInteger(bpm) ||
 
       bpm < 1 ||
 

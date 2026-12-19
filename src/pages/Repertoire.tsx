@@ -429,6 +429,33 @@ useEffect(() => {
 
   }
 
+  useEffect(() => {
+    if (!modalOpen && deleteId === null) {
+      return;
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape" || savingRef.current) {
+        return;
+      }
+
+      if (deleteId !== null) {
+        setDeleteId(null);
+        return;
+      }
+
+      closeModal();
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+    // closeModal só zera estados locais, não precisa entrar nas dependências
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [modalOpen, deleteId]);
+
 
 
   async function handleSubmit(

@@ -707,6 +707,57 @@ describe("escopo por conta", () => {
   });
 });
 
+describe("PUT /api/songs/:id", () => {
+  it("responde 400 para título vazio e status inválido, sem alterar a música", async () => {
+    const { cookie, user } = await registerAccount();
+
+    const song = await prisma.song.create({
+      data: { title: "Original", bandId: user.bandId },
+    });
+
+    const attempts = [{ title: "   " }, { status: "Qualquer coisa" }];
+
+    for (const body of attempts) {
+      const response = await api(
+        `/api/songs/${song.id}`,
+        { method: "PUT", body: JSON.stringify(body) },
+        cookie
+      );
+
+      assert.equal(response.status, 400, JSON.stringify(body));
+    }
+
+    const unchanged = await prisma.song.findUnique({
+      where: { id: song.id },
+    });
+
+    assert.equal(unchanged?.title, "Original");
+  });
+
+  it("responde 404 quando a música é de outra conta", async () => {
+    const owner = await registerAccount();
+    const intruder = await registerAccount();
+
+    const song = await prisma.song.create({
+      data: { title: "Da outra banda", bandId: owner.user.bandId },
+    });
+
+    const response = await api(
+      `/api/songs/${song.id}`,
+      { method: "PUT", body: JSON.stringify({ title: "Invadida" }) },
+      intruder.cookie
+    );
+
+    assert.equal(response.status, 404);
+
+    const unchanged = await prisma.song.findUnique({
+      where: { id: song.id },
+    });
+
+    assert.equal(unchanged?.title, "Da outra banda");
+  });
+});
+
 describe("ids fora do limite do banco", () => {
   it("responde 400 em vez de 500", async () => {
     const owner = await registerAccount();

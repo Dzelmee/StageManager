@@ -342,6 +342,7 @@ function Equipment() {
 
                 <button
                   title="Editar equipamento"
+                  aria-label={`Editar ${item.name}`}
                   onClick={() =>
                     openEditEquipment(item)
                   }
@@ -352,6 +353,7 @@ function Equipment() {
                 <button
                   className="danger"
                   title="Excluir equipamento"
+                  aria-label={`Excluir ${item.name}`}
                   onClick={() =>
                     setDeleteId(item.id)
                   }

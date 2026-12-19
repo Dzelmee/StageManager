@@ -348,6 +348,27 @@ describe("POST /api/songs", () => {
     assert.equal(song.body.status, "Ensaiando");
   });
 
+  it("responde 400 sem título ou com status inválido", async () => {
+    const { cookie } = await registerAccount();
+
+    const bodies = [
+      {},
+      { title: "   " },
+      { title: 123 },
+      { title: "Status errado", status: "Qualquer coisa" },
+    ];
+
+    for (const body of bodies) {
+      const response = await api(
+        "/api/songs",
+        { method: "POST", body: JSON.stringify(body) },
+        cookie
+      );
+
+      assert.equal(response.status, 400, JSON.stringify(body));
+    }
+  });
+
   it("responde 400 quando bpm não é número", async () => {
     const { cookie } = await registerAccount();
 

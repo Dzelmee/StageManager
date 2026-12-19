@@ -886,6 +886,7 @@ function Setlists({
                     type="button"
                     className="add-setlist-button"
                     title="Adicionar ao setlist"
+                    aria-label={`Adicionar ${song.title} ao setlist`}
                     disabled={adding}
                     onClick={() =>
                       addSong(song)
@@ -1002,6 +1003,7 @@ function Setlists({
                     <button
                       type="button"
                       title="Mover para cima"
+                      aria-label={`Mover ${song.title} para cima`}
                       disabled={
                         index === 0
                       }
@@ -1020,6 +1022,7 @@ function Setlists({
                     <button
                       type="button"
                       title="Mover para baixo"
+                      aria-label={`Mover ${song.title} para baixo`}
                       disabled={
                         index ===
                         setlist.length -
@@ -1041,6 +1044,7 @@ function Setlists({
                       type="button"
                       className="remove"
                       title="Remover"
+                      aria-label={`Remover ${song.title} do setlist`}
                       onClick={() =>
                         removeSong(
                           song

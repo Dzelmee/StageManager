@@ -587,6 +587,51 @@ describe("duração do show", () => {
   });
 });
 
+describe("POST /api/shows", () => {
+  it("responde 400 sem nome, sem local ou com data inválida", async () => {
+    const { cookie } = await registerAccount();
+
+    const invalidBodies = [
+      { name: "  ", venue: "Arena", date: "2026-12-20" },
+      { name: "Festival", venue: "", date: "2026-12-20" },
+      { name: "Festival", venue: "Arena", date: "não é data" },
+      { name: "Festival", venue: "Arena" },
+    ];
+
+    for (const body of invalidBodies) {
+      const response = await api(
+        "/api/shows",
+        { method: "POST", body: JSON.stringify(body) },
+        cookie
+      );
+
+      assert.equal(response.status, 400, JSON.stringify(body));
+    }
+  });
+
+  it("remove espaços extras e usa o status padrão", async () => {
+    const { cookie } = await registerAccount();
+
+    const response = await api<{ name: string; venue: string; status: string }>(
+      "/api/shows",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          name: "  Festival  ",
+          venue: " Arena ",
+          date: "2026-12-20",
+        }),
+      },
+      cookie
+    );
+
+    assert.equal(response.status, 201);
+    assert.equal(response.body.name, "Festival");
+    assert.equal(response.body.venue, "Arena");
+    assert.equal(response.body.status, "Planejado");
+  });
+});
+
 describe("POST /api/setlists", () => {
   it("responde 400 quando o nome está vazio ou não é texto", async () => {
     const { cookie } = await registerAccount();

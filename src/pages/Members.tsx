@@ -487,6 +487,7 @@ function Members() {
                   <input
                     id="member-email"
                     type="email"
+                    autoComplete="off"
                     placeholder="email@banda.com"
                     value={form.email}
                     onChange={(event) =>
@@ -505,6 +506,7 @@ function Members() {
                   <input
                     id="member-phone"
                     type="tel"
+                    autoComplete="off"
                     placeholder="(21) 99999-9999"
                     value={form.phone}
                     onChange={(event) =>

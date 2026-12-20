@@ -455,6 +455,7 @@ function ShowChecklistContent({
                         <button
                           type="button"
                           key={item.id}
+                          aria-pressed={checked}
                           className={`checklist-item ${
                             checked
                               ? "checked"

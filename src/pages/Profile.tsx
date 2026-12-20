@@ -603,6 +603,7 @@ function Profile() {
                   <input
                     id="delete-email"
                     type="email"
+                    autoComplete="email"
                     value={deleteEmail}
                     onChange={(event) =>
                       setDeleteEmail(event.target.value)

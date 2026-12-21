@@ -268,7 +268,10 @@ function Members() {
 
             <div className="member-card-top">
 
-              <div className="member-avatar">
+              <div
+                className="member-avatar"
+                aria-hidden="true"
+              >
                 {member.name
                   .charAt(0)
                   .toUpperCase()}

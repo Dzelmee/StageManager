@@ -512,6 +512,7 @@ function Equipment() {
                   <input
                     id="equipment-name"
                     type="text"
+                    autoFocus
                     placeholder="Ex: Shure SM58"
                     value={form.name}
                     onChange={(event) =>

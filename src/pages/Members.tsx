@@ -445,6 +445,7 @@ function Members() {
                   <input
                     id="member-name"
                     type="text"
+                    autoFocus
                     placeholder="Ex: Jonas"
                     value={form.name}
                     onChange={(event) =>

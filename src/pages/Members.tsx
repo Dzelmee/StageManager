@@ -442,6 +442,7 @@ function Members() {
                   <input
                     id="member-name"
                     type="text"
+                    maxLength={80}
                     autoFocus
                     placeholder="Ex: Jonas"
                     value={form.name}
@@ -462,6 +463,7 @@ function Members() {
                   <input
                     id="member-role"
                     type="text"
+                    maxLength={60}
                     placeholder="Ex: Vocal"
                     value={form.role}
                     onChange={(event) =>
@@ -527,6 +529,7 @@ function Members() {
                 <input
                   id="member-equipment"
                   type="text"
+                  maxLength={120}
                   placeholder="Ex: Shure SM58 + IEM"
                   value={form.equipment}
                   onChange={(event) =>

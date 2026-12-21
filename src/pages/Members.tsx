@@ -190,6 +190,14 @@ function Members() {
     setDeleteId(null);
   }
 
+  const activeCount = members.filter(
+    (member) => member.status === "Ativo"
+  ).length;
+
+  const guestCount = members.filter(
+    (member) => member.status === "Convidado"
+  ).length;
+
   return (
     <div>
 
@@ -234,25 +242,14 @@ function Members() {
         <div>
           <span>ATIVOS</span>
           <strong>
-            {
-              members.filter(
-                (member) =>
-                  member.status === "Ativo"
-              ).length
-            }
+            {activeCount}
           </strong>
         </div>
 
         <div>
           <span>CONVIDADOS</span>
           <strong>
-            {
-              members.filter(
-                (member) =>
-                  member.status ===
-                  "Convidado"
-              ).length
-            }
+            {guestCount}
           </strong>
         </div>
 

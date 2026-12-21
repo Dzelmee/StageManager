@@ -181,6 +181,9 @@ npm run dev      # SPA em modo desenvolvimento
 npm run build    # type-check + build de produção
 npm run preview  # serve o build
 npm run lint     # ESLint
+npm run dev:server  # atalho para subir a API a partir da raiz
+npm run db:migrate  # aplica as migrações (roda em server/)
+npm run db:seed     # popula o banco com dados de exemplo (roda em server/)
 ```
 
 ### `server/`

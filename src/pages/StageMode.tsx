@@ -618,7 +618,15 @@ function StageMode() {
 
       {/* PROGRESSO */}
 
-      <div className="stage-progress">
+      <div
+        className="stage-progress"
+        role="progressbar"
+        aria-label="Progresso do setlist"
+        aria-valuemin={1}
+        aria-valuemax={songs.length}
+        aria-valuenow={currentIndex + 1}
+        aria-valuetext={`Música ${currentIndex + 1} de ${songs.length}`}
+      >
 
         <div
           className="stage-progress-bar"

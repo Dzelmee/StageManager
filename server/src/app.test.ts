@@ -587,6 +587,57 @@ describe("duração do show", () => {
   });
 });
 
+describe("GET /api/setlists/:id/duration", () => {
+  it("soma a duração das músicas e formata como HH:MM:SS", async () => {
+    const { cookie, user } = await registerAccount();
+
+    const setlist = await prisma.setlist.create({
+      data: { name: "Set de teste", bandId: user.bandId },
+    });
+
+    // 3725s = 1h02m05s; a música sem duração não entra na soma
+    const durations = [3600, 125, null];
+
+    for (const [index, duration] of durations.entries()) {
+      const song = await prisma.song.create({
+        data: { title: `Faixa ${index + 1}`, duration, bandId: user.bandId },
+      });
+
+      await prisma.setlistSong.create({
+        data: { setlistId: setlist.id, songId: song.id, position: index + 1 },
+      });
+    }
+
+    const response = await api<{
+      totalSongs: number;
+      totalSeconds: number;
+      formattedDuration: string;
+    }>(`/api/setlists/${setlist.id}/duration`, undefined, cookie);
+
+    assert.equal(response.status, 200);
+    assert.equal(response.body.totalSongs, 3);
+    assert.equal(response.body.totalSeconds, 3725);
+    assert.equal(response.body.formattedDuration, "01:02:05");
+  });
+
+  it("responde 404 quando a setlist é de outra conta", async () => {
+    const owner = await registerAccount();
+    const intruder = await registerAccount();
+
+    const setlist = await prisma.setlist.create({
+      data: { name: "Privada", bandId: owner.user.bandId },
+    });
+
+    const response = await api(
+      `/api/setlists/${setlist.id}/duration`,
+      undefined,
+      intruder.cookie
+    );
+
+    assert.equal(response.status, 404);
+  });
+});
+
 describe("POST /api/shows", () => {
   it("responde 400 sem nome, sem local ou com data inválida", async () => {
     const { cookie } = await registerAccount();

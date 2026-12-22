@@ -363,7 +363,15 @@ function ShowChecklistContent({
 
         </div>
 
-        <div className="checklist-progress-track">
+        <div
+          className="checklist-progress-track"
+          role="progressbar"
+          aria-label="Preparação do show"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+          aria-valuetext={`${completedCount} de ${equipment.length} itens`}
+        >
 
           <div
             className="checklist-progress-fill"

@@ -395,6 +395,8 @@ function Auth() {
                   onChange={(event) => setName(event.target.value)}
                   placeholder="Como devemos te chamar"
                   autoComplete="name"
+                  minLength={2}
+                  maxLength={80}
                   required
                 />
               </div>

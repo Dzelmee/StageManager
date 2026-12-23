@@ -6,6 +6,7 @@ import { after, before, describe, it } from "node:test";
 
 import type { Server } from "node:http";
 import { resetRateLimits } from "./auth/rateLimit";
+import { parseSmtpUrl } from "./auth/smtpUrl";
 
 /**
  * Testes de integração da API.
@@ -1304,6 +1305,48 @@ describe("dados do workspace na conta", () => {
     assert.equal(removed.status, 204);
     assert.equal(await prisma.band.count({ where: { id: bandId } }), 0);
     assert.equal(await prisma.technicalFile.count({ where: { bandId } }), 0);
+  });
+});
+
+describe("SMTP_URL", () => {
+  const login = "abc123@smtp-brevo.com";
+  const host = "smtp-relay.brevo.com";
+
+  it("aceita a chave colada do jeito que veio, com símbolos", () => {
+    for (const pass of ["xsmtpsib-a1-B2", "a/b", "a#b", "a?b", "a%b", "a@b:c", "a+b="]) {
+      for (const value of [
+        `smtp://${login}:${pass}@${host}:2525`,
+        `  "smtp://${login}:${pass}@${host}:2525"\n`,
+        `SMTP_URL=smtp://${login}:${pass}@${host}:2525`,
+      ]) {
+        assert.deepEqual(parseSmtpUrl(value), {
+          host,
+          port: 2525,
+          secure: false,
+          auth: { user: login, pass },
+        });
+      }
+    }
+  });
+
+  it("continua aceitando valores codificados e servidor sem senha", () => {
+    assert.deepEqual(parseSmtpUrl("smtps://eu%40x.com:a%2Fb@smtp.x.com"), {
+      host: "smtp.x.com",
+      port: 465,
+      secure: true,
+      auth: { user: "eu@x.com", pass: "a/b" },
+    });
+    assert.deepEqual(parseSmtpUrl("smtp://127.0.0.1:1025"), {
+      host: "127.0.0.1",
+      port: 1025,
+      secure: false,
+    });
+  });
+
+  it("recusa o que não é endereço SMTP", () => {
+    for (const value of ["", "xsmtpsib-abc", `${login}:chave@${host}:2525`, `smtp://${host}:chave`]) {
+      assert.equal(parseSmtpUrl(value), null);
+    }
   });
 });
 

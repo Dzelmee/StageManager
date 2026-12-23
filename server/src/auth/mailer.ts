@@ -2,6 +2,7 @@ import nodemailer from "nodemailer";
 
 import { IS_PRODUCTION } from "./config";
 import { maskEmail } from "./crypto";
+import { parseSmtpUrl } from "./smtpUrl";
 
 type AccountEmail = {
   to: string;
@@ -16,33 +17,21 @@ function createTransport() {
     return null;
   }
 
-  let url: URL;
+  const settings = parseSmtpUrl(smtpUrl);
 
-  try {
-    url = new URL(smtpUrl);
-  } catch {
-    // o erro original traz a URL inteira, com a senha
+  if (!settings) {
+    // sem mostrar o valor, que tem a senha
     console.error("[auth][email] SMTP_URL inválida, nada será enviado.");
     return null;
   }
 
-  const defaults: Record<string, string> = {
-    connectionTimeout: "10000",
-    greetingTimeout: "10000",
-    socketTimeout: "20000",
-  };
-
-  if (IS_PRODUCTION && url.protocol === "smtp:") {
-    defaults.requireTLS = "true";
-  }
-
-  for (const [key, value] of Object.entries(defaults)) {
-    if (!url.searchParams.has(key)) {
-      url.searchParams.set(key, value);
-    }
-  }
-
-  return nodemailer.createTransport(url.toString());
+  return nodemailer.createTransport({
+    ...settings,
+    requireTLS: IS_PRODUCTION && !settings.secure,
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 20_000,
+  });
 }
 
 const transport = createTransport();

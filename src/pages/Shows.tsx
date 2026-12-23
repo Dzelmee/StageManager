@@ -728,6 +728,7 @@ function Shows({
                   id="show-form-name"
                   type="text"
                   autoFocus
+                  maxLength={120}
                   placeholder="Ex: Rock Festival"
                   value={
                     form.name
@@ -758,6 +759,7 @@ function Shows({
                   <input
                   id="show-form-venue"
                     type="text"
+                    maxLength={120}
                     placeholder="Ex: Rock'n Beer"
                     value={
                       form.venue
@@ -786,6 +788,7 @@ function Shows({
                   <input
                   id="show-form-city"
                     type="text"
+                    maxLength={80}
                     placeholder="Ex: Rio de Janeiro"
                     value={
                       form.city
@@ -1008,6 +1011,7 @@ function Shows({
                 <textarea
                   id="show-form-notes"
                   className="form-textarea"
+                  maxLength={2000}
                   placeholder="Informações de produção, contato, estacionamento..."
                   value={
                     form.notes

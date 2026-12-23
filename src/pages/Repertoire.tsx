@@ -752,29 +752,29 @@ useEffect(() => {
 
 
 
-        <table className="songs-table">
+        <table className="songs-table" role="table">
 
 
 
-          <thead>
+          <thead role="rowgroup">
 
 
 
-            <tr>
+            <tr role="row">
 
-              <th>MÚSICA</th>
+              <th role="columnheader">MÚSICA</th>
 
-              <th>BPM</th>
+              <th role="columnheader">BPM</th>
 
-              <th>TOM</th>
+              <th role="columnheader">TOM</th>
 
-              <th>AFINAÇÃO</th>
+              <th role="columnheader">AFINAÇÃO</th>
 
-              <th>DURAÇÃO</th>
+              <th role="columnheader">DURAÇÃO</th>
 
-              <th>STATUS</th>
+              <th role="columnheader">STATUS</th>
 
-              <th>AÇÕES</th>
+              <th role="columnheader">AÇÕES</th>
 
             </tr>
 
@@ -784,7 +784,7 @@ useEffect(() => {
 
 
 
-          <tbody>
+          <tbody role="rowgroup">
 
 
 
@@ -792,11 +792,11 @@ useEffect(() => {
 
               (song) => (
 
-                <tr key={song.id}>
+                <tr key={song.id} role="row">
 
 
 
-                  <td>
+                  <td role="cell" className="song-cell-name">
 
                     <div className="song-name">
 
@@ -824,7 +824,7 @@ useEffect(() => {
 
 
 
-                  <td>
+                  <td role="cell" className="song-cell-info" data-label="BPM">
 
                     <span className="bpm">
 
@@ -836,7 +836,7 @@ useEffect(() => {
 
 
 
-                  <td>
+                  <td role="cell" className="song-cell-info" data-label="Tom">
 
                     {song.key}
 
@@ -844,7 +844,7 @@ useEffect(() => {
 
 
 
-                  <td>
+                  <td role="cell" className="song-cell-info" data-label="Afinação">
 
                     {song.tuning}
 
@@ -852,7 +852,7 @@ useEffect(() => {
 
 
 
-                  <td>
+                  <td role="cell" className="song-cell-info" data-label="Duração">
 
                     {song.duration}
 
@@ -860,7 +860,7 @@ useEffect(() => {
 
 
 
-                  <td>
+                  <td role="cell" className="song-cell-status">
 
 
 
@@ -902,7 +902,7 @@ useEffect(() => {
 
 
 
-                  <td>
+                  <td role="cell" className="song-cell-actions">
 
 
 

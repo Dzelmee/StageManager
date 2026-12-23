@@ -625,6 +625,7 @@ function TechnicalFiles() {
                   <input
                     id="technical-file-name"
                     type="text"
+                    maxLength={120}
                     placeholder="Ex: Rider Técnico 2026"
                     value={form.name}
                     onChange={(event) =>
@@ -782,6 +783,7 @@ function TechnicalFiles() {
                 <textarea
                   id="technical-file-notes"
                   className="form-textarea"
+                  maxLength={2000}
                   placeholder="Ex: versão atual enviada para produção..."
                   value={form.notes}
                   onChange={(event) =>

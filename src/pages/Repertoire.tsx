@@ -1176,6 +1176,8 @@ useEffect(() => {
 
                   type="text"
 
+                  autoFocus
+
                   placeholder="Ex: Faint"
 
                   value={

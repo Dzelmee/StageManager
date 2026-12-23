@@ -145,6 +145,7 @@ exige sessão válida.
 | GET    | `/me/sessions`      | Lista as sessões ativas                     |
 | DELETE | `/me/sessions/:id`  | Encerra uma sessão específica               |
 | GET    | `/me/export`        | Exporta os dados da conta (LGPD)            |
+| POST   | `/me/verification-email` | Reenvia o e-mail de confirmação        |
 | GET    | `/verify-email`     | Confirma o e-mail pelo link enviado         |
 | POST   | `/forgot-password`  | Envia o link de redefinição de senha        |
 | POST   | `/reset-password`   | Define a nova senha                         |

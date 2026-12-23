@@ -105,13 +105,13 @@ button {
 }
 
 .logo-text strong {
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .logo-text span {
   color: #6f7887;
 
-  font-size: 9px;
+  font-size: 12px;
 
   margin-top: 3px;
 
@@ -124,7 +124,7 @@ button {
 .menu-title {
   color: #515967;
 
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
 
   letter-spacing: 1.4px;
@@ -207,7 +207,7 @@ button {
 
   color: #a994ff;
 
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 
   cursor: pointer;
@@ -246,7 +246,7 @@ button {
 
   color: #39d8a8;
 
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
 
   letter-spacing: 1.4px;
@@ -266,7 +266,7 @@ button {
 
   color: #7b8493;
 
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* BUTTONS */
@@ -277,7 +277,7 @@ button {
 
   border-radius: 8px;
 
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 
   cursor: pointer;
@@ -373,7 +373,7 @@ button {
 .stat-card > span {
   color: #747e8d;
 
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .stat-card > strong {
@@ -385,7 +385,7 @@ button {
 .stat-card > small {
   color: #596271;
 
-  font-size: 9px;
+  font-size: 12px;
 }
 
 /* DASHBOARD */
@@ -434,7 +434,7 @@ button {
 
   color: #747d8b;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .show-status {
@@ -450,7 +450,7 @@ button {
 
   color: #39d8a8;
 
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 800;
 
   letter-spacing: 0.5px;
@@ -475,14 +475,14 @@ button {
 .show-details span {
   color: #5f6876;
 
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 700;
 
   margin-bottom: 7px;
 }
 
 .show-details strong {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .show-actions {
@@ -530,7 +530,7 @@ button {
 
   border-radius: 50%;
 
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -556,7 +556,7 @@ button {
 .check-item strong {
   color: #cdd3dd;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .check-item small {
@@ -564,7 +564,7 @@ button {
 
   color: #606977;
 
-  font-size: 9px;
+  font-size: 12px;
 }
 
 /* RESPONSIVO */
@@ -652,7 +652,7 @@ button {
 
   color: #737d8c;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .repertoire-summary svg {
@@ -700,7 +700,7 @@ button {
 
   color: white;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .search-box input::placeholder {
@@ -736,7 +736,7 @@ button {
 
   color: #5c6573;
 
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 800;
 
   letter-spacing: 0.8px;
@@ -749,7 +749,7 @@ button {
 
   color: #aab2bf;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .songs-table tbody tr {
@@ -768,7 +768,7 @@ button {
 .song-name strong {
   color: #eef1f5;
 
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .song-name span {
@@ -776,7 +776,7 @@ button {
 
   color: #606977;
 
-  font-size: 9px;
+  font-size: 12px;
 }
 
 /* STATUS */
@@ -788,7 +788,7 @@ button {
 
   border-radius: 20px;
 
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 800;
 }
 
@@ -819,7 +819,7 @@ button {
 
   color: #606977;
 
-  font-size: 12px;
+  font-size: 14px;
 }
 
 /* EM DESENVOLVIMENTO */
@@ -853,7 +853,7 @@ button {
 .coming-soon p {
   color: #697280;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 /* RESPONSIVO REPERTÓRIO */
@@ -944,7 +944,7 @@ button {
 
   color: #697281;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .close-button {
@@ -1001,7 +1001,7 @@ button {
 .form-group label {
   color: #8a93a1;
 
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
 
   letter-spacing: 0.5px;
@@ -1027,7 +1027,7 @@ button {
 
   font-family: inherit;
 
-  font-size: 11px;
+  font-size: 13px;
 
   transition: 0.2s;
 }
@@ -1123,11 +1123,11 @@ button {
 
   color: #aeb5c0;
 
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .no-results span {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* RESPONSIVO */
@@ -1185,7 +1185,7 @@ button {
 
   color: #626b79;
 
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 800;
 
   letter-spacing: 0.7px;
@@ -1268,7 +1268,7 @@ button {
 
   color: #9d88ff;
 
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -1305,7 +1305,7 @@ button {
   color: white;
 
   font-family: inherit;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .setlist-search:focus-within {
@@ -1353,7 +1353,7 @@ button {
 
   color: #dfe3e9;
 
-  font-size: 10px;
+  font-size: 12px;
 
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1364,7 +1364,7 @@ button {
 
   color: #626b79;
 
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .available-song-info small {
@@ -1372,7 +1372,7 @@ button {
 
   color: #737d8c;
 
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .add-setlist-button {
@@ -1436,7 +1436,7 @@ button {
 .setlist-position {
   color: #8065ff;
 
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -1455,7 +1455,7 @@ button {
 
   color: #e1e5eb;
 
-  font-size: 11px;
+  font-size: 13px;
 
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1466,7 +1466,7 @@ button {
 
   color: #626b79;
 
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .setlist-song-info small {
@@ -1474,13 +1474,13 @@ button {
 
   color: #798291;
 
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .setlist-duration {
   color: #8a93a1;
 
-  font-size: 10px;
+  font-size: 12px;
 
   text-align: right;
 }
@@ -1560,13 +1560,13 @@ button {
 
   color: #929ba8;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .setlist-empty span {
   max-width: 190px;
 
-  font-size: 9px;
+  font-size: 12px;
 
   line-height: 1.5;
 }
@@ -1576,7 +1576,7 @@ button {
 
   gap: 10px;
 
-  font-size: 9px;
+  font-size: 12px;
 }
 
 /* TEMPO */
@@ -1605,7 +1605,7 @@ button {
 
   color: #687180;
 
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 700;
 
   text-transform: uppercase;
@@ -1649,7 +1649,7 @@ button {
 
   color: #596271;
 
-  font-size: 9px;
+  font-size: 12px;
 }
 
 /* BREAKDOWN */
@@ -1673,13 +1673,13 @@ button {
 .time-breakdown span {
   color: #687180;
 
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .time-breakdown strong {
   color: #cbd1da;
 
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .time-breakdown
@@ -1721,11 +1721,11 @@ button {
 .time-status strong {
   margin-bottom: 4px;
 
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .time-status span {
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .time-status.good {
@@ -1827,7 +1827,7 @@ button {
 
   color: #626b79;
 
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 800;
 
   letter-spacing: 0.7px;
@@ -1895,7 +1895,7 @@ button {
 
   color: #737c8b;
 
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* STATUS */
@@ -1907,7 +1907,7 @@ button {
 
   border-radius: 20px;
 
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 800;
 
   letter-spacing: 0.6px;
@@ -1963,6 +1963,7 @@ button {
 
 .show-card-actions {
   display: flex;
+  flex-wrap: wrap;
 
   gap: 6px;
 }
@@ -2039,7 +2040,7 @@ button.danger:hover {
 
   color: #596271;
 
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 800;
 
   letter-spacing: 0.6px;
@@ -2048,7 +2049,7 @@ button.danger:hover {
 .show-schedule strong {
   color: #cbd1da;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 /* OBSERVAÇÕES */
@@ -2066,7 +2067,7 @@ button.danger:hover {
 .show-notes span {
   color: #596271;
 
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 800;
 
   letter-spacing: 0.6px;
@@ -2077,7 +2078,7 @@ button.danger:hover {
 
   color: #838c9a;
 
-  font-size: 10px;
+  font-size: 12px;
 
   line-height: 1.6;
 }
@@ -2111,13 +2112,13 @@ button.danger:hover {
 
   color: #aeb5c0;
 
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .shows-empty span {
   margin-bottom: 10px;
 
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* MODAL SHOW */
@@ -2144,7 +2145,7 @@ button.danger:hover {
   color: #e8ebf0;
 
   font-family: inherit;
-  font-size: 11px;
+  font-size: 13px;
 
   transition: 0.2s;
 }
@@ -2226,7 +2227,7 @@ button.danger:hover {
 
 .checklist-link-button span,
 .setlist-link-button span {
-  font-size: 9px;
+  font-size: 12px;
 
   font-weight: 700;
 }
@@ -2276,7 +2277,7 @@ button.danger:hover {
 
   color: #5e6775;
 
-  font-size: 7px;
+  font-size: 11px;
 
   font-weight: 800;
 
@@ -2286,7 +2287,7 @@ button.danger:hover {
 .setlist-show-context strong {
   color: #d5dae1;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .setlist-context-name {
@@ -2386,7 +2387,7 @@ button.danger:hover {
 .stage-show-card-top span {
   color: #39d8a8;
 
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 800;
 
   letter-spacing: 0.7px;
@@ -2397,7 +2398,7 @@ button.danger:hover {
 .stage-show-card-top strong {
   color: #687180;
 
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .stage-show-card h2 {
@@ -2417,7 +2418,7 @@ button.danger:hover {
 
   color: #747e8d;
 
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .stage-show-location svg {
@@ -2445,7 +2446,7 @@ button.danger:hover {
 
   color: #8992a0;
 
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .stage-show-details svg {
@@ -2464,7 +2465,7 @@ button.danger:hover {
 
   color: #9b86ff;
 
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
 
   text-transform: uppercase;
@@ -2498,7 +2499,7 @@ button.danger:hover {
 }
 
 .stage-no-shows span {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* ========================================
@@ -2573,7 +2574,7 @@ button.danger:hover {
   color: #8993a1;
 
   font-family: inherit;
-  font-size: 9px;
+  font-size: 12px;
 
   cursor: pointer;
 }
@@ -2598,7 +2599,7 @@ button.danger:hover {
 
   color: #7657ff;
 
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 900;
 
   letter-spacing: 1.5px;
@@ -2607,7 +2608,7 @@ button.danger:hover {
 .stage-show-title strong {
   color: #cfd4dc;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .stage-top-actions {
@@ -2698,7 +2699,7 @@ button.danger:hover {
 
   color: #555e6c;
 
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 900;
 
   letter-spacing: 1px;
@@ -2715,7 +2716,7 @@ button.danger:hover {
 
   color: #4e5663;
 
-  font-size: 12px;
+  font-size: 14px;
 }
 
 /* CENTRO */
@@ -2731,7 +2732,7 @@ button.danger:hover {
 
   color: #747e8c;
 
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 
   letter-spacing: 1.4px;
@@ -2794,7 +2795,7 @@ button.danger:hover {
 
   color: #596271;
 
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 900;
 
   letter-spacing: 0.8px;
@@ -2825,7 +2826,7 @@ button.danger:hover {
 
   color: #7657ff;
 
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 900;
 
   letter-spacing: 1px;
@@ -2848,7 +2849,7 @@ button.danger:hover {
 
   color: #626b79;
 
-  font-size: 8px;
+  font-size: 11px;
 }
 
 /* FOOTER INFO */
@@ -2891,7 +2892,7 @@ div {
 
   color: #515a67;
 
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 900;
 
   letter-spacing: 0.8px;
@@ -2900,7 +2901,7 @@ div {
 .stage-footer-info strong {
   color: #aab1bb;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 /* CONTROLES */
@@ -2939,7 +2940,7 @@ div {
   color: #a0a8b4;
 
   font-family: inherit;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
 
   cursor: pointer;
@@ -2971,7 +2972,7 @@ div {
 .stage-keyboard-hint {
   color: #424a56;
 
-  font-size: 8px;
+  font-size: 11px;
 
   text-align: center;
 }
@@ -3028,7 +3029,7 @@ div {
 .stage-empty-screen p {
   color: #697382;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 /* RESPONSIVO */
@@ -3153,7 +3154,7 @@ div {
 
   color: #626b79;
 
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 800;
 
   letter-spacing: 0.7px;
@@ -3280,7 +3281,7 @@ button.danger:hover {
 
   border-radius: 20px;
 
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 900;
 
   letter-spacing: 0.6px;
@@ -3326,7 +3327,7 @@ button.danger:hover {
 
   color: #8065ff;
 
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -3355,7 +3356,7 @@ button.danger:hover {
 
   color: #747e8d;
 
-  font-size: 9px;
+  font-size: 12px;
 
   overflow-wrap: anywhere;
 }
@@ -3363,7 +3364,7 @@ button.danger:hover {
 .member-detail-label {
   color: #596271;
 
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 900;
 
   letter-spacing: 0.5px;
@@ -3381,7 +3382,7 @@ button.danger:hover {
 
   color: #697382;
 
-  font-size: 9px;
+  font-size: 12px;
 
   line-height: 1.5;
 }
@@ -3414,13 +3415,13 @@ button.danger:hover {
 
   color: #aeb5c0;
 
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .members-empty span {
   margin-bottom: 10px;
 
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* RESPONSIVO */
@@ -3473,7 +3474,7 @@ button.danger:hover {
 
   color: #626b79;
 
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 800;
 
   letter-spacing: 0.7px;
@@ -3600,7 +3601,7 @@ button.danger:hover {
 
   border-radius: 20px;
 
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 900;
 
   letter-spacing: 0.6px;
@@ -3643,16 +3644,14 @@ button.danger:hover {
 .equipment-category {
   color: #777f8d;
 
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .equipment-information {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
 
-  grid-template-columns:
-    100px 1fr;
-
-  gap: 10px;
+  gap: 10px 24px;
 
   margin-top: 20px;
 
@@ -3672,7 +3671,7 @@ button.danger:hover {
 
   color: #555e6c;
 
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 900;
 
   letter-spacing: 0.5px;
@@ -3681,7 +3680,7 @@ button.danger:hover {
 .equipment-information strong {
   color: #aab1bb;
 
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .equipment-notes {
@@ -3696,7 +3695,7 @@ button.danger:hover {
 
   color: #697382;
 
-  font-size: 9px;
+  font-size: 12px;
 
   line-height: 1.5;
 }
@@ -3729,13 +3728,13 @@ button.danger:hover {
 
   color: #aeb5c0;
 
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .equipment-empty span {
   margin-bottom: 10px;
 
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* RESPONSIVO */
@@ -3743,7 +3742,7 @@ button.danger:hover {
 @media (max-width: 1000px) {
   .equipment-grid {
     grid-template-columns:
-      repeat(2, 1fr);
+      repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -3839,7 +3838,7 @@ button.danger:hover {
   text-align: center;
 
   color: #8b93a1;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .auth-brand {
@@ -3863,7 +3862,7 @@ button.danger:hover {
 
   color: #7b8493;
 
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -3878,7 +3877,7 @@ button.danger:hover {
 
   border-radius: 9px;
 
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -3919,14 +3918,14 @@ button.danger:hover {
 
   color: #aab1bd;
 
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .auth-field small {
   color: #6f7885;
 
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -3968,7 +3967,7 @@ button.danger:hover {
   color: #f4f6fa;
 
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -3984,7 +3983,7 @@ button.danger:hover {
 
   color: #8c94a1;
 
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 
   cursor: pointer;
@@ -4047,7 +4046,7 @@ button.danger:hover {
 
   padding: 12px 17px;
 
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .auth-submit:disabled,
@@ -4085,7 +4084,7 @@ button.danger:hover {
 
   color: #a994ff;
 
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 
   cursor: pointer;
@@ -4107,7 +4106,7 @@ button.danger:hover {
 
   color: #555e6b;
 
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.8px;
@@ -4147,7 +4146,7 @@ button.danger:hover {
 
   color: #dce1e9;
 
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 
   text-decoration: none;
@@ -4170,7 +4169,7 @@ button.danger:hover {
 
   border-radius: 50%;
 
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -4194,7 +4193,7 @@ button.danger:hover {
 
   color: #6f7885;
 
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 
   text-align: center;
@@ -4213,7 +4212,7 @@ button.danger:hover {
 
   color: #5f6875;
 
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -4276,6 +4275,12 @@ button.danger:hover {
   object-fit: cover;
 }
 
+.profile-identity {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
 .profile-identity h2 {
   margin: 0 0 6px;
 
@@ -4294,7 +4299,7 @@ button.danger:hover {
 
   color: #aab1bd;
 
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .profile-verified {
@@ -4311,7 +4316,7 @@ button.danger:hover {
 
   color: #5fe3bc;
 
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -4324,13 +4329,13 @@ button.danger:hover {
 
   margin: 6px 0;
 
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .profile-identity small {
   color: #6f7885;
 
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -4370,13 +4375,13 @@ button.danger:hover {
 
   background: rgba(255, 255, 255, 0.015);
 
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .form-message {
   margin: 0;
 
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -4401,7 +4406,7 @@ button.danger:hover {
 
   margin: 0 0 10px;
 
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .profile-sessions ul {
@@ -4434,7 +4439,7 @@ button.danger:hover {
 .profile-sessions li strong {
   display: block;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .profile-sessions li small {
@@ -4444,7 +4449,7 @@ button.danger:hover {
 
   color: #6f7885;
 
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .profile-sessions li .secondary-button,
@@ -4454,7 +4459,7 @@ button.danger:hover {
 
   gap: 7px;
 
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .profile-lgpd {
@@ -4475,7 +4480,7 @@ button.danger:hover {
 
   color: #7b8493;
 
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
@@ -4497,7 +4502,7 @@ button.danger:hover {
 
   color: #ffb4b4;
 
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 
   cursor: pointer;
@@ -4598,7 +4603,7 @@ button.danger:hover {
 
   color: white;
 
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -4623,7 +4628,7 @@ button.danger:hover {
 
   color: #e9edf4;
 
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 
   text-overflow: ellipsis;
@@ -4635,7 +4640,7 @@ button.danger:hover {
 
   color: #66707d;
 
-  font-size: 9px;
+  font-size: 12px;
 
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -4770,7 +4775,7 @@ button.danger:hover {
 
   color: #9ba5ba;
 
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .load-status-error {
@@ -4878,4 +4883,44 @@ button.check-item:focus-visible {
 /* só serve pra travar os campos, não muda o layout */
 .form-fields {
   display: contents;
+}
+
+/* abaixo de 16px o iPhone dá zoom sozinho ao focar o campo */
+@media (max-width: 720px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 450px) {
+  .stage-topbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+
+    gap: 8px;
+
+    padding: 10px 8px;
+  }
+
+  /* só a seta, pra sobrar espaço pro nome do show */
+  .stage-topbar .stage-back-button {
+    height: 34px;
+
+    gap: 0;
+
+    font-size: 0;
+  }
+
+  .setlist-song-info strong {
+    white-space: normal;
+  }
+
+  /* setlist e checklist em cima, editar e excluir embaixo */
+  .show-card-actions .setlist-link-button,
+  .show-card-actions .checklist-link-button {
+    flex: 1 1 calc(50% - 6px);
+
+    justify-content: center;
+  }
 }

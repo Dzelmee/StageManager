@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import type { AddressInfo } from "node:net";
+import { createServer, type AddressInfo } from "node:net";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
 
@@ -30,6 +30,71 @@ const testDatabaseUrl =
   );
 
 process.env.DATABASE_URL = testDatabaseUrl;
+
+// SMTP de mentira: só guarda o que recebeu
+const inbox: string[] = [];
+let rejectMail = false;
+
+const smtp = createServer((socket) => {
+  let buffer = "";
+  let message: string[] | null = null;
+
+  socket.write("220 teste\r\n");
+  socket.on("error", () => {});
+  socket.on("data", (chunk) => {
+    buffer += chunk.toString("utf8");
+    const lines = buffer.split("\r\n");
+    buffer = lines.pop() ?? "";
+
+    for (const line of lines) {
+      if (message) {
+        if (line === ".") {
+          inbox.push(message.join("\r\n"));
+          message = null;
+          socket.write("250 ok\r\n");
+        } else {
+          message.push(line);
+        }
+      } else if (line === "DATA") {
+        message = [];
+        socket.write("354 manda\r\n");
+      } else if (line.startsWith("RCPT") && rejectMail) {
+        socket.write("550 recusado\r\n");
+      } else if (line === "QUIT") {
+        socket.end("221 tchau\r\n");
+      } else {
+        socket.write("250 ok\r\n");
+      }
+    }
+  });
+});
+
+function decodeMail(raw: string) {
+  const split = raw.indexOf("\r\n\r\n");
+  const body = raw.slice(split + 4);
+
+  if (/transfer-encoding: base64/i.test(raw.slice(0, split))) {
+    return Buffer.from(body, "base64").toString("utf8");
+  }
+
+  const bytes = body
+    .replace(/=\r\n/g, "")
+    .replace(/=([0-9A-F]{2})/g, (_match, hex: string) =>
+      String.fromCharCode(parseInt(hex, 16))
+    );
+  return Buffer.from(bytes, "latin1").toString("utf8");
+}
+
+async function waitForMail(to: string, pattern: RegExp) {
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    for (const raw of inbox) {
+      const match = raw.includes(to) ? decodeMail(raw).match(pattern) : null;
+      if (match) return match[1];
+    }
+    await new Promise((resolve) => setTimeout(resolve, 30));
+  }
+  throw new Error(`Nenhum e-mail para ${to} com ${pattern}`);
+}
 
 let server: Server;
 let baseUrl: string;
@@ -174,6 +239,11 @@ before(async () => {
   await ensureTestDatabase();
   runMigrations();
 
+  await new Promise<void>((resolve) => {
+    smtp.listen(0, "127.0.0.1", resolve);
+  });
+  process.env.SMTP_URL = `smtp://127.0.0.1:${(smtp.address() as AddressInfo).port}`;
+
   const [{ default: app }, prismaModule] = await Promise.all([
     import("./app"),
     import("./lib/prisma"),
@@ -193,6 +263,8 @@ before(async () => {
 });
 
 after(async () => {
+  smtp.close();
+
   if (prisma) {
     await cleanDatabase();
     await prisma.$disconnect();
@@ -1232,5 +1304,70 @@ describe("dados do workspace na conta", () => {
     assert.equal(removed.status, 204);
     assert.equal(await prisma.band.count({ where: { id: bandId } }), 0);
     assert.equal(await prisma.technicalFile.count({ where: { bandId } }), 0);
+  });
+});
+
+describe("e-mails da conta", () => {
+  const verifyLink = /(\/api\/auth\/verify-email\?token=[\w-]+)/;
+
+  it("confirma o e-mail pelo link do cadastro, uma vez só", async () => {
+    const { cookie, user } = await registerAccount();
+    const link = await waitForMail(user.email, verifyLink);
+
+    const first = await fetch(baseUrl + link, { redirect: "manual" });
+    assert.match(first.headers.get("location") ?? "", /email_verified=1/);
+
+    const again = await fetch(baseUrl + link, { redirect: "manual" });
+    assert.match(again.headers.get("location") ?? "", /email_error=1/);
+
+    const resend = await api(
+      "/api/auth/me/verification-email",
+      send("POST", {}),
+      cookie
+    );
+    assert.equal(resend.status, 409);
+  });
+
+  it("redefine a senha pelo link recebido", async () => {
+    const { user } = await registerAccount();
+    const forgot = await api(
+      "/api/auth/forgot-password",
+      send("POST", { email: user.email })
+    );
+    assert.equal(forgot.status, 202);
+
+    const token = await waitForMail(user.email, /reset_token=([\w-]+)/);
+    const reset = await api(
+      "/api/auth/reset-password",
+      send("POST", { token, newPassword: "outraSenha456" })
+    );
+    assert.ok(reset.status < 300);
+
+    const login = (password: string) =>
+      api("/api/auth/login", send("POST", { email: user.email, password, acceptedTerms: true, acceptedPrivacy: true }));
+    assert.equal((await login("outraSenha456")).status, 200);
+    assert.equal((await login("senhaSegura123")).status, 401);
+  });
+
+  it("reenvia a confirmação, avisa se falhar e limita os pedidos", async () => {
+    const { cookie, user } = await registerAccount();
+    await waitForMail(user.email, verifyLink);
+    inbox.length = 0;
+
+    const resend = () =>
+      api("/api/auth/me/verification-email", send("POST", {}), cookie);
+
+    assert.equal((await resend()).status, 202);
+    await waitForMail(user.email, verifyLink);
+
+    rejectMail = true;
+    try {
+      assert.equal((await resend()).status, 503);
+    } finally {
+      rejectMail = false;
+    }
+
+    assert.equal((await resend()).status, 202);
+    assert.equal((await resend()).status, 429);
   });
 });

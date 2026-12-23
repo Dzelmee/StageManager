@@ -80,7 +80,7 @@ export const authApi = {
     http.post<{ user: PublicUser }>("/api/auth/login", input),
 
   register: (input: RegisterInput) =>
-    http.post<{ user: PublicUser; verificationToken?: string }>(
+    http.post<{ user: PublicUser }>(
       "/api/auth/register",
       input
     ),
@@ -108,6 +108,9 @@ export const authApi = {
     http.post<{ message: string }>("/api/auth/forgot-password", {
       email,
     }),
+
+  resendVerification: () =>
+    http.post<{ message: string }>("/api/auth/me/verification-email"),
 
   resetPassword: (token: string, newPassword: string) =>
     http.post<void>("/api/auth/reset-password", {

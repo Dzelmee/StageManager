@@ -280,6 +280,7 @@ esse serviço para o Render:
 3. Preencha `DATABASE_URL`. `SMTP_URL` e `MAIL_FROM` podem ficar vazias, mas sem
    elas ninguém consegue redefinir a senha. No plano grátis do Render as portas
    25, 465 e 587 são bloqueadas, então use um SMTP em outra porta, como a 2525.
+   No Brevo fica `smtp://login:chave@smtp-relay.brevo.com:2525`.
 
 No plano grátis o site dorme depois de 15 minutos sem uso, e o primeiro acesso
 demora cerca de um minuto.

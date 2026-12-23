@@ -16,6 +16,7 @@ import LoadStatus from "../components/LoadStatus";
 import { membersApi } from "../services/api";
 import type { ApiMember, MemberStatus } from "../services/api";
 import { errorMessage, useResource } from "../services/useResource";
+import { trapFocus } from "../services/focusTrap";
 
 const NO_MEMBERS: ApiMember[] = [];
 
@@ -203,9 +204,6 @@ function Members() {
       <header className="page-header">
 
         <div>
-          <span className="eyebrow">
-            BANDA
-          </span>
 
           <h1>Integrantes</h1>
 
@@ -230,21 +228,21 @@ function Members() {
       <section className="members-summary">
 
         <div>
-          <span>INTEGRANTES</span>
+          <span>Integrantes</span>
           <strong>
             {members.length}
           </strong>
         </div>
 
         <div>
-          <span>ATIVOS</span>
+          <span>Ativos</span>
           <strong>
             {activeCount}
           </strong>
         </div>
 
         <div>
-          <span>CONVIDADOS</span>
+          <span>Convidados</span>
           <strong>
             {guestCount}
           </strong>
@@ -395,6 +393,7 @@ function Members() {
         >
 
           <div
+            ref={trapFocus}
             className="modal"
             role="dialog"
             aria-modal="true"
@@ -407,9 +406,6 @@ function Members() {
             <div className="modal-header">
 
               <div>
-                <span className="eyebrow">
-                  BANDA
-                </span>
 
                 <h2 id="member-modal-title">
                   {editingId !== null
@@ -644,6 +640,7 @@ function Members() {
         >
 
           <div
+            ref={trapFocus}
             className="delete-modal"
             role="alertdialog"
             aria-modal="true"

@@ -2,6 +2,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
 } from "react";
 
 import {
@@ -201,6 +202,11 @@ function formatSeconds(
   )}`;
 }
 
+// só entra o que foi preenchido, para não sobrar ponto solto
+function songDetails(...details: string[]) {
+  return details.filter(Boolean).join(" • ");
+}
+
 function formatShowDate(
   date: string
 ) {
@@ -260,6 +266,8 @@ function Setlists({
   const [setlistError, setSetlistError] = useState("");
   const [showLimit, setShowLimit] = useState(60);
   const [adding, setAdding] = useState(false);
+  const [dragged, setDragged] = useState<number | null>(null);
+  const [dropAt, setDropAt] = useState<number | null>(null);
   const addingRef = useRef(false);
   const movingRef = useRef(false);
     
@@ -384,6 +392,12 @@ function Setlists({
   const isOverLimit =
     difference < 0;
 
+  // onde cai o limite do show na régua; passando dele, a régua encolhe
+  const limitShare = Math.min(
+    100,
+    (limitSeconds / Math.max(1, totalSeconds)) * 100
+  );
+
   async function addSong(song: Song) {
     // Dois cliques seguidos numa setlist ainda não criada gerariam duas.
     if (addingRef.current) return;
@@ -473,27 +487,15 @@ function Setlists({
     }
   }
 
-  async function moveSong(
-    index: number,
-    direction: "up" | "down"
-  ) {
-    const newIndex =
-      direction === "up" ? index - 1 : index + 1;
-
-    if (newIndex < 0 || newIndex >= setlist.length) {
-      return;
-    }
+  async function moveSong(from: number, to: number) {
+    if (from === to || to < 0 || to >= setlist.length) return;
 
     // Outro clique antes da resposta partiria da ordem antiga.
     if (movingRef.current) return;
     movingRef.current = true;
 
     const updated = [...setlist];
-
-    [updated[index], updated[newIndex]] = [
-      updated[newIndex],
-      updated[index],
-    ];
+    updated.splice(to, 0, ...updated.splice(from, 1));
 
     try {
       if (setlistId !== null) {
@@ -507,7 +509,6 @@ function Setlists({
       setSetlist(updated);
     } catch (error) {
       console.error("Erro ao reorganizar músicas:", error);
-
       alert(
         error instanceof Error
           ? error.message
@@ -568,7 +569,7 @@ function Setlists({
         <p
           role="alert"
           style={{
-            color: "#ef4444",
+            color: "var(--red)",
             marginBottom: 16,
           }}
         >
@@ -586,7 +587,7 @@ function Setlists({
   <p
     role="alert"
     style={{
-      color: "#ef4444",
+      color: "var(--red)",
       marginBottom: 16,
     }}
   >
@@ -600,11 +601,6 @@ function Setlists({
 
         <div>
 
-          <span className="eyebrow">
-            {selectedShow
-              ? "SETLIST DO SHOW"
-              : "SHOW BUILDER"}
-          </span>
 
           <h1>
             {selectedShow
@@ -647,7 +643,7 @@ function Setlists({
             />
 
             <span>
-              DATA
+              Data
             </span>
 
             <strong>
@@ -665,7 +661,7 @@ function Setlists({
             />
 
             <span>
-              SHOW
+              Show
             </span>
 
             <strong>
@@ -683,7 +679,7 @@ function Setlists({
             />
 
             <span>
-              LIMITE
+              Limite
             </span>
 
             <strong>
@@ -698,7 +694,7 @@ function Setlists({
           <div className="setlist-context-name">
 
             <span>
-              LOCAL
+              Local
             </span>
 
             <strong>
@@ -720,7 +716,7 @@ function Setlists({
         <div className="setlist-stat">
 
           <span>
-            MÚSICAS
+            Músicas
           </span>
 
           <strong>
@@ -732,7 +728,7 @@ function Setlists({
         <div className="setlist-stat">
 
           <span>
-            TEMPO DE MÚSICA
+            Tempo de música
           </span>
 
           <strong>
@@ -746,7 +742,7 @@ function Setlists({
         <div className="setlist-stat">
 
           <span>
-            TEMPO EXTRA
+            Tempo extra
           </span>
 
           <strong>
@@ -758,7 +754,7 @@ function Setlists({
         <div className="setlist-stat highlight">
 
           <span>
-            DURAÇÃO DO SHOW
+            Duração do show
           </span>
 
           <strong>
@@ -770,6 +766,32 @@ function Setlists({
         </div>
 
       </section>
+
+      {setlist.length > 0 && (
+        <div className="set-timeline" aria-hidden="true">
+          <div
+            className="set-timeline-track"
+            style={{ "--limit": `${limitShare}%` } as CSSProperties}
+          >
+            {setlist.map((song, index) => (
+              <span
+                key={song.itemId}
+                style={{ flexGrow: Math.max(1, durationToSeconds(song.duration)) }}
+              >
+                <b>{index + 1}</b> <i>{song.title}</i>
+              </span>
+            ))}
+            {extraSeconds > 0 && (
+              <span className="set-timeline-extra" style={{ flexGrow: extraSeconds }}>
+                <i>Falas</i>
+              </span>
+            )}
+            {!isOverLimit && difference > 0 && (
+              <span className="set-timeline-free" style={{ flexGrow: difference }} />
+            )}
+          </div>
+        </div>
+      )}
 
       {/* BUILDER */}
 
@@ -783,9 +805,6 @@ function Setlists({
 
             <div>
 
-              <span className="eyebrow">
-                REPERTÓRIO
-              </span>
 
               <h2>
                 Adicionar músicas
@@ -842,11 +861,11 @@ function Setlists({
                     </span>
 
                     <small>
-                      {song.bpm} BPM
-                      {" • "}
-                      {song.key}
-                      {" • "}
-                      {song.duration}
+                      {songDetails(
+                        song.bpm ? `${song.bpm} BPM` : "",
+                        song.key,
+                        song.duration === "0:00" ? "" : song.duration
+                      )}
                     </small>
 
                   </div>
@@ -901,9 +920,6 @@ function Setlists({
 
             <div>
 
-              <span className="eyebrow">
-                ORDEM DO SHOW
-              </span>
 
               <h2>
                 {selectedShow
@@ -928,8 +944,36 @@ function Setlists({
               ) => (
 
                 <div
-                  className="setlist-song"
+                  className={
+                    "setlist-song" +
+                    (dragged === index ? " is-dragged" : "") +
+                    (dropAt === index && dragged !== null && dragged !== index
+                      ? dragged > index
+                        ? " drop-before"
+                        : " drop-after"
+                      : "")
+                  }
                   key={song.itemId}
+                  // com o mouse dá para arrastar; no teclado e no toque ficam as setas
+                  draggable
+                  onDragStart={(event) => {
+                    event.dataTransfer.effectAllowed = "move";
+                    event.dataTransfer.setData("text/plain", song.title);
+                    setDragged(index);
+                  }}
+                  onDragOver={(event) => {
+                    if (dragged === null) return;
+                    event.preventDefault();
+                    setDropAt(index);
+                  }}
+                  onDrop={(event) => {
+                    event.preventDefault();
+                    if (dragged !== null) void moveSong(dragged, index);
+                  }}
+                  onDragEnd={() => {
+                    setDragged(null);
+                    setDropAt(null);
+                  }}
                 >
 
                   <div className="setlist-position">
@@ -954,11 +998,11 @@ function Setlists({
                     </span>
 
                     <small>
-                      {song.key}
-                      {" • "}
-                      {song.bpm} BPM
-                      {" • "}
-                      {song.tuning}
+                      {songDetails(
+                        song.key,
+                        song.bpm ? `${song.bpm} BPM` : "",
+                        song.tuning
+                      )}
                     </small>
 
                   </div>
@@ -977,10 +1021,7 @@ function Setlists({
                         index === 0
                       }
                       onClick={() =>
-                        moveSong(
-                          index,
-                          "up"
-                        )
+                        moveSong(index, index - 1)
                       }
                     >
                       <ArrowUp
@@ -998,10 +1039,7 @@ function Setlists({
                           1
                       }
                       onClick={() =>
-                        moveSong(
-                          index,
-                          "down"
-                        )
+                        moveSong(index, index + 1)
                       }
                     >
                       <ArrowDown
@@ -1067,9 +1105,6 @@ function Setlists({
 
             <div>
 
-              <span className="eyebrow">
-                TEMPO
-              </span>
 
               <h2>
                 Show
@@ -1186,7 +1221,7 @@ function Setlists({
             <div className="time-total">
 
               <span>
-                TOTAL
+                Total
               </span>
 
               <strong>

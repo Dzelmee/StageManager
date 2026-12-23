@@ -1,12 +1,8 @@
-import {
-  CalendarDays,
-  Clock3,
-  MapPin,
-  Music2,
-  Users,
-} from "lucide-react";
+import { useEffect, type CSSProperties } from "react";
+import { Check, MapPin } from "lucide-react";
 
 import LoadStatus from "../components/LoadStatus";
+import { setStage } from "../effects/view";
 import {
   equipmentApi,
   membersApi,
@@ -21,8 +17,10 @@ import type {
   ApiSong,
   ApiTechnicalFile,
 } from "../services/api";
-import { formatDate, formatTotal, todayIso } from "../services/format";
+import { daysUntil, formatSeconds, formatTotal, todayIso } from "../services/format";
 import { useResource } from "../services/useResource";
+
+const PREPARATION_ITEMS = 5;
 
 type DashboardProps = {
   onNavigate: (page: string, showId?: number) => void;
@@ -100,16 +98,119 @@ function totalDuration(songs: ApiSong[]) {
   return songs.reduce((total, song) => total + (song.duration ?? 0), 0);
 }
 
+function getSetlistSongs(show: ApiShow | null) {
+  const [setlist] = [...(show?.setlists ?? [])].sort((a, b) => a.id - b.id);
+  return setlist?.songs.map((item) => item.song) ?? [];
+}
+
+function getPreparation(
+  { equipment, files, nextShow, checkedCount }: DashboardData,
+  onNavigate: DashboardProps["onNavigate"]
+) {
+  if (!nextShow) return [];
+
+  const setlistSongs = getSetlistSongs(nextShow);
+  const hasRider = files.some(
+    (file) =>
+      file.category === "Rider Técnico" &&
+      file.size !== null &&
+      (file.showId === null || file.showId === nextShow.id)
+  );
+  const unavailable = equipment.filter(
+    (item) => item.status !== "OK"
+  ).length;
+  const rehearsing = setlistSongs.filter(
+    (song) => song.status !== "Pronta"
+  ).length;
+
+  return [
+    {
+      label: "Setlist",
+      done: setlistSongs.length > 0,
+      detail:
+        setlistSongs.length > 0
+          ? plural(setlistSongs.length, "música", "músicas")
+          : "Nenhuma música ainda",
+      open: () => onNavigate("setlists", nextShow.id),
+    },
+    {
+      label: "Ensaio",
+      done: setlistSongs.length > 0 && rehearsing === 0,
+      detail:
+        setlistSongs.length === 0
+          ? "Monte a setlist primeiro"
+          : rehearsing === 0
+            ? "Todas as músicas prontas"
+            : `${plural(rehearsing, "música", "músicas")} fora do status Pronta`,
+      open: () => onNavigate("repertoire"),
+    },
+    {
+      label: "Checklist técnico",
+      done:
+        equipment.length > 0 && checkedCount >= equipment.length,
+      detail:
+        equipment.length > 0
+          ? `${checkedCount} de ${plural(equipment.length, "item conferido", "itens conferidos")}`
+          : "Nenhum equipamento cadastrado",
+      open: () => onNavigate("checklist", nextShow.id),
+    },
+    {
+      label: "Equipamentos",
+      done: equipment.length > 0 && unavailable === 0,
+      detail:
+        equipment.length === 0
+          ? "Nenhum equipamento cadastrado"
+          : unavailable === 0
+            ? "Tudo em condições de uso"
+            : `${plural(unavailable, "item", "itens")} em manutenção ou indisponível`,
+      open: () => onNavigate("equipment"),
+    },
+    {
+      label: "Rider técnico",
+      done: hasRider,
+      detail: hasRider ? "Arquivo disponível" : "Nenhum rider enviado",
+      open: () => onNavigate("files"),
+    },
+  ];
+}
+
+function longDate(date: string) {
+  return new Date(`${date.slice(0, 10)}T12:00`).toLocaleDateString("pt-BR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+}
+
+function countdown(date: string) {
+  const days = daysUntil(date);
+  if (days <= 0) return "É hoje";
+  return days === 1 ? "É amanhã" : `Faltam ${days} dias`;
+}
+
 function Dashboard({ onNavigate }: DashboardProps) {
   const { data, loading, error, reload } = useResource(
     loadDashboard,
     NO_DATA
   );
 
+  const preparation = getPreparation(data, onNavigate);
+  const lit = preparation.map((item) => Number(item.done)).join("");
+
+  useEffect(() => {
+    if (loading || error) return;
+    setStage({
+      lights: Array.from({ length: PREPARATION_ITEMS }, (_, i) => lit[i] === "1"),
+      // sem show marcado, a cortina fica quase fechada
+      curtain: lit ? 1 : 0.12,
+    });
+  }, [loading, error, lit]);
+
+  useEffect(() => () => setStage(null), []);
+
   const header = (
-    <header className="page-header">
+    <header className="page-header hero">
       <div>
-        <span className="eyebrow">VISÃO GERAL</span>
         <h1>Dashboard</h1>
         <p>Acompanhe shows, repertório e preparação da banda.</p>
       </div>
@@ -134,7 +235,7 @@ function Dashboard({ onNavigate }: DashboardProps) {
     );
   }
 
-  const { songs, shows, members, equipment, files, nextShow } = data;
+  const { songs, shows, members, nextShow } = data;
 
   const doneCount = shows.filter(
     (show) => show.status === "Realizado"
@@ -143,160 +244,29 @@ function Dashboard({ onNavigate }: DashboardProps) {
     (member) => member.status === "Ativo"
   ).length;
 
-  const [setlist] = [...(nextShow?.setlists ?? [])].sort(
-    (a, b) => a.id - b.id
-  );
-  const setlistSongs = setlist?.songs.map((item) => item.song) ?? [];
+  const setlistSongs = getSetlistSongs(nextShow);
   const setlistSeconds = totalDuration(setlistSongs);
-
-  const hasRider = files.some(
-    (file) =>
-      file.category === "Rider Técnico" &&
-      file.size !== null &&
-      (file.showId === null || file.showId === nextShow?.id)
-  );
-  const unavailable = equipment.filter(
-    (item) => item.status !== "OK"
-  ).length;
-  const rehearsing = setlistSongs.filter(
-    (song) => song.status !== "Pronta"
-  ).length;
-
-  const preparation = nextShow
-    ? [
-        {
-          label: "Setlist",
-          done: setlistSongs.length > 0,
-          detail:
-            setlistSongs.length > 0
-              ? plural(setlistSongs.length, "música", "músicas")
-              : "Nenhuma música ainda",
-          open: () => onNavigate("setlists", nextShow.id),
-        },
-        {
-          label: "Ensaio",
-          done: setlistSongs.length > 0 && rehearsing === 0,
-          detail:
-            setlistSongs.length === 0
-              ? "Monte a setlist primeiro"
-              : rehearsing === 0
-                ? "Todas as músicas prontas"
-                : `${plural(rehearsing, "música", "músicas")} fora do status Pronta`,
-          open: () => onNavigate("repertoire"),
-        },
-        {
-          label: "Checklist técnico",
-          done:
-            equipment.length > 0 && data.checkedCount >= equipment.length,
-          detail:
-            equipment.length > 0
-              ? `${data.checkedCount} de ${plural(equipment.length, "item conferido", "itens conferidos")}`
-              : "Nenhum equipamento cadastrado",
-          open: () => onNavigate("checklist", nextShow.id),
-        },
-        {
-          label: "Equipamentos",
-          done: equipment.length > 0 && unavailable === 0,
-          detail:
-            equipment.length === 0
-              ? "Nenhum equipamento cadastrado"
-              : unavailable === 0
-                ? "Tudo em condições de uso"
-                : `${plural(unavailable, "item", "itens")} em manutenção ou indisponível`,
-          open: () => onNavigate("equipment"),
-        },
-        {
-          label: "Rider técnico",
-          done: hasRider,
-          detail: hasRider ? "Arquivo disponível" : "Nenhum rider enviado",
-          open: () => onNavigate("files"),
-        },
-      ]
-    : [];
+  const longest = Math.max(0, ...setlistSongs.map((song) => song.duration ?? 0));
+  const readyCount = preparation.filter((item) => item.done).length;
 
   return (
     <div className="dashboard">
-      {header}
-
-      <section className="stats-grid">
-        <div className="stat-card">
-          <div className="stat-icon">
-            <Music2 size={20} />
-          </div>
-          <span>Repertório</span>
-          <strong>{songs.length}</strong>
-          <small>
-            {songs.length === 1 ? "música cadastrada" : "músicas cadastradas"}
-          </small>
-        </div>
-
-        <div className="stat-card">
-          <div className="stat-icon">
-            <CalendarDays size={20} />
-          </div>
-          <span>Shows</span>
-          <strong>{shows.length}</strong>
-          <small>{plural(doneCount, "realizado", "realizados")}</small>
-        </div>
-
-        <div className="stat-card">
-          <div className="stat-icon">
-            <Clock3 size={20} />
-          </div>
-          <span>Repertório total</span>
-          <strong>{formatTotal(totalDuration(songs))}</strong>
-          <small>tempo disponível</small>
-        </div>
-
-        <div className="stat-card">
-          <div className="stat-icon">
-            <Users size={20} />
-          </div>
-          <span>Integrantes</span>
-          <strong>{activeMembers}</strong>
-          <small>{activeMembers === 1 ? "membro ativo" : "membros ativos"}</small>
-        </div>
-      </section>
-
       {nextShow ? (
-        <section className="dashboard-content">
-          <div className="panel next-show">
-            <div className="panel-header">
-              <div>
-                <span className="eyebrow">PRÓXIMO SHOW</span>
-                <h2>{nextShow.name}</h2>
-                <div className="show-location">
-                  <MapPin size={14} />
-                  {[nextShow.venue, nextShow.city].filter(Boolean).join(" • ")}
-                </div>
-              </div>
-
-              <span className={`show-badge ${nextShow.status.toLowerCase()}`}>
-                {nextShow.status}
-              </span>
-            </div>
-
-            <div className="show-details">
-              <div>
-                <span>DATA</span>
-                <strong>{formatDate(nextShow.date)}</strong>
-              </div>
-              <div>
-                <span>SHOW</span>
-                <strong>{nextShow.showTime || "—"}</strong>
-              </div>
-              <div>
-                <span>SETLIST</span>
-                <strong>
-                  {plural(setlistSongs.length, "música", "músicas")}
-                </strong>
-              </div>
-              <div>
-                <span>DURAÇÃO</span>
-                <strong>
-                  {setlistSeconds > 0 ? formatTotal(setlistSeconds) : "—"}
-                </strong>
-              </div>
+        <>
+          <header className="page-header hero">
+            <div>
+              <h1 className={nextShow.name.length > 24 ? "long-name" : undefined}>{nextShow.name}</h1>
+              <p className="hero-when">
+                {longDate(nextShow.date)}
+                {nextShow.showTime && `, às ${nextShow.showTime}`}
+              </p>
+              <p className="hero-where">
+                <MapPin size={16} aria-hidden="true" />
+                {[nextShow.venue, nextShow.city].filter(Boolean).join(", ")}
+                <span className={`show-badge ${nextShow.status.toLowerCase()}`}>
+                  {nextShow.status}
+                </span>
+              </p>
             </div>
 
             <div className="show-actions">
@@ -314,45 +284,85 @@ function Dashboard({ onNavigate }: DashboardProps) {
               >
                 Modo Palco
               </button>
+              <span className="hero-countdown">{countdown(nextShow.date)}</span>
             </div>
-          </div>
+          </header>
 
-          <div className="panel preparation">
-            <span className="eyebrow">PREPARAÇÃO</span>
-            <h2>Status do show</h2>
+          <section className="preparation" aria-labelledby="preparo">
+            <div className="preparation-title">
+              <h2 id="preparo">O que falta para o show</h2>
+              <p>
+                {readyCount} de {preparation.length} refletores acesos. Cada
+                item pronto acende um.
+              </p>
+            </div>
 
-            <div className="checklist">
+            <div className="lamps">
               {preparation.map((item) => (
                 <button
                   type="button"
-                  className="check-item"
+                  className={item.done ? "lamp lamp-on" : "lamp"}
                   key={item.label}
                   onClick={item.open}
                 >
                   <span
-                    className={`check ${item.done ? "success" : "warning"}`}
+                    className="lamp-bulb"
                     aria-label={item.done ? "Pronto" : "Pendente"}
                     role="img"
                   >
-                    {item.done ? "✓" : "!"}
+                    {item.done && <Check size={16} aria-hidden="true" />}
                   </span>
-                  <span className="check-item-text">
-                    <strong>{item.label}</strong>
-                    <small>{item.detail}</small>
-                  </span>
+                  <strong>{item.label}</strong>
+                  <small>{item.detail}</small>
                 </button>
               ))}
             </div>
-          </div>
-        </section>
+          </section>
+
+          {setlistSongs.length > 0 && (
+            <section className="programme" aria-labelledby="programa">
+              <div className="programme-title">
+                <h2 id="programa">Programa da noite</h2>
+                <p>
+                  {plural(setlistSongs.length, "música", "músicas")}
+                  {setlistSeconds > 0 && `, ${formatTotal(setlistSeconds)}`}
+                </p>
+              </div>
+
+              <ol className="programme-songs">
+                {setlistSongs.map((song, index) => (
+                  <li
+                    key={`${song.id}-${index}`}
+                    style={
+                      {
+                        "--share": (song.duration ?? 0) / Math.max(1, longest),
+                      } as CSSProperties
+                    }
+                  >
+                    <span className="programme-name">{song.title}</span>
+                    <span className="programme-key">
+                      {[song.key, song.bpm && `${song.bpm} BPM`]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </span>
+                    <span className="programme-time">
+                      {formatSeconds(song.duration ?? 0)}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+        </>
       ) : (
-        <section className="panel dashboard-empty">
-          <CalendarDays size={34} />
-          <h2>Nenhum show marcado</h2>
-          <p>
-            Cadastre a próxima apresentação para acompanhar a preparação da
-            banda por aqui.
-          </p>
+        <header className="page-header hero">
+          <div>
+            <h1>Nenhum show marcado</h1>
+            <p>
+              Cadastre a próxima apresentação e a cortina abre: a preparação da
+              banda aparece aqui.
+            </p>
+          </div>
           <button
             type="button"
             className="primary-button"
@@ -360,8 +370,29 @@ function Dashboard({ onNavigate }: DashboardProps) {
           >
             Cadastrar show
           </button>
-        </section>
+        </header>
       )}
+
+      <dl className="band-numbers">
+        <div>
+          <dt>Músicas no repertório</dt>
+          <dd>{songs.length}</dd>
+        </div>
+        <div>
+          <dt>Tempo total de repertório</dt>
+          <dd>{formatTotal(totalDuration(songs))}</dd>
+        </div>
+        <div>
+          <dt>Shows cadastrados</dt>
+          <dd>
+            {shows.length} <small>{plural(doneCount, "realizado", "realizados")}</small>
+          </dd>
+        </div>
+        <div>
+          <dt>Integrantes ativos</dt>
+          <dd>{activeMembers}</dd>
+        </div>
+      </dl>
     </div>
   );
 }

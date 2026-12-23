@@ -7,7 +7,6 @@ import type {
 import {
   CalendarDays,
   ClipboardCheck,
-  Clock3,
   Edit3,
   ListMusic,
   MapPin,
@@ -19,11 +18,13 @@ import {
 import { showsApi } from "../services/api";
 import { errorMessage, useResource } from "../services/useResource";
 import LoadStatus from "../components/LoadStatus";
+import TicketDate from "../components/TicketDate";
 
 import type {
   ApiShow,
   ShowStatus,
 } from "../services/api";
+import { trapFocus } from "../services/focusTrap";
 
 type Show = {
   id: number;
@@ -51,22 +52,6 @@ const emptyForm = {
   status: "Confirmado" as ShowStatus,
   notes: "",
 };
-
-function formatDate(
-  date: string
-) {
-  if (!date) {
-    return "";
-  }
-
-  const [
-    year,
-    month,
-    day,
-  ] = date.split("-");
-
-  return `${day}/${month}/${year}`;
-}
 
 function convertApiShow(show: ApiShow): Show {
   return {
@@ -317,9 +302,6 @@ function Shows({
 
         <div>
 
-          <span className="eyebrow">
-            AGENDA
-          </span>
 
           <h1>
             Shows
@@ -353,7 +335,7 @@ function Shows({
         <div>
 
           <span>
-            TOTAL
+            Total
           </span>
 
           <strong>
@@ -365,7 +347,7 @@ function Shows({
         <div>
 
           <span>
-            CONFIRMADOS
+            Confirmados
           </span>
 
           <strong>
@@ -383,7 +365,7 @@ function Shows({
         <div>
 
           <span>
-            PENDENTES
+            Pendentes
           </span>
 
           <strong>
@@ -401,7 +383,7 @@ function Shows({
         <div>
 
           <span>
-            REALIZADOS
+            Realizados
           </span>
 
           <strong>
@@ -436,6 +418,8 @@ function Shows({
               key={show.id}
             >
 
+
+              <TicketDate date={show.date} />
               <div className="show-main">
 
                 <div className="show-title-row">
@@ -510,98 +494,24 @@ function Shows({
                 </div>
 
                 <div className="show-schedule">
-
-                  <div>
-
-                    <CalendarDays
-                      size={15}
-                    />
-
-                    <span>
-                      DATA
-                    </span>
-
-                    <strong>
-                      {formatDate(
-                        show.date
-                      )}
-                    </strong>
-
-                  </div>
-
-                  <div>
-
-                    <Clock3
-                      size={15}
-                    />
-
-                    <span>
-                      LOAD-IN
-                    </span>
-
-                    <strong>
-                      {show.loadIn ||
-                        "--:--"}
-                    </strong>
-
-                  </div>
-
-                  <div>
-
-                    <Clock3
-                      size={15}
-                    />
-
-                    <span>
-                      PASSAGEM
-                    </span>
-
-                    <strong>
-                      {show.soundcheck ||
-                        "--:--"}
-                    </strong>
-
-                  </div>
-
-                  <div>
-
-                    <Clock3
-                      size={15}
-                    />
-
-                    <span>
-                      SHOW
-                    </span>
-
-                    <strong>
-                      {show.showTime}
-                    </strong>
-
-                  </div>
-
-                  <div>
-
-                    <Clock3
-                      size={15}
-                    />
-
-                    <span>
-                      LIMITE
-                    </span>
-
-                    <strong>
-                      {show.duration} min
-                    </strong>
-
-                  </div>
-
+                  {[
+                    ["Load-in", show.loadIn],
+                    ["Passagem", show.soundcheck],
+                    ["Show", show.showTime],
+                    ["Limite", `${show.duration} min`],
+                  ].map(([label, value]) => (
+                    <div key={label} className={value ? undefined : "to-define"}>
+                      <span>{label}</span>
+                      <strong>{value || "A definir"}</strong>
+                    </div>
+                  ))}
                 </div>
 
                 {show.notes && (
                   <div className="show-notes">
 
                     <span>
-                      OBSERVAÇÕES
+                      Observações
                     </span>
 
                     <p>
@@ -664,6 +574,7 @@ function Shows({
         >
 
           <div
+            ref={trapFocus}
             className="modal show-modal"
             role="dialog"
             aria-modal="true"
@@ -679,9 +590,6 @@ function Shows({
 
               <div>
 
-                <span className="eyebrow">
-                  AGENDA
-                </span>
 
                 <h2 id="show-modal-title">
                   {editingId !== null
@@ -1076,6 +984,7 @@ function Shows({
         >
 
           <div
+            ref={trapFocus}
             className="delete-modal"
             role="alertdialog"
             aria-modal="true"

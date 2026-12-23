@@ -13,6 +13,9 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "../auth/AuthContext";
+import Accessibility from "../components/Accessibility";
+import Logo from "../components/Logo";
+import Scenery from "../components/Scenery";
 import { API_URL } from "../services/http";
 import {
   authApi,
@@ -84,6 +87,8 @@ function readAuthParams(): {
     ),
   };
 }
+
+const LOGIN_VIEW = { scene: "palco", curtain: 1, shift: -0.3, lift: 0.1 } as const;
 
 function Auth() {
   const { user, providers, login, register, error } = useAuth();
@@ -272,23 +277,16 @@ function Auth() {
 
   return (
     <div className="auth-screen">
-      <div className="auth-glow" aria-hidden="true" />
+      <Scenery className="auth-scene" view={LOGIN_VIEW} />
 
-      <div className="auth-card">
-        <div className="auth-brand">
-          <div className="logo-icon">S</div>
-
-          <div className="logo-text">
-            <strong>StageManager</strong>
-            <span>Band Workspace</span>
-          </div>
-        </div>
+      <main className="auth-card">
+        <Logo />
 
         <h1>{heading}</h1>
 
         <p className="auth-subtitle">
           {mode === "register"
-            ? "Sua conta cria um workspace privado para a sua banda."
+            ? "Sua conta cria um espaço só da sua banda."
             : mode === "forgot" || mode === "reset"
               ? "Vamos devolver o acesso à sua conta com segurança."
               : "Acesso restrito: entre para gerenciar shows, setlists e repertório."}
@@ -687,11 +685,13 @@ function Auth() {
         <footer className="auth-footer">
           <Music2 size={15} />
           <span>
-            Seus dados ficam no seu workspace. Você pode exportar ou
+            Só você vê os dados da sua conta. Você pode exportar ou
             excluir a conta a qualquer momento no Perfil.
           </span>
         </footer>
-      </div>
+
+        <Accessibility className="link-button auth-a11y" />
+      </main>
     </div>
   );
 }

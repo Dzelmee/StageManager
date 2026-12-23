@@ -574,7 +574,7 @@ function Profile() {
           <div>
             <h3>Portabilidade dos dados</h3>
             <p>
-              Baixe um arquivo JSON com sua conta, workspaces, músicas,
+              Baixe um arquivo JSON com sua conta, bandas, músicas,
               shows e setlists. Nenhum dado sensível de terceiros é
               incluído.
             </p>
@@ -602,7 +602,7 @@ function Profile() {
               Excluir conta
             </h3>
             <p>
-              A exclusão é definitiva: apaga a conta, o workspace e os
+              A exclusão é definitiva: apaga a conta, a banda e os
               dados da banda que pertencem só a você. Se houver outros
               integrantes, apenas o seu vínculo é removido.
             </p>

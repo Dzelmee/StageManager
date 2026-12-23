@@ -261,6 +261,7 @@
   gap: 7px;
 }
 
+.technical-file-actions a,
 .technical-file-actions button {
   display: flex;
   width: 32px;
@@ -279,6 +280,7 @@
   transition: 0.15s ease;
 }
 
+.technical-file-actions a:hover,
 .technical-file-actions button:hover {
   border-color: #7c5cff;
   color: #fff;
@@ -740,6 +742,7 @@
   gap: 6px;
 }
 
+.technical-file-actions a,
 .technical-file-actions button {
   display: flex;
 
@@ -766,6 +769,7 @@
     background 0.15s ease;
 }
 
+.technical-file-actions a:hover,
 .technical-file-actions button:hover {
   border-color: #6554c7;
   color: #fff;

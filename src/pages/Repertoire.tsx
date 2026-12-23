@@ -1,10 +1,3 @@
-import {
-
-  getSongs,
-
-  saveSongs,
-
-} from "../services/storage";
 
 import { songsApi } from "../services/api";
 
@@ -202,11 +195,7 @@ function Repertoire() {
 
   const [songs, setSongs] =
 
-  useState<Song[]>(() =>
-
-    getSongs<Song[]>()
-
-  );
+  useState<Song[]>([]);
 
   const [search, setSearch] =
 
@@ -309,23 +298,6 @@ useEffect(() => {
 
 
 
-  /*
-
-    Toda vez que songs mudar,
-
-    salvamos automaticamente
-
-    no navegador.
-
-  */
-
-
-
-    useEffect(() => {
-
-      saveSongs(songs);
-
-    }, [songs]);
 
 
 
@@ -452,8 +424,6 @@ useEffect(() => {
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-    // closeModal só zera estados locais, não precisa entrar nas dependências
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [modalOpen, deleteId]);
 
 

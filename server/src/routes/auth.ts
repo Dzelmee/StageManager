@@ -587,7 +587,15 @@ router.get(
   async (request: Request, response: Response) => {
     const auth = request.auth!;
 
-    const [memberships, songs, shows, setlists] =
+    const [
+      memberships,
+      songs,
+      shows,
+      setlists,
+      members,
+      equipment,
+      technicalFiles,
+    ] =
       await Promise.all([
         prisma.bandMember.findMany({
           where: { userId: auth.user.id },
@@ -608,6 +616,18 @@ router.get(
             },
           },
         }),
+        prisma.bandMember.findMany({
+          where: { bandId: auth.bandId },
+        }),
+        prisma.equipment.findMany({
+          where: { bandId: auth.bandId },
+          include: { checklistItems: { select: { showId: true } } },
+        }),
+        // sem o conteúdo, senão o JSON fica enorme
+        prisma.technicalFile.findMany({
+          where: { bandId: auth.bandId },
+          omit: { content: true },
+        }),
       ]);
 
     const payload = {
@@ -626,6 +646,9 @@ router.get(
         songs,
         shows,
         setlists,
+        members,
+        equipment,
+        technicalFiles,
       },
     };
 

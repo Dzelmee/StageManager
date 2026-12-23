@@ -1,8 +1,4 @@
-import {
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
 import {
   ArrowLeft,
@@ -15,42 +11,11 @@ import {
   RotateCcw,
 } from "lucide-react";
 
-import {
-  getEquipment,
-  getMembers,
-  getShows,
-  saveShowChecklist,
-} from "../services/storage";
-
-type Show = {
-  id: number;
-  name: string;
-  venue: string;
-  city: string;
-  date: string;
-  showTime: string;
-  loadIn: string;
-  soundcheck: string;
-  duration: number;
-  status: string;
-  notes: string;
-};
-
-type EquipmentItem = {
-  id: number;
-  name: string;
-  category: string;
-  quantity: number;
-  responsibleId: number | null;
-  status: string;
-  notes: string;
-};
-
-type Member = {
-  id: number;
-  name: string;
-  role: string;
-};
+import LoadStatus from "../components/LoadStatus";
+import { equipmentApi, membersApi, showsApi } from "../services/api";
+import type { ApiEquipment, ApiMember, ApiShow } from "../services/api";
+import { formatDate } from "../services/format";
+import { errorMessage, useResource } from "../services/useResource";
 
 type ChecklistState = {
   [equipmentId: string]: boolean;
@@ -61,85 +26,82 @@ type ShowChecklistProps = {
   onBack: () => void;
 };
 
-function loadShows(): Show[] {
-  return getShows<Show[]>();
-}
+type ChecklistData = {
+  show: ApiShow | null;
+  equipment: ApiEquipment[];
+  members: ApiMember[];
+  checklist: ChecklistState;
+};
 
-function loadEquipment(): EquipmentItem[] {
-  return getEquipment<EquipmentItem[]>();
-}
+const NO_DATA: ChecklistData = {
+  show: null,
+  equipment: [],
+  members: [],
+  checklist: {},
+};
 
-function loadMembers(): Member[] {
-  return getMembers<Member[]>();
-}
+async function loadChecklist(
+  showId: number,
+  signal: AbortSignal
+): Promise<ChecklistData> {
+  const [shows, equipment, members] = await Promise.all([
+    showsApi.list(signal),
+    equipmentApi.list(signal),
+    membersApi.list(signal),
+  ]);
 
-function loadChecklist(
-  showId: number
-): ChecklistState {
-  try {
-    const saved = localStorage.getItem(
-      `stagemanager-checklist-${showId}`
-    );
+  const show = shows.find((item) => item.id === showId) ?? null;
 
-    if (!saved) {
-      return {};
-    }
-
-    const parsed = JSON.parse(saved);
-
-    if (
-      typeof parsed !== "object" ||
-      parsed === null ||
-      Array.isArray(parsed)
-    ) {
-      return {};
-    }
-
-    return parsed;
-  } catch {
-    return {};
-  }
-}
-
-function formatDate(date: string) {
-  if (!date) {
-    return "";
+  if (!show) {
+    return NO_DATA;
   }
 
-  const [year, month, day] =
-    date.split("-");
+  const { equipmentIds } = await showsApi.checklist(showId, signal);
 
-  return `${day}/${month}/${year}`;
+  return {
+    show,
+    equipment,
+    members,
+    checklist: Object.fromEntries(equipmentIds.map((id) => [id, true])),
+  };
 }
 
 function ShowChecklistContent({
   showId,
   onBack,
 }: ShowChecklistProps) {
-  const [shows] =
-    useState<Show[]>(loadShows);
+  const load = useCallback(
+    (signal: AbortSignal) => loadChecklist(showId, signal),
+    [showId]
+  );
+  const { data, setData, loading, error, reload } = useResource(
+    load,
+    NO_DATA
+  );
+  const { show: selectedShow, equipment, members, checklist } = data;
 
-  const [equipment] =
-    useState<EquipmentItem[]>(
-      loadEquipment
-    );
+  const [saveError, setSaveError] = useState("");
+  const pendingSave = useRef<Promise<void>>(Promise.resolve());
 
-  const [members] =
-    useState<Member[]>(loadMembers);
+  function updateChecklist(updated: ChecklistState) {
+    setData((current) => ({ ...current, checklist: updated }));
 
-  const [checklist, setChecklist] =
-    useState<ChecklistState>(() =>
-      loadChecklist(showId)
-    );
+    const ids = Object.keys(updated)
+      .filter((id) => updated[id])
+      .map(Number);
 
-  const selectedShow =
-    shows.find(
-      (show) => show.id === showId
-    ) ?? null;
-
-  useEffect(() => {
-    saveShowChecklist(showId, checklist);
-  }, [checklist, showId]);
+    // um por vez, senão cliques rápidos podem salvar fora de ordem
+    pendingSave.current = pendingSave.current.then(async () => {
+      try {
+        await showsApi.saveChecklist(showId, ids);
+        setSaveError("");
+      } catch (reason) {
+        setSaveError(
+          `A última marcação não foi salva. ${errorMessage(reason)}`
+        );
+      }
+    });
+  }
 
   const completedCount =
     equipment.filter(
@@ -171,10 +133,7 @@ function ShowChecklistContent({
     const key =
       String(equipmentId);
 
-    setChecklist((current) => ({
-      ...current,
-      [key]: !current[key],
-    }));
+    updateChecklist({ ...checklist, [key]: !checklist[key] });
   }
 
   function markAll() {
@@ -186,7 +145,7 @@ function ShowChecklistContent({
         true;
     });
 
-    setChecklist(updated);
+    updateChecklist(updated);
   }
 
   function resetChecklist() {
@@ -198,7 +157,7 @@ function ShowChecklistContent({
       return;
     }
 
-    setChecklist({});
+    updateChecklist({});
   }
 
   function getResponsible(
@@ -215,8 +174,12 @@ function ShowChecklistContent({
 
     return (
       member?.name ??
-      "Integrante removido"
+      "—"
     );
+  }
+
+  if (loading || error) {
+    return <LoadStatus loading={loading} error={error} onRetry={reload} />;
   }
 
   if (!selectedShow) {
@@ -295,6 +258,14 @@ function ShowChecklistContent({
         </div>
 
       </header>
+
+      {saveError && (
+        <LoadStatus
+          loading={false}
+          error={saveError}
+          onRetry={() => updateChecklist(checklist)}
+        />
+      )}
 
       {/* SHOW */}
 

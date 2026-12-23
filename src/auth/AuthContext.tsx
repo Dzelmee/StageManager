@@ -16,6 +16,7 @@ import {
   type RegisterInput,
 } from "../services/api";
 import { ApiError } from "../services/http";
+import { clearStageCache } from "../services/storage";
 
 type AuthContextValue = {
   user: PublicUser | null;
@@ -146,6 +147,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {
       // Mesmo que a chamada falhe, a interface deve sair.
     } finally {
+      clearStageCache();
       setUser(null);
     }
   }, []);

@@ -5,10 +5,6 @@ import {
 } from "react";
 
 import {
-  setStorageItem,
-} from "../services/storage";
-
-import {
   setlistsApi,
   showsApi,
   songsApi,
@@ -129,16 +125,6 @@ function findSetlistForShow(
     candidates.sort((a, b) => a.id - b.id)[0] ??
     null
   );
-}
-
-function getStorageKey(
-  showId: number | null
-) {
-  if (showId === null) {
-    return "stagemanager-setlist-general";
-  }
-
-  return `stagemanager-setlist-${showId}`;
 }
 
 function durationToSeconds(
@@ -344,23 +330,6 @@ function Setlists({
           (show) =>
             show.id === showId
         ) ?? null;
-
-  /*
-    Cada show tem a sua chave, usada pelo Modo Palco.
-    Só grava depois de carregar, para não apagar a cópia
-    salva se a API falhar.
-  */
-
-  useEffect(() => {
-    if (setlistLoading || setlistError) {
-      return;
-    }
-
-    setStorageItem(
-      getStorageKey(showId),
-      setlist
-    );
-  }, [setlist, showId, setlistLoading, setlistError]);
 
   const availableSongs =
     repertoire.filter(

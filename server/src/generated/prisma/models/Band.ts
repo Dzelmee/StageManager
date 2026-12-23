@@ -221,6 +221,7 @@ export type BandWhereInput = {
   members?: Prisma.BandMemberListRelationFilter
   equipment?: Prisma.EquipmentListRelationFilter
   setlists?: Prisma.SetlistListRelationFilter
+  technicalFiles?: Prisma.TechnicalFileListRelationFilter
 }
 
 export type BandOrderByWithRelationInput = {
@@ -234,6 +235,7 @@ export type BandOrderByWithRelationInput = {
   members?: Prisma.BandMemberOrderByRelationAggregateInput
   equipment?: Prisma.EquipmentOrderByRelationAggregateInput
   setlists?: Prisma.SetlistOrderByRelationAggregateInput
+  technicalFiles?: Prisma.TechnicalFileOrderByRelationAggregateInput
 }
 
 export type BandWhereUniqueInput = Prisma.AtLeast<{
@@ -250,6 +252,7 @@ export type BandWhereUniqueInput = Prisma.AtLeast<{
   members?: Prisma.BandMemberListRelationFilter
   equipment?: Prisma.EquipmentListRelationFilter
   setlists?: Prisma.SetlistListRelationFilter
+  technicalFiles?: Prisma.TechnicalFileListRelationFilter
 }, "id">
 
 export type BandOrderByWithAggregationInput = {
@@ -286,6 +289,7 @@ export type BandCreateInput = {
   members?: Prisma.BandMemberCreateNestedManyWithoutBandInput
   equipment?: Prisma.EquipmentCreateNestedManyWithoutBandInput
   setlists?: Prisma.SetlistCreateNestedManyWithoutBandInput
+  technicalFiles?: Prisma.TechnicalFileCreateNestedManyWithoutBandInput
 }
 
 export type BandUncheckedCreateInput = {
@@ -299,6 +303,7 @@ export type BandUncheckedCreateInput = {
   members?: Prisma.BandMemberUncheckedCreateNestedManyWithoutBandInput
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutBandInput
   setlists?: Prisma.SetlistUncheckedCreateNestedManyWithoutBandInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedCreateNestedManyWithoutBandInput
 }
 
 export type BandUpdateInput = {
@@ -311,6 +316,7 @@ export type BandUpdateInput = {
   members?: Prisma.BandMemberUpdateManyWithoutBandNestedInput
   equipment?: Prisma.EquipmentUpdateManyWithoutBandNestedInput
   setlists?: Prisma.SetlistUpdateManyWithoutBandNestedInput
+  technicalFiles?: Prisma.TechnicalFileUpdateManyWithoutBandNestedInput
 }
 
 export type BandUncheckedUpdateInput = {
@@ -324,6 +330,7 @@ export type BandUncheckedUpdateInput = {
   members?: Prisma.BandMemberUncheckedUpdateManyWithoutBandNestedInput
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutBandNestedInput
   setlists?: Prisma.SetlistUncheckedUpdateManyWithoutBandNestedInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedUpdateManyWithoutBandNestedInput
 }
 
 export type BandCreateManyInput = {
@@ -476,6 +483,20 @@ export type BandUpdateOneRequiredWithoutEquipmentNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BandUpdateToOneWithWhereWithoutEquipmentInput, Prisma.BandUpdateWithoutEquipmentInput>, Prisma.BandUncheckedUpdateWithoutEquipmentInput>
 }
 
+export type BandCreateNestedOneWithoutTechnicalFilesInput = {
+  create?: Prisma.XOR<Prisma.BandCreateWithoutTechnicalFilesInput, Prisma.BandUncheckedCreateWithoutTechnicalFilesInput>
+  connectOrCreate?: Prisma.BandCreateOrConnectWithoutTechnicalFilesInput
+  connect?: Prisma.BandWhereUniqueInput
+}
+
+export type BandUpdateOneRequiredWithoutTechnicalFilesNestedInput = {
+  create?: Prisma.XOR<Prisma.BandCreateWithoutTechnicalFilesInput, Prisma.BandUncheckedCreateWithoutTechnicalFilesInput>
+  connectOrCreate?: Prisma.BandCreateOrConnectWithoutTechnicalFilesInput
+  upsert?: Prisma.BandUpsertWithoutTechnicalFilesInput
+  connect?: Prisma.BandWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BandUpdateToOneWithWhereWithoutTechnicalFilesInput, Prisma.BandUpdateWithoutTechnicalFilesInput>, Prisma.BandUncheckedUpdateWithoutTechnicalFilesInput>
+}
+
 export type BandCreateWithoutShowsInput = {
   name: string
   genre?: string | null
@@ -485,6 +506,7 @@ export type BandCreateWithoutShowsInput = {
   members?: Prisma.BandMemberCreateNestedManyWithoutBandInput
   equipment?: Prisma.EquipmentCreateNestedManyWithoutBandInput
   setlists?: Prisma.SetlistCreateNestedManyWithoutBandInput
+  technicalFiles?: Prisma.TechnicalFileCreateNestedManyWithoutBandInput
 }
 
 export type BandUncheckedCreateWithoutShowsInput = {
@@ -497,6 +519,7 @@ export type BandUncheckedCreateWithoutShowsInput = {
   members?: Prisma.BandMemberUncheckedCreateNestedManyWithoutBandInput
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutBandInput
   setlists?: Prisma.SetlistUncheckedCreateNestedManyWithoutBandInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedCreateNestedManyWithoutBandInput
 }
 
 export type BandCreateOrConnectWithoutShowsInput = {
@@ -524,6 +547,7 @@ export type BandUpdateWithoutShowsInput = {
   members?: Prisma.BandMemberUpdateManyWithoutBandNestedInput
   equipment?: Prisma.EquipmentUpdateManyWithoutBandNestedInput
   setlists?: Prisma.SetlistUpdateManyWithoutBandNestedInput
+  technicalFiles?: Prisma.TechnicalFileUpdateManyWithoutBandNestedInput
 }
 
 export type BandUncheckedUpdateWithoutShowsInput = {
@@ -536,6 +560,7 @@ export type BandUncheckedUpdateWithoutShowsInput = {
   members?: Prisma.BandMemberUncheckedUpdateManyWithoutBandNestedInput
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutBandNestedInput
   setlists?: Prisma.SetlistUncheckedUpdateManyWithoutBandNestedInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedUpdateManyWithoutBandNestedInput
 }
 
 export type BandCreateWithoutSongsInput = {
@@ -547,6 +572,7 @@ export type BandCreateWithoutSongsInput = {
   members?: Prisma.BandMemberCreateNestedManyWithoutBandInput
   equipment?: Prisma.EquipmentCreateNestedManyWithoutBandInput
   setlists?: Prisma.SetlistCreateNestedManyWithoutBandInput
+  technicalFiles?: Prisma.TechnicalFileCreateNestedManyWithoutBandInput
 }
 
 export type BandUncheckedCreateWithoutSongsInput = {
@@ -559,6 +585,7 @@ export type BandUncheckedCreateWithoutSongsInput = {
   members?: Prisma.BandMemberUncheckedCreateNestedManyWithoutBandInput
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutBandInput
   setlists?: Prisma.SetlistUncheckedCreateNestedManyWithoutBandInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedCreateNestedManyWithoutBandInput
 }
 
 export type BandCreateOrConnectWithoutSongsInput = {
@@ -586,6 +613,7 @@ export type BandUpdateWithoutSongsInput = {
   members?: Prisma.BandMemberUpdateManyWithoutBandNestedInput
   equipment?: Prisma.EquipmentUpdateManyWithoutBandNestedInput
   setlists?: Prisma.SetlistUpdateManyWithoutBandNestedInput
+  technicalFiles?: Prisma.TechnicalFileUpdateManyWithoutBandNestedInput
 }
 
 export type BandUncheckedUpdateWithoutSongsInput = {
@@ -598,6 +626,7 @@ export type BandUncheckedUpdateWithoutSongsInput = {
   members?: Prisma.BandMemberUncheckedUpdateManyWithoutBandNestedInput
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutBandNestedInput
   setlists?: Prisma.SetlistUncheckedUpdateManyWithoutBandNestedInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedUpdateManyWithoutBandNestedInput
 }
 
 export type BandCreateWithoutSetlistsInput = {
@@ -609,6 +638,7 @@ export type BandCreateWithoutSetlistsInput = {
   songs?: Prisma.SongCreateNestedManyWithoutBandInput
   members?: Prisma.BandMemberCreateNestedManyWithoutBandInput
   equipment?: Prisma.EquipmentCreateNestedManyWithoutBandInput
+  technicalFiles?: Prisma.TechnicalFileCreateNestedManyWithoutBandInput
 }
 
 export type BandUncheckedCreateWithoutSetlistsInput = {
@@ -621,6 +651,7 @@ export type BandUncheckedCreateWithoutSetlistsInput = {
   songs?: Prisma.SongUncheckedCreateNestedManyWithoutBandInput
   members?: Prisma.BandMemberUncheckedCreateNestedManyWithoutBandInput
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutBandInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedCreateNestedManyWithoutBandInput
 }
 
 export type BandCreateOrConnectWithoutSetlistsInput = {
@@ -648,6 +679,7 @@ export type BandUpdateWithoutSetlistsInput = {
   songs?: Prisma.SongUpdateManyWithoutBandNestedInput
   members?: Prisma.BandMemberUpdateManyWithoutBandNestedInput
   equipment?: Prisma.EquipmentUpdateManyWithoutBandNestedInput
+  technicalFiles?: Prisma.TechnicalFileUpdateManyWithoutBandNestedInput
 }
 
 export type BandUncheckedUpdateWithoutSetlistsInput = {
@@ -660,6 +692,7 @@ export type BandUncheckedUpdateWithoutSetlistsInput = {
   songs?: Prisma.SongUncheckedUpdateManyWithoutBandNestedInput
   members?: Prisma.BandMemberUncheckedUpdateManyWithoutBandNestedInput
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutBandNestedInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedUpdateManyWithoutBandNestedInput
 }
 
 export type BandCreateWithoutMembersInput = {
@@ -671,6 +704,7 @@ export type BandCreateWithoutMembersInput = {
   songs?: Prisma.SongCreateNestedManyWithoutBandInput
   equipment?: Prisma.EquipmentCreateNestedManyWithoutBandInput
   setlists?: Prisma.SetlistCreateNestedManyWithoutBandInput
+  technicalFiles?: Prisma.TechnicalFileCreateNestedManyWithoutBandInput
 }
 
 export type BandUncheckedCreateWithoutMembersInput = {
@@ -683,6 +717,7 @@ export type BandUncheckedCreateWithoutMembersInput = {
   songs?: Prisma.SongUncheckedCreateNestedManyWithoutBandInput
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutBandInput
   setlists?: Prisma.SetlistUncheckedCreateNestedManyWithoutBandInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedCreateNestedManyWithoutBandInput
 }
 
 export type BandCreateOrConnectWithoutMembersInput = {
@@ -710,6 +745,7 @@ export type BandUpdateWithoutMembersInput = {
   songs?: Prisma.SongUpdateManyWithoutBandNestedInput
   equipment?: Prisma.EquipmentUpdateManyWithoutBandNestedInput
   setlists?: Prisma.SetlistUpdateManyWithoutBandNestedInput
+  technicalFiles?: Prisma.TechnicalFileUpdateManyWithoutBandNestedInput
 }
 
 export type BandUncheckedUpdateWithoutMembersInput = {
@@ -722,6 +758,7 @@ export type BandUncheckedUpdateWithoutMembersInput = {
   songs?: Prisma.SongUncheckedUpdateManyWithoutBandNestedInput
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutBandNestedInput
   setlists?: Prisma.SetlistUncheckedUpdateManyWithoutBandNestedInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedUpdateManyWithoutBandNestedInput
 }
 
 export type BandCreateWithoutEquipmentInput = {
@@ -733,6 +770,7 @@ export type BandCreateWithoutEquipmentInput = {
   songs?: Prisma.SongCreateNestedManyWithoutBandInput
   members?: Prisma.BandMemberCreateNestedManyWithoutBandInput
   setlists?: Prisma.SetlistCreateNestedManyWithoutBandInput
+  technicalFiles?: Prisma.TechnicalFileCreateNestedManyWithoutBandInput
 }
 
 export type BandUncheckedCreateWithoutEquipmentInput = {
@@ -745,6 +783,7 @@ export type BandUncheckedCreateWithoutEquipmentInput = {
   songs?: Prisma.SongUncheckedCreateNestedManyWithoutBandInput
   members?: Prisma.BandMemberUncheckedCreateNestedManyWithoutBandInput
   setlists?: Prisma.SetlistUncheckedCreateNestedManyWithoutBandInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedCreateNestedManyWithoutBandInput
 }
 
 export type BandCreateOrConnectWithoutEquipmentInput = {
@@ -772,6 +811,7 @@ export type BandUpdateWithoutEquipmentInput = {
   songs?: Prisma.SongUpdateManyWithoutBandNestedInput
   members?: Prisma.BandMemberUpdateManyWithoutBandNestedInput
   setlists?: Prisma.SetlistUpdateManyWithoutBandNestedInput
+  technicalFiles?: Prisma.TechnicalFileUpdateManyWithoutBandNestedInput
 }
 
 export type BandUncheckedUpdateWithoutEquipmentInput = {
@@ -783,6 +823,73 @@ export type BandUncheckedUpdateWithoutEquipmentInput = {
   shows?: Prisma.ShowUncheckedUpdateManyWithoutBandNestedInput
   songs?: Prisma.SongUncheckedUpdateManyWithoutBandNestedInput
   members?: Prisma.BandMemberUncheckedUpdateManyWithoutBandNestedInput
+  setlists?: Prisma.SetlistUncheckedUpdateManyWithoutBandNestedInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedUpdateManyWithoutBandNestedInput
+}
+
+export type BandCreateWithoutTechnicalFilesInput = {
+  name: string
+  genre?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  shows?: Prisma.ShowCreateNestedManyWithoutBandInput
+  songs?: Prisma.SongCreateNestedManyWithoutBandInput
+  members?: Prisma.BandMemberCreateNestedManyWithoutBandInput
+  equipment?: Prisma.EquipmentCreateNestedManyWithoutBandInput
+  setlists?: Prisma.SetlistCreateNestedManyWithoutBandInput
+}
+
+export type BandUncheckedCreateWithoutTechnicalFilesInput = {
+  id?: number
+  name: string
+  genre?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  shows?: Prisma.ShowUncheckedCreateNestedManyWithoutBandInput
+  songs?: Prisma.SongUncheckedCreateNestedManyWithoutBandInput
+  members?: Prisma.BandMemberUncheckedCreateNestedManyWithoutBandInput
+  equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutBandInput
+  setlists?: Prisma.SetlistUncheckedCreateNestedManyWithoutBandInput
+}
+
+export type BandCreateOrConnectWithoutTechnicalFilesInput = {
+  where: Prisma.BandWhereUniqueInput
+  create: Prisma.XOR<Prisma.BandCreateWithoutTechnicalFilesInput, Prisma.BandUncheckedCreateWithoutTechnicalFilesInput>
+}
+
+export type BandUpsertWithoutTechnicalFilesInput = {
+  update: Prisma.XOR<Prisma.BandUpdateWithoutTechnicalFilesInput, Prisma.BandUncheckedUpdateWithoutTechnicalFilesInput>
+  create: Prisma.XOR<Prisma.BandCreateWithoutTechnicalFilesInput, Prisma.BandUncheckedCreateWithoutTechnicalFilesInput>
+  where?: Prisma.BandWhereInput
+}
+
+export type BandUpdateToOneWithWhereWithoutTechnicalFilesInput = {
+  where?: Prisma.BandWhereInput
+  data: Prisma.XOR<Prisma.BandUpdateWithoutTechnicalFilesInput, Prisma.BandUncheckedUpdateWithoutTechnicalFilesInput>
+}
+
+export type BandUpdateWithoutTechnicalFilesInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  genre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  shows?: Prisma.ShowUpdateManyWithoutBandNestedInput
+  songs?: Prisma.SongUpdateManyWithoutBandNestedInput
+  members?: Prisma.BandMemberUpdateManyWithoutBandNestedInput
+  equipment?: Prisma.EquipmentUpdateManyWithoutBandNestedInput
+  setlists?: Prisma.SetlistUpdateManyWithoutBandNestedInput
+}
+
+export type BandUncheckedUpdateWithoutTechnicalFilesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  genre?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  shows?: Prisma.ShowUncheckedUpdateManyWithoutBandNestedInput
+  songs?: Prisma.SongUncheckedUpdateManyWithoutBandNestedInput
+  members?: Prisma.BandMemberUncheckedUpdateManyWithoutBandNestedInput
+  equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutBandNestedInput
   setlists?: Prisma.SetlistUncheckedUpdateManyWithoutBandNestedInput
 }
 
@@ -797,6 +904,7 @@ export type BandCountOutputType = {
   members: number
   equipment: number
   setlists: number
+  technicalFiles: number
 }
 
 export type BandCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -805,6 +913,7 @@ export type BandCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   members?: boolean | BandCountOutputTypeCountMembersArgs
   equipment?: boolean | BandCountOutputTypeCountEquipmentArgs
   setlists?: boolean | BandCountOutputTypeCountSetlistsArgs
+  technicalFiles?: boolean | BandCountOutputTypeCountTechnicalFilesArgs
 }
 
 /**
@@ -852,6 +961,13 @@ export type BandCountOutputTypeCountSetlistsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.SetlistWhereInput
 }
 
+/**
+ * BandCountOutputType without action
+ */
+export type BandCountOutputTypeCountTechnicalFilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TechnicalFileWhereInput
+}
+
 
 export type BandSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -864,6 +980,7 @@ export type BandSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   members?: boolean | Prisma.Band$membersArgs<ExtArgs>
   equipment?: boolean | Prisma.Band$equipmentArgs<ExtArgs>
   setlists?: boolean | Prisma.Band$setlistsArgs<ExtArgs>
+  technicalFiles?: boolean | Prisma.Band$technicalFilesArgs<ExtArgs>
   _count?: boolean | Prisma.BandCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["band"]>
 
@@ -898,6 +1015,7 @@ export type BandInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   members?: boolean | Prisma.Band$membersArgs<ExtArgs>
   equipment?: boolean | Prisma.Band$equipmentArgs<ExtArgs>
   setlists?: boolean | Prisma.Band$setlistsArgs<ExtArgs>
+  technicalFiles?: boolean | Prisma.Band$technicalFilesArgs<ExtArgs>
   _count?: boolean | Prisma.BandCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BandIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -911,6 +1029,7 @@ export type $BandPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     members: Prisma.$BandMemberPayload<ExtArgs>[]
     equipment: Prisma.$EquipmentPayload<ExtArgs>[]
     setlists: Prisma.$SetlistPayload<ExtArgs>[]
+    technicalFiles: Prisma.$TechnicalFilePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1317,6 +1436,7 @@ export interface Prisma__BandClient<T, Null = never, ExtArgs extends runtime.Typ
   members<T extends Prisma.Band$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Band$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BandMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   equipment<T extends Prisma.Band$equipmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Band$equipmentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   setlists<T extends Prisma.Band$setlistsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Band$setlistsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SetlistPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  technicalFiles<T extends Prisma.Band$technicalFilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Band$technicalFilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TechnicalFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1861,6 +1981,30 @@ export type Band$setlistsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.SetlistScalarFieldEnum | Prisma.SetlistScalarFieldEnum[]
+}
+
+/**
+ * Band.technicalFiles
+ */
+export type Band$technicalFilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TechnicalFile
+   */
+  select?: Prisma.TechnicalFileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TechnicalFile
+   */
+  omit?: Prisma.TechnicalFileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicalFileInclude<ExtArgs> | null
+  where?: Prisma.TechnicalFileWhereInput
+  orderBy?: Prisma.TechnicalFileOrderByWithRelationInput | Prisma.TechnicalFileOrderByWithRelationInput[]
+  cursor?: Prisma.TechnicalFileWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TechnicalFileScalarFieldEnum | Prisma.TechnicalFileScalarFieldEnum[]
 }
 
 /**

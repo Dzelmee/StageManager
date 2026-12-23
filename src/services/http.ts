@@ -22,6 +22,7 @@ async function request<T>(
   options: RequestOptions = {}
 ): Promise<T> {
   const hasBody = options.body !== undefined;
+  const isFile = options.body instanceof Blob;
 
   let response: Response;
 
@@ -29,9 +30,17 @@ async function request<T>(
     response = await fetch(`${API_URL}${path}`, {
       method: options.method ?? "GET",
       headers: hasBody
-        ? { "Content-Type": "application/json" }
+        ? {
+            "Content-Type": isFile
+              ? "application/octet-stream"
+              : "application/json",
+          }
         : undefined,
-      body: hasBody ? JSON.stringify(options.body) : undefined,
+      body: isFile
+        ? (options.body as Blob)
+        : hasBody
+          ? JSON.stringify(options.body)
+          : undefined,
       // A sessão vive em cookie HttpOnly: o navegador só o envia
       // quando pedimos credenciais explicitamente.
       credentials: "include",
@@ -89,6 +98,9 @@ export const http = {
 
   put: <T>(path: string, body: unknown) =>
     request<T>(path, { method: "PUT", body }),
+
+  upload: <T>(path: string, file: Blob) =>
+    request<T>(path, { method: "PUT", body: file }),
 
   delete: <T = void>(path: string, body?: unknown) =>
     request<T>(path, { method: "DELETE", body }),

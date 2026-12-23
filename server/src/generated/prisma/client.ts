@@ -75,6 +75,16 @@ export type BandMember = Prisma.BandMemberModel
  */
 export type Equipment = Prisma.EquipmentModel
 /**
+ * Model TechnicalFile
+ * 
+ */
+export type TechnicalFile = Prisma.TechnicalFileModel
+/**
+ * Model ChecklistItem
+ * 
+ */
+export type ChecklistItem = Prisma.ChecklistItemModel
+/**
  * Model User
  * 
  */

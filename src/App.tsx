@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { useAuth } from "./auth/AuthContext";
 import Sidebar from "./components/Sidebar";
 import Auth from "./pages/Auth";
@@ -13,30 +11,12 @@ import ShowChecklist from "./pages/ShowChecklist";
 import Shows from "./pages/Shows";
 import StageMode from "./pages/StageMode";
 import TechnicalFiles from "./pages/TechnicalFiles";
+import { useHashRoute } from "./services/navigation";
 
 function App() {
   const { user, loading } = useAuth();
 
-  const [page, setPage] = useState("dashboard");
-
-  const [selectedShowId, setSelectedShowId] = useState<number | null>(
-    null
-  );
-
-  function openShowSetlist(showId: number) {
-    setSelectedShowId(showId);
-    setPage("setlists");
-  }
-
-  function openShowChecklist(showId: number) {
-    setSelectedShowId(showId);
-    setPage("checklist");
-  }
-
-  function openGeneralSetlist() {
-    setSelectedShowId(null);
-    setPage("setlists");
-  }
+  const { page, showId: selectedShowId, navigate } = useHashRoute();
 
   if (loading) {
     return (
@@ -56,7 +36,7 @@ function App() {
   function renderPage() {
     switch (page) {
       case "dashboard":
-        return <Dashboard onNavigate={setPage} />;
+        return <Dashboard onNavigate={navigate} />;
 
       case "repertoire":
         return <Repertoire />;
@@ -64,8 +44,8 @@ function App() {
       case "shows":
         return (
           <Shows
-            onOpenSetlist={openShowSetlist}
-            onOpenChecklist={openShowChecklist}
+            onOpenSetlist={(id) => navigate("setlists", id)}
+            onOpenChecklist={(id) => navigate("checklist", id)}
           />
         );
 
@@ -80,13 +60,13 @@ function App() {
 
       case "checklist":
         if (selectedShowId === null) {
-          return <Dashboard onNavigate={setPage} />;
+          return <Dashboard onNavigate={navigate} />;
         }
 
         return (
           <ShowChecklist
             showId={selectedShowId}
-            onBack={() => setPage("shows")}
+            onBack={() => navigate("shows")}
           />
         );
 
@@ -106,7 +86,7 @@ function App() {
         return <StageMode />;
 
       default:
-        return <Dashboard onNavigate={setPage} />;
+        return <Dashboard onNavigate={navigate} />;
     }
   }
 
@@ -114,14 +94,7 @@ function App() {
     <div className="app">
       <Sidebar
         page={page}
-        setPage={(newPage) => {
-          if (newPage === "setlists") {
-            openGeneralSetlist();
-            return;
-          }
-
-          setPage(newPage);
-        }}
+        setPage={navigate}
       />
 
       <main className="main-content">{renderPage()}</main>

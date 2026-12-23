@@ -1,8 +1,4 @@
-import {
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
   ArrowLeft,
@@ -17,137 +13,72 @@ import {
   RotateCcw,
 } from "lucide-react";
 
+import { useAuth } from "../auth/AuthContext";
+import LoadStatus from "../components/LoadStatus";
+import { showsApi } from "../services/api";
+import type { ApiShow, ApiSong } from "../services/api";
+import { formatDate, formatSeconds, todayIso } from "../services/format";
 import {
-  getShows,
-  getShowSetlist,
+  cacheShows,
+  getCachedShows,
   getStagePosition,
   saveStagePosition,
 } from "../services/storage";
+import { useResource } from "../services/useResource";
 
-type Song = {
-  id: number;
-  title: string;
-  artist: string;
-  bpm: number;
-  key: string;
-  tuning: string;
-  duration: string;
-  status: string;
+type StageData = {
+  shows: ApiShow[];
+  offline: boolean;
 };
 
-type Show = {
-  id: number;
-  name: string;
-  venue: string;
-  city: string;
-  date: string;
-  showTime: string;
-  loadIn: string;
-  soundcheck: string;
-  duration: number;
-  status: string;
-  notes: string;
-};
+const NO_DATA: StageData = { shows: [], offline: false };
 
-function loadShowSetlist(
-  showId: number
-): Song[] {
-  return getShowSetlist<Song[]>(
-    showId
-  );
+// pega a mais antiga, igual na tela de Setlists
+function setlistSongs(show: ApiShow): ApiSong[] {
+  const [setlist] = [...(show.setlists ?? [])].sort((a, b) => a.id - b.id);
+
+  return setlist?.songs.map((item) => item.song) ?? [];
 }
 
-function durationToSeconds(
-  duration: string
-) {
-  const parts = duration.split(":");
+// shows que já passaram ficam no fim
+function sortForStage(shows: ApiShow[]): ApiShow[] {
+  const today = todayIso();
+  const isPast = (show: ApiShow) => show.date.slice(0, 10) < today;
 
-  // sem o ":" o segundo valor viria undefined e a soma daria NaN
-  if (parts.length !== 2) {
-    return 0;
-  }
-
-  const [minutes, seconds] =
-    parts.map(Number);
-
-  if (
-    Number.isNaN(minutes) ||
-    Number.isNaN(seconds)
-  ) {
-    return 0;
-  }
-
-  return (
-    minutes * 60 +
-    seconds
-  );
-}
-
-function formatSeconds(
-  totalSeconds: number
-) {
-  const safe =
-    Math.max(
-      0,
-      Math.floor(totalSeconds)
-    );
-
-  const hours =
-    Math.floor(
-      safe / 3600
-    );
-
-  const minutes =
-    Math.floor(
-      (safe % 3600) / 60
-    );
-
-  const seconds =
-    safe % 60;
-
-  if (hours > 0) {
-    return `${hours}:${String(
-      minutes
-    ).padStart(
-      2,
-      "0"
-    )}:${String(
-      seconds
-    ).padStart(
-      2,
-      "0"
-    )}`;
-  }
-
-  return `${minutes}:${String(
-    seconds
-  ).padStart(
-    2,
-    "0"
-  )}`;
-}
-
-function formatDate(
-  date: string
-) {
-  if (!date) {
-    return "";
-  }
-
-  const [
-    year,
-    month,
-    day,
-  ] = date.split("-");
-
-  return `${day}/${month}/${year}`;
+  return [
+    ...shows.filter((show) => !isPast(show)),
+    ...shows.filter(isPast).reverse(),
+  ];
 }
 
 function StageMode() {
-  const [shows] =
-    useState<Show[]>(() =>
-      getShows<Show[]>()
-    );
+  const bandId = useAuth().user?.bandId ?? 0;
+
+  const load = useCallback(
+    async (signal: AbortSignal): Promise<StageData> => {
+      try {
+        const shows = await showsApi.list(signal);
+        cacheShows(bandId, shows);
+        return { shows: sortForStage(shows), offline: false };
+      } catch (error) {
+        const cached = getCachedShows(bandId);
+
+        if (signal.aborted || !cached) {
+          throw error;
+        }
+
+        return { shows: sortForStage(cached), offline: true };
+      }
+    },
+    [bandId]
+  );
+
+  const {
+    data: { shows, offline },
+    loading,
+    error,
+    reload,
+  } = useResource(load, NO_DATA);
 
   const [
     selectedShowId,
@@ -157,7 +88,7 @@ function StageMode() {
   );
 
   const [songs, setSongs] =
-    useState<Song[]>([]);
+    useState<ApiSong[]>([]);
 
   const [
     currentIndex,
@@ -171,16 +102,15 @@ function StageMode() {
         selectedShowId
     ) ?? null;
 
-  function selectShow(showId: number) {
-    const loadedSongs = loadShowSetlist(showId);
-    const savedPosition = getStagePosition(showId);
-    const parsedPosition = savedPosition ? Number(savedPosition) : 0;
-    const validPosition = Number.isInteger(parsedPosition) &&
-      parsedPosition >= 0 && parsedPosition < loadedSongs.length;
+  function selectShow(show: ApiShow) {
+    const loadedSongs = setlistSongs(show);
+    const position = getStagePosition(show.id);
 
     setSongs(loadedSongs);
-    setCurrentIndex(validPosition ? parsedPosition : 0);
-    setSelectedShowId(showId);
+    setCurrentIndex(
+      position >= 0 && position < loadedSongs.length ? position : 0
+    );
+    setSelectedShowId(show.id);
   }
 
   function backToShows() {
@@ -236,9 +166,7 @@ function StageMode() {
         .reduce(
           (total, song) =>
             total +
-            durationToSeconds(
-              song.duration
-            ),
+            (song.duration ?? 0),
           0
         );
     }, [
@@ -373,22 +301,29 @@ function StageMode() {
 
         </header>
 
+        <LoadStatus loading={loading} error={error} onRetry={reload} />
+
+        {offline && (
+          <p className="load-status" role="status">
+            Sem conexão com o servidor. Mostrando a última cópia salva neste
+            navegador.
+          </p>
+        )}
+
         <section className="stage-show-selector">
 
           {shows.map(
             (show) => {
 
               const showSongs =
-                loadShowSetlist(
-                  show.id
-                );
+                setlistSongs(show);
 
               return (
                 <button
                   type="button"
                   key={show.id}
                   className="stage-show-card"
-                  onClick={() => selectShow(show.id)}
+                  onClick={() => selectShow(show)}
                 >
 
                   <div className="stage-show-card-top">
@@ -471,7 +406,7 @@ function StageMode() {
             }
           )}
 
-          {shows.length === 0 && (
+          {!loading && !error && shows.length === 0 && (
 
             <div className="stage-no-shows">
 
@@ -728,7 +663,9 @@ function StageMode() {
               </span>
 
               <strong>
-                {currentSong.duration}
+                {currentSong.duration
+                  ? formatSeconds(currentSong.duration)
+                  : "—"}
               </strong>
 
             </div>

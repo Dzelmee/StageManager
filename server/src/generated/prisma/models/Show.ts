@@ -298,6 +298,8 @@ export type ShowWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Show"> | Date | string
   band?: Prisma.XOR<Prisma.BandScalarRelationFilter, Prisma.BandWhereInput>
   setlists?: Prisma.SetlistListRelationFilter
+  technicalFiles?: Prisma.TechnicalFileListRelationFilter
+  checklistItems?: Prisma.ChecklistItemListRelationFilter
 }
 
 export type ShowOrderByWithRelationInput = {
@@ -317,6 +319,8 @@ export type ShowOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   band?: Prisma.BandOrderByWithRelationInput
   setlists?: Prisma.SetlistOrderByRelationAggregateInput
+  technicalFiles?: Prisma.TechnicalFileOrderByRelationAggregateInput
+  checklistItems?: Prisma.ChecklistItemOrderByRelationAggregateInput
 }
 
 export type ShowWhereUniqueInput = Prisma.AtLeast<{
@@ -339,6 +343,8 @@ export type ShowWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Show"> | Date | string
   band?: Prisma.XOR<Prisma.BandScalarRelationFilter, Prisma.BandWhereInput>
   setlists?: Prisma.SetlistListRelationFilter
+  technicalFiles?: Prisma.TechnicalFileListRelationFilter
+  checklistItems?: Prisma.ChecklistItemListRelationFilter
 }, "id">
 
 export type ShowOrderByWithAggregationInput = {
@@ -398,6 +404,8 @@ export type ShowCreateInput = {
   updatedAt?: Date | string
   band: Prisma.BandCreateNestedOneWithoutShowsInput
   setlists?: Prisma.SetlistCreateNestedManyWithoutShowInput
+  technicalFiles?: Prisma.TechnicalFileCreateNestedManyWithoutShowInput
+  checklistItems?: Prisma.ChecklistItemCreateNestedManyWithoutShowInput
 }
 
 export type ShowUncheckedCreateInput = {
@@ -416,6 +424,8 @@ export type ShowUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   setlists?: Prisma.SetlistUncheckedCreateNestedManyWithoutShowInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedCreateNestedManyWithoutShowInput
+  checklistItems?: Prisma.ChecklistItemUncheckedCreateNestedManyWithoutShowInput
 }
 
 export type ShowUpdateInput = {
@@ -433,6 +443,8 @@ export type ShowUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   band?: Prisma.BandUpdateOneRequiredWithoutShowsNestedInput
   setlists?: Prisma.SetlistUpdateManyWithoutShowNestedInput
+  technicalFiles?: Prisma.TechnicalFileUpdateManyWithoutShowNestedInput
+  checklistItems?: Prisma.ChecklistItemUpdateManyWithoutShowNestedInput
 }
 
 export type ShowUncheckedUpdateInput = {
@@ -451,6 +463,8 @@ export type ShowUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   setlists?: Prisma.SetlistUncheckedUpdateManyWithoutShowNestedInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedUpdateManyWithoutShowNestedInput
+  checklistItems?: Prisma.ChecklistItemUncheckedUpdateManyWithoutShowNestedInput
 }
 
 export type ShowCreateManyInput = {
@@ -580,6 +594,11 @@ export type ShowNullableScalarRelationFilter = {
   isNot?: Prisma.ShowWhereInput | null
 }
 
+export type ShowScalarRelationFilter = {
+  is?: Prisma.ShowWhereInput
+  isNot?: Prisma.ShowWhereInput
+}
+
 export type ShowCreateNestedManyWithoutBandInput = {
   create?: Prisma.XOR<Prisma.ShowCreateWithoutBandInput, Prisma.ShowUncheckedCreateWithoutBandInput> | Prisma.ShowCreateWithoutBandInput[] | Prisma.ShowUncheckedCreateWithoutBandInput[]
   connectOrCreate?: Prisma.ShowCreateOrConnectWithoutBandInput | Prisma.ShowCreateOrConnectWithoutBandInput[]
@@ -646,6 +665,36 @@ export type ShowUpdateOneWithoutSetlistsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ShowUpdateToOneWithWhereWithoutSetlistsInput, Prisma.ShowUpdateWithoutSetlistsInput>, Prisma.ShowUncheckedUpdateWithoutSetlistsInput>
 }
 
+export type ShowCreateNestedOneWithoutTechnicalFilesInput = {
+  create?: Prisma.XOR<Prisma.ShowCreateWithoutTechnicalFilesInput, Prisma.ShowUncheckedCreateWithoutTechnicalFilesInput>
+  connectOrCreate?: Prisma.ShowCreateOrConnectWithoutTechnicalFilesInput
+  connect?: Prisma.ShowWhereUniqueInput
+}
+
+export type ShowUpdateOneWithoutTechnicalFilesNestedInput = {
+  create?: Prisma.XOR<Prisma.ShowCreateWithoutTechnicalFilesInput, Prisma.ShowUncheckedCreateWithoutTechnicalFilesInput>
+  connectOrCreate?: Prisma.ShowCreateOrConnectWithoutTechnicalFilesInput
+  upsert?: Prisma.ShowUpsertWithoutTechnicalFilesInput
+  disconnect?: Prisma.ShowWhereInput | boolean
+  delete?: Prisma.ShowWhereInput | boolean
+  connect?: Prisma.ShowWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShowUpdateToOneWithWhereWithoutTechnicalFilesInput, Prisma.ShowUpdateWithoutTechnicalFilesInput>, Prisma.ShowUncheckedUpdateWithoutTechnicalFilesInput>
+}
+
+export type ShowCreateNestedOneWithoutChecklistItemsInput = {
+  create?: Prisma.XOR<Prisma.ShowCreateWithoutChecklistItemsInput, Prisma.ShowUncheckedCreateWithoutChecklistItemsInput>
+  connectOrCreate?: Prisma.ShowCreateOrConnectWithoutChecklistItemsInput
+  connect?: Prisma.ShowWhereUniqueInput
+}
+
+export type ShowUpdateOneRequiredWithoutChecklistItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ShowCreateWithoutChecklistItemsInput, Prisma.ShowUncheckedCreateWithoutChecklistItemsInput>
+  connectOrCreate?: Prisma.ShowCreateOrConnectWithoutChecklistItemsInput
+  upsert?: Prisma.ShowUpsertWithoutChecklistItemsInput
+  connect?: Prisma.ShowWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShowUpdateToOneWithWhereWithoutChecklistItemsInput, Prisma.ShowUpdateWithoutChecklistItemsInput>, Prisma.ShowUncheckedUpdateWithoutChecklistItemsInput>
+}
+
 export type ShowCreateWithoutBandInput = {
   name: string
   venue: string
@@ -660,6 +709,8 @@ export type ShowCreateWithoutBandInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   setlists?: Prisma.SetlistCreateNestedManyWithoutShowInput
+  technicalFiles?: Prisma.TechnicalFileCreateNestedManyWithoutShowInput
+  checklistItems?: Prisma.ChecklistItemCreateNestedManyWithoutShowInput
 }
 
 export type ShowUncheckedCreateWithoutBandInput = {
@@ -677,6 +728,8 @@ export type ShowUncheckedCreateWithoutBandInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   setlists?: Prisma.SetlistUncheckedCreateNestedManyWithoutShowInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedCreateNestedManyWithoutShowInput
+  checklistItems?: Prisma.ChecklistItemUncheckedCreateNestedManyWithoutShowInput
 }
 
 export type ShowCreateOrConnectWithoutBandInput = {
@@ -739,6 +792,8 @@ export type ShowCreateWithoutSetlistsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   band: Prisma.BandCreateNestedOneWithoutShowsInput
+  technicalFiles?: Prisma.TechnicalFileCreateNestedManyWithoutShowInput
+  checklistItems?: Prisma.ChecklistItemCreateNestedManyWithoutShowInput
 }
 
 export type ShowUncheckedCreateWithoutSetlistsInput = {
@@ -756,6 +811,8 @@ export type ShowUncheckedCreateWithoutSetlistsInput = {
   bandId: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  technicalFiles?: Prisma.TechnicalFileUncheckedCreateNestedManyWithoutShowInput
+  checklistItems?: Prisma.ChecklistItemUncheckedCreateNestedManyWithoutShowInput
 }
 
 export type ShowCreateOrConnectWithoutSetlistsInput = {
@@ -788,6 +845,8 @@ export type ShowUpdateWithoutSetlistsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   band?: Prisma.BandUpdateOneRequiredWithoutShowsNestedInput
+  technicalFiles?: Prisma.TechnicalFileUpdateManyWithoutShowNestedInput
+  checklistItems?: Prisma.ChecklistItemUpdateManyWithoutShowNestedInput
 }
 
 export type ShowUncheckedUpdateWithoutSetlistsInput = {
@@ -805,6 +864,188 @@ export type ShowUncheckedUpdateWithoutSetlistsInput = {
   bandId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  technicalFiles?: Prisma.TechnicalFileUncheckedUpdateManyWithoutShowNestedInput
+  checklistItems?: Prisma.ChecklistItemUncheckedUpdateManyWithoutShowNestedInput
+}
+
+export type ShowCreateWithoutTechnicalFilesInput = {
+  name: string
+  venue: string
+  city?: string | null
+  date: Date | string
+  showTime?: string | null
+  loadIn?: string | null
+  soundcheck?: string | null
+  duration?: number | null
+  status?: string
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  band: Prisma.BandCreateNestedOneWithoutShowsInput
+  setlists?: Prisma.SetlistCreateNestedManyWithoutShowInput
+  checklistItems?: Prisma.ChecklistItemCreateNestedManyWithoutShowInput
+}
+
+export type ShowUncheckedCreateWithoutTechnicalFilesInput = {
+  id?: number
+  name: string
+  venue: string
+  city?: string | null
+  date: Date | string
+  showTime?: string | null
+  loadIn?: string | null
+  soundcheck?: string | null
+  duration?: number | null
+  status?: string
+  notes?: string | null
+  bandId: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  setlists?: Prisma.SetlistUncheckedCreateNestedManyWithoutShowInput
+  checklistItems?: Prisma.ChecklistItemUncheckedCreateNestedManyWithoutShowInput
+}
+
+export type ShowCreateOrConnectWithoutTechnicalFilesInput = {
+  where: Prisma.ShowWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShowCreateWithoutTechnicalFilesInput, Prisma.ShowUncheckedCreateWithoutTechnicalFilesInput>
+}
+
+export type ShowUpsertWithoutTechnicalFilesInput = {
+  update: Prisma.XOR<Prisma.ShowUpdateWithoutTechnicalFilesInput, Prisma.ShowUncheckedUpdateWithoutTechnicalFilesInput>
+  create: Prisma.XOR<Prisma.ShowCreateWithoutTechnicalFilesInput, Prisma.ShowUncheckedCreateWithoutTechnicalFilesInput>
+  where?: Prisma.ShowWhereInput
+}
+
+export type ShowUpdateToOneWithWhereWithoutTechnicalFilesInput = {
+  where?: Prisma.ShowWhereInput
+  data: Prisma.XOR<Prisma.ShowUpdateWithoutTechnicalFilesInput, Prisma.ShowUncheckedUpdateWithoutTechnicalFilesInput>
+}
+
+export type ShowUpdateWithoutTechnicalFilesInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  venue?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  showTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loadIn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soundcheck?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  band?: Prisma.BandUpdateOneRequiredWithoutShowsNestedInput
+  setlists?: Prisma.SetlistUpdateManyWithoutShowNestedInput
+  checklistItems?: Prisma.ChecklistItemUpdateManyWithoutShowNestedInput
+}
+
+export type ShowUncheckedUpdateWithoutTechnicalFilesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  venue?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  showTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loadIn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soundcheck?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bandId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  setlists?: Prisma.SetlistUncheckedUpdateManyWithoutShowNestedInput
+  checklistItems?: Prisma.ChecklistItemUncheckedUpdateManyWithoutShowNestedInput
+}
+
+export type ShowCreateWithoutChecklistItemsInput = {
+  name: string
+  venue: string
+  city?: string | null
+  date: Date | string
+  showTime?: string | null
+  loadIn?: string | null
+  soundcheck?: string | null
+  duration?: number | null
+  status?: string
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  band: Prisma.BandCreateNestedOneWithoutShowsInput
+  setlists?: Prisma.SetlistCreateNestedManyWithoutShowInput
+  technicalFiles?: Prisma.TechnicalFileCreateNestedManyWithoutShowInput
+}
+
+export type ShowUncheckedCreateWithoutChecklistItemsInput = {
+  id?: number
+  name: string
+  venue: string
+  city?: string | null
+  date: Date | string
+  showTime?: string | null
+  loadIn?: string | null
+  soundcheck?: string | null
+  duration?: number | null
+  status?: string
+  notes?: string | null
+  bandId: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  setlists?: Prisma.SetlistUncheckedCreateNestedManyWithoutShowInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedCreateNestedManyWithoutShowInput
+}
+
+export type ShowCreateOrConnectWithoutChecklistItemsInput = {
+  where: Prisma.ShowWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShowCreateWithoutChecklistItemsInput, Prisma.ShowUncheckedCreateWithoutChecklistItemsInput>
+}
+
+export type ShowUpsertWithoutChecklistItemsInput = {
+  update: Prisma.XOR<Prisma.ShowUpdateWithoutChecklistItemsInput, Prisma.ShowUncheckedUpdateWithoutChecklistItemsInput>
+  create: Prisma.XOR<Prisma.ShowCreateWithoutChecklistItemsInput, Prisma.ShowUncheckedCreateWithoutChecklistItemsInput>
+  where?: Prisma.ShowWhereInput
+}
+
+export type ShowUpdateToOneWithWhereWithoutChecklistItemsInput = {
+  where?: Prisma.ShowWhereInput
+  data: Prisma.XOR<Prisma.ShowUpdateWithoutChecklistItemsInput, Prisma.ShowUncheckedUpdateWithoutChecklistItemsInput>
+}
+
+export type ShowUpdateWithoutChecklistItemsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  venue?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  showTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loadIn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soundcheck?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  band?: Prisma.BandUpdateOneRequiredWithoutShowsNestedInput
+  setlists?: Prisma.SetlistUpdateManyWithoutShowNestedInput
+  technicalFiles?: Prisma.TechnicalFileUpdateManyWithoutShowNestedInput
+}
+
+export type ShowUncheckedUpdateWithoutChecklistItemsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  venue?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  showTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loadIn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soundcheck?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bandId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  setlists?: Prisma.SetlistUncheckedUpdateManyWithoutShowNestedInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedUpdateManyWithoutShowNestedInput
 }
 
 export type ShowCreateManyBandInput = {
@@ -837,6 +1078,8 @@ export type ShowUpdateWithoutBandInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   setlists?: Prisma.SetlistUpdateManyWithoutShowNestedInput
+  technicalFiles?: Prisma.TechnicalFileUpdateManyWithoutShowNestedInput
+  checklistItems?: Prisma.ChecklistItemUpdateManyWithoutShowNestedInput
 }
 
 export type ShowUncheckedUpdateWithoutBandInput = {
@@ -854,6 +1097,8 @@ export type ShowUncheckedUpdateWithoutBandInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   setlists?: Prisma.SetlistUncheckedUpdateManyWithoutShowNestedInput
+  technicalFiles?: Prisma.TechnicalFileUncheckedUpdateManyWithoutShowNestedInput
+  checklistItems?: Prisma.ChecklistItemUncheckedUpdateManyWithoutShowNestedInput
 }
 
 export type ShowUncheckedUpdateManyWithoutBandInput = {
@@ -879,10 +1124,14 @@ export type ShowUncheckedUpdateManyWithoutBandInput = {
 
 export type ShowCountOutputType = {
   setlists: number
+  technicalFiles: number
+  checklistItems: number
 }
 
 export type ShowCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   setlists?: boolean | ShowCountOutputTypeCountSetlistsArgs
+  technicalFiles?: boolean | ShowCountOutputTypeCountTechnicalFilesArgs
+  checklistItems?: boolean | ShowCountOutputTypeCountChecklistItemsArgs
 }
 
 /**
@@ -900,6 +1149,20 @@ export type ShowCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
  */
 export type ShowCountOutputTypeCountSetlistsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SetlistWhereInput
+}
+
+/**
+ * ShowCountOutputType without action
+ */
+export type ShowCountOutputTypeCountTechnicalFilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TechnicalFileWhereInput
+}
+
+/**
+ * ShowCountOutputType without action
+ */
+export type ShowCountOutputTypeCountChecklistItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChecklistItemWhereInput
 }
 
 
@@ -920,6 +1183,8 @@ export type ShowSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   band?: boolean | Prisma.BandDefaultArgs<ExtArgs>
   setlists?: boolean | Prisma.Show$setlistsArgs<ExtArgs>
+  technicalFiles?: boolean | Prisma.Show$technicalFilesArgs<ExtArgs>
+  checklistItems?: boolean | Prisma.Show$checklistItemsArgs<ExtArgs>
   _count?: boolean | Prisma.ShowCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["show"]>
 
@@ -980,6 +1245,8 @@ export type ShowOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type ShowInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   band?: boolean | Prisma.BandDefaultArgs<ExtArgs>
   setlists?: boolean | Prisma.Show$setlistsArgs<ExtArgs>
+  technicalFiles?: boolean | Prisma.Show$technicalFilesArgs<ExtArgs>
+  checklistItems?: boolean | Prisma.Show$checklistItemsArgs<ExtArgs>
   _count?: boolean | Prisma.ShowCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ShowIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -994,6 +1261,8 @@ export type $ShowPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     band: Prisma.$BandPayload<ExtArgs>
     setlists: Prisma.$SetlistPayload<ExtArgs>[]
+    technicalFiles: Prisma.$TechnicalFilePayload<ExtArgs>[]
+    checklistItems: Prisma.$ChecklistItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1406,6 +1675,8 @@ export interface Prisma__ShowClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   band<T extends Prisma.BandDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BandDefaultArgs<ExtArgs>>): Prisma.Prisma__BandClient<runtime.Types.Result.GetResult<Prisma.$BandPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   setlists<T extends Prisma.Show$setlistsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Show$setlistsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SetlistPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  technicalFiles<T extends Prisma.Show$technicalFilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Show$technicalFilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TechnicalFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  checklistItems<T extends Prisma.Show$checklistItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Show$checklistItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChecklistItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1871,6 +2142,54 @@ export type Show$setlistsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.SetlistScalarFieldEnum | Prisma.SetlistScalarFieldEnum[]
+}
+
+/**
+ * Show.technicalFiles
+ */
+export type Show$technicalFilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TechnicalFile
+   */
+  select?: Prisma.TechnicalFileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TechnicalFile
+   */
+  omit?: Prisma.TechnicalFileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TechnicalFileInclude<ExtArgs> | null
+  where?: Prisma.TechnicalFileWhereInput
+  orderBy?: Prisma.TechnicalFileOrderByWithRelationInput | Prisma.TechnicalFileOrderByWithRelationInput[]
+  cursor?: Prisma.TechnicalFileWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TechnicalFileScalarFieldEnum | Prisma.TechnicalFileScalarFieldEnum[]
+}
+
+/**
+ * Show.checklistItems
+ */
+export type Show$checklistItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChecklistItem
+   */
+  select?: Prisma.ChecklistItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChecklistItem
+   */
+  omit?: Prisma.ChecklistItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChecklistItemInclude<ExtArgs> | null
+  where?: Prisma.ChecklistItemWhereInput
+  orderBy?: Prisma.ChecklistItemOrderByWithRelationInput | Prisma.ChecklistItemOrderByWithRelationInput[]
+  cursor?: Prisma.ChecklistItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChecklistItemScalarFieldEnum | Prisma.ChecklistItemScalarFieldEnum[]
 }
 
 /**

@@ -58,6 +58,8 @@ export const ModelName = {
   SetlistSong: 'SetlistSong',
   BandMember: 'BandMember',
   Equipment: 'Equipment',
+  TechnicalFile: 'TechnicalFile',
+  ChecklistItem: 'ChecklistItem',
   User: 'User',
   Session: 'Session',
   OAuthAccount: 'OAuthAccount',
@@ -157,6 +159,9 @@ export const BandMemberScalarFieldEnum = {
   role: 'role',
   email: 'email',
   phone: 'phone',
+  equipment: 'equipment',
+  status: 'status',
+  notes: 'notes',
   bandId: 'bandId',
   userId: 'userId',
   createdAt: 'createdAt',
@@ -171,13 +176,40 @@ export const EquipmentScalarFieldEnum = {
   name: 'name',
   category: 'category',
   quantity: 'quantity',
+  status: 'status',
   notes: 'notes',
   bandId: 'bandId',
+  responsibleId: 'responsibleId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type EquipmentScalarFieldEnum = (typeof EquipmentScalarFieldEnum)[keyof typeof EquipmentScalarFieldEnum]
+
+
+export const TechnicalFileScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  category: 'category',
+  fileName: 'fileName',
+  size: 'size',
+  content: 'content',
+  notes: 'notes',
+  bandId: 'bandId',
+  showId: 'showId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TechnicalFileScalarFieldEnum = (typeof TechnicalFileScalarFieldEnum)[keyof typeof TechnicalFileScalarFieldEnum]
+
+
+export const ChecklistItemScalarFieldEnum = {
+  showId: 'showId',
+  equipmentId: 'equipmentId'
+} as const
+
+export type ChecklistItemScalarFieldEnum = (typeof ChecklistItemScalarFieldEnum)[keyof typeof ChecklistItemScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {

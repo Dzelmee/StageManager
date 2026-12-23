@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import type {
   FormEvent,
@@ -17,7 +17,8 @@ import {
 } from "lucide-react";
 
 import { showsApi } from "../services/api";
-import { saveShows } from "../services/storage";
+import { errorMessage, useResource } from "../services/useResource";
+import LoadStatus from "../components/LoadStatus";
 
 import type {
   ApiShow,
@@ -83,6 +84,12 @@ function convertApiShow(show: ApiShow): Show {
   };
 }
 
+const NO_SHOWS: Show[] = [];
+
+async function loadShows(signal: AbortSignal) {
+  return (await showsApi.list(signal)).map(convertApiShow);
+}
+
 type ShowsProps = {
   onOpenSetlist: (showId: number) => void;
   onOpenChecklist: (showId: number) => void;
@@ -93,9 +100,13 @@ function Shows({
   onOpenChecklist,
 }: ShowsProps) {
   
-  const [shows, setShows] = useState<Show[]>([]);
-  const [showsLoading, setShowsLoading] = useState(true);
-  const [showsError, setShowsError] = useState("");
+  const {
+    data: shows,
+    setData: setShows,
+    loading: showsLoading,
+    error: showsError,
+    reload,
+  } = useResource(loadShows, NO_SHOWS);
 
   const [modalOpen, setModalOpen] =
     useState(false);
@@ -108,49 +119,11 @@ function Shows({
   const [saving, setSaving] = useState(false);
   const savingRef = useRef(false);
 
-  useEffect(() => {
-    const controller = new AbortController();
-  
-    async function loadShowsFromApi() {
-      try {
-        setShowsLoading(true);
-        setShowsError("");
-  
-        const data = await showsApi.list(controller.signal);
-
-        if (!Array.isArray(data)) {
-          throw new Error("Resposta inválida da API.");
-        }
-
-        setShows(data.map(convertApiShow));
-      } catch (error) {
-        if (controller.signal.aborted) return;
-  
-        console.error("Erro ao carregar shows:", error);
-  
-        setShowsError(
-          error instanceof Error
-            ? error.message
-            : "Não foi possível carregar os shows."
-        );
-      } finally {
-        if (!controller.signal.aborted) {
-          setShowsLoading(false);
-        }
-      }
-    }
-  
-    loadShowsFromApi();
-  
-    return () => controller.abort();
+  const closeModal = useCallback(() => {
+    setModalOpen(false);
+    setEditingId(null);
+    setForm(emptyForm);
   }, []);
-
-  // Modo Palco, checklist e arquivos técnicos leem os shows desta cópia local.
-  useEffect(() => {
-    if (showsLoading || showsError) return;
-
-    saveShows(shows);
-  }, [shows, showsLoading, showsError]);
 
   useEffect(() => {
     if (!modalOpen && deleteId === null) return;
@@ -158,18 +131,20 @@ function Shows({
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
 
+      if (savingRef.current) return;
+
       if (deleteId !== null) {
         setDeleteId(null);
         return;
       }
 
-      if (!savingRef.current) closeModal();
+      closeModal();
     }
 
     window.addEventListener("keydown", handleKeyDown);
 
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [modalOpen, deleteId]);
+  }, [modalOpen, deleteId, closeModal]);
 
   function openNewShow() {
     setEditingId(null);
@@ -203,14 +178,6 @@ function Shows({
 
   function dismissModal() {
     if (!savingRef.current) closeModal();
-  }
-
-  function closeModal() {
-    setModalOpen(false);
-
-    setEditingId(null);
-
-    setForm(emptyForm);
   }
 
   async function handleSubmit(
@@ -311,21 +278,26 @@ function Shows({
     }
   }
 
-  function confirmDelete() {
-    if (deleteId === null) {
+  async function confirmDelete() {
+    if (deleteId === null || savingRef.current) {
       return;
     }
 
-    setShows(
-      (currentShows) =>
-        currentShows.filter(
-          (show) =>
-            show.id !==
-            deleteId
-        )
-    );
+    savingRef.current = true;
+    setSaving(true);
 
-    setDeleteId(null);
+    try {
+      await showsApi.remove(deleteId);
+      setShows((current) =>
+        current.filter((show) => show.id !== deleteId)
+      );
+      setDeleteId(null);
+    } catch (error) {
+      alert(errorMessage(error));
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
+    }
   }
 
   const sortedShows = [
@@ -448,15 +420,11 @@ function Shows({
 
       {/* LISTA */}
 
-      {showsLoading && (
-  <p role="status">Carregando shows...</p>
-)}
-
-{showsError && (
-  <p role="alert" style={{ color: "#ef4444" }}>
-    {showsError}
-  </p>
-)}
+      <LoadStatus
+        loading={showsLoading}
+        error={showsError}
+        onRetry={reload}
+      />
 
       <section className="shows-list">
 
@@ -1121,9 +1089,10 @@ function Shows({
             </h2>
 
             <p>
-              As informações desta
-              apresentação serão
-              removidas.
+              A setlist e o checklist
+              deste show também serão
+              removidos. As músicas
+              continuam no repertório.
             </p>
 
             <div className="delete-actions">
@@ -1139,6 +1108,7 @@ function Shows({
 
               <button
                 className="delete-button"
+                disabled={saving}
                 onClick={
                   confirmDelete
                 }

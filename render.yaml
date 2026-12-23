@@ -1,0 +1,23 @@
+# Como publicar: ver "Publicação" no README
+services:
+  - type: web
+    name: stagemanager
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build && npm --prefix server ci --include=dev && npm --prefix server run build
+    startCommand: npm --prefix server run start:prod
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      # preencher no painel do Render
+      - key: DATABASE_URL
+        sync: false
+      - key: SMTP_URL
+        sync: false
+      - key: MAIL_FROM
+        sync: false

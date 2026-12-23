@@ -274,11 +274,15 @@ Em produção (`NODE_ENV=production`) a API também entrega o site compilado em
 `dist/`, então basta um serviço Node e um PostgreSQL. O `render.yaml` descreve
 esse serviço para o Render:
 
-1. Crie um banco PostgreSQL (Neon, Supabase, Render...) e copie a string de
-   conexão.
+1. Crie um banco PostgreSQL no Neon, na região AWS US East 1, e copie a string
+   de conexão. O banco grátis do Render é apagado depois de 30 dias.
 2. No Render, escolha **New > Blueprint** e aponte para este repositório.
 3. Preencha `DATABASE_URL`. `SMTP_URL` e `MAIL_FROM` podem ficar vazias, mas sem
-   elas ninguém consegue redefinir a senha.
+   elas ninguém consegue redefinir a senha. No plano grátis do Render as portas
+   25, 465 e 587 são bloqueadas, então use um SMTP em outra porta, como a 2525.
+
+No plano grátis o site dorme depois de 15 minutos sem uso, e o primeiro acesso
+demora cerca de um minuto.
 
 As migrações são aplicadas a cada início. Em outra hospedagem, defina também
 `SESSION_SECRET`, `FRONTEND_URL` e `API_PUBLIC_URL` (as duas com a URL pública).

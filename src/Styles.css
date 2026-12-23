@@ -812,6 +812,51 @@ button {
     rgba(255, 184, 77, 0.07);
 }
 
+.song-counter {
+  margin-bottom: 12px;
+
+  color: #7f8998;
+
+  font-size: 13px;
+}
+
+.song-actions {
+  display: flex;
+
+  gap: 8px;
+}
+
+.song-actions .icon-button {
+  width: 34px;
+  height: 34px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  border: 1px solid #292f3b;
+  border-radius: 7px;
+
+  background: #141820;
+
+  color: #8993a1;
+
+  cursor: pointer;
+}
+
+.song-actions .icon-button:hover {
+  border-color: #7657ff;
+
+  color: #9d88ff;
+}
+
+.song-actions .icon-button.danger:hover {
+  border-color: rgba(255, 85, 100, 0.4);
+
+  color: #ff6472;
+}
+
 .no-results {
   padding: 60px;
 
@@ -858,17 +903,96 @@ button {
 
 /* RESPONSIVO REPERTÓRIO */
 
-@media (max-width: 800px) {
+@media (max-width: 1024px) {
   .search-box {
     width: 100%;
   }
 
+  /* cada música vira um cartão, sem precisar arrastar a tabela */
   .songs-table-container {
-    overflow-x: auto;
+    border: 0;
+
+    background: none;
   }
 
-  .songs-table {
-    min-width: 700px;
+  .songs-table,
+  .songs-table tbody {
+    display: block;
+  }
+
+  .songs-table thead {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+  }
+
+  .songs-table tbody tr {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+
+    gap: 14px 10px;
+
+    padding: 16px;
+
+    margin-bottom: 10px;
+
+    border: 1px solid #212733;
+    border-radius: 13px;
+
+    background: #10131a;
+  }
+
+  .songs-table td {
+    padding: 0;
+
+    border: 0;
+
+    overflow-wrap: anywhere;
+  }
+
+  .songs-table .song-cell-name {
+    grid-column: 1 / -1;
+  }
+
+  .song-cell-info::before {
+    content: attr(data-label);
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #6f7885;
+
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .song-cell-info:empty::after {
+    content: "—";
+  }
+
+  .songs-table .song-cell-status {
+    grid-column: 1 / 3;
+
+    align-self: center;
+  }
+
+  .song-actions .icon-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .songs-table .song-cell-actions {
+    grid-column: 3 / -1;
+
+    justify-self: end;
   }
 }
 

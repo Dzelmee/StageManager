@@ -1,14 +1,24 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
+
+import LoadStatus from "../components/LoadStatus";
 import {
-  getShows,
-  getTechnicalFiles,
-  saveTechnicalFiles,
-} from "../services/storage";
+  MAX_FILE_BYTES,
+  showsApi,
+  technicalFilesApi,
+} from "../services/api";
+import type {
+  ApiShow,
+  ApiTechnicalFile,
+  FileCategory,
+} from "../services/api";
+import { formatBytes } from "../services/format";
+import { errorMessage, useResource } from "../services/useResource";
 
 import "./TechnicalFiles.css";
 
 import {
+  Download,
   Edit3,
   File,
   FileText,
@@ -19,31 +29,8 @@ import {
   X,
 } from "lucide-react";
 
-type FileCategory =
-  | "Rider Técnico"
-  | "Stage Plot"
-  | "Input List"
-  | "Patch List"
-  | "Playback"
-  | "Iluminação"
-  | "Outro";
-
-type TechnicalFile = {
-  id: number;
-  name: string;
-  category: FileCategory;
-  fileName: string;
-  showId: number | null;
-  notes: string;
-  updatedAt: string;
-};
-
-type Show = {
-  id: number;
-  name: string;
-  venue: string;
-  date: string;
-};
+const NO_FILES: ApiTechnicalFile[] = [];
+const NO_SHOWS: ApiShow[] = [];
 
 const emptyForm = {
   name: "",
@@ -54,15 +41,21 @@ const emptyForm = {
 };
 
 function TechnicalFiles() {
-  const [files, setFiles] =
-  useState<TechnicalFile[]>(() =>
-    getTechnicalFiles<TechnicalFile[]>()
-  );
+  const {
+    data: files,
+    setData: setFiles,
+    loading,
+    error,
+    reload,
+  } = useResource(technicalFilesApi.list, NO_FILES);
 
-  const [shows] =
-    useState<Show[]>(() =>
-      getShows<Show[]>()
-    );
+  const { data: shows } = useResource(showsApi.list, NO_SHOWS);
+
+  // Arquivo escolhido no formulário, enviado só ao salvar.
+  const [upload, setUpload] = useState<File | null>(null);
+
+  const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
 
   const [modalOpen, setModalOpen] =
     useState(false);
@@ -79,17 +72,13 @@ function TechnicalFiles() {
   const [form, setForm] =
     useState(emptyForm);
 
-    useEffect(() => {
-      saveTechnicalFiles(files);
-    }, [files]);
-
   useEffect(() => {
     if (!modalOpen && deleteId === null) {
       return;
     }
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key !== "Escape") {
+      if (event.key !== "Escape" || savingRef.current) {
         return;
       }
 
@@ -101,6 +90,7 @@ function TechnicalFiles() {
       setModalOpen(false);
       setEditingId(null);
       setForm(emptyForm);
+      setUpload(null);
     }
 
     window.addEventListener("keydown", handleKeyDown);
@@ -139,35 +129,34 @@ function TechnicalFiles() {
   }
 
   function openEditFile(
-    file: TechnicalFile
+    file: ApiTechnicalFile
   ) {
     setEditingId(file.id);
-
-    // Show removido não aparece no select, então o vínculo é limpo.
-    const hasShow = shows.some(
-      (show) => show.id === file.showId
-    );
 
     setForm({
       name: file.name,
       category: file.category,
-      fileName: file.fileName,
-      showId: hasShow
-        ? String(file.showId)
-        : "",
-      notes: file.notes,
+      fileName: file.fileName ?? "",
+      showId: file.showId ? String(file.showId) : "",
+      notes: file.notes ?? "",
     });
 
     setModalOpen(true);
   }
 
+  // Fechar durante o envio apagaria o formulário antes da resposta.
+  function dismissModal() {
+    if (!savingRef.current) closeModal();
+  }
+
   function closeModal() {
+    setUpload(null);
     setModalOpen(false);
     setEditingId(null);
     setForm(emptyForm);
   }
 
-  function handleSubmit(
+  async function handleSubmit(
     event: FormEvent<HTMLFormElement>
   ) {
     event.preventDefault();
@@ -181,64 +170,73 @@ function TechnicalFiles() {
         ? null
         : Number(form.showId);
 
-    if (editingId !== null) {
-      setFiles((current) =>
-        current.map((file) =>
-          file.id === editingId
-            ? {
-                ...file,
-                name: form.name.trim(),
-                category: form.category,
-                fileName:
-                  form.fileName.trim(),
-                showId,
-                notes:
-                  form.notes.trim(),
-                updatedAt:
-                  new Date()
-                    .toISOString(),
-              }
-            : file
-        )
-      );
+    if (savingRef.current) {
+      return;
+    }
+
+    savingRef.current = true;
+    setSaving(true);
+
+    try {
+      const input = {
+        name: form.name.trim(),
+        category: form.category,
+        showId,
+        notes: form.notes.trim(),
+      };
+
+      let saved =
+        editingId !== null
+          ? await technicalFilesApi.update(editingId, input)
+          : await technicalFilesApi.create(input);
+
+      // Se o envio falhar, o cadastro já existe: tentar de novo edita
+      // este registro em vez de criar outro.
+      setEditingId(saved.id);
+      storeFile(saved);
+
+      if (upload) {
+        saved = await technicalFilesApi.upload(saved.id, upload);
+        storeFile(saved);
+      }
 
       closeModal();
-      return;
+    } catch (error) {
+      alert(errorMessage(error));
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
     }
-
-    const newFile: TechnicalFile = {
-      id: Date.now(),
-      name: form.name.trim(),
-      category: form.category,
-      fileName:
-        form.fileName.trim(),
-      showId,
-      notes: form.notes.trim(),
-      updatedAt:
-        new Date().toISOString(),
-    };
-
-    setFiles((current) => [
-      ...current,
-      newFile,
-    ]);
-
-    closeModal();
   }
 
-  function confirmDelete() {
-    if (deleteId === null) {
+  function storeFile(saved: ApiTechnicalFile) {
+    setFiles((current) =>
+      current.some((file) => file.id === saved.id)
+        ? current.map((file) => (file.id === saved.id ? saved : file))
+        : [...current, saved]
+    );
+  }
+
+  async function confirmDelete() {
+    if (deleteId === null || savingRef.current) {
       return;
     }
 
-    setFiles((current) =>
-      current.filter(
-        (file) =>
-          file.id !== deleteId
-      )
-    );
+    savingRef.current = true;
+    setSaving(true);
 
-    setDeleteId(null);
+    try {
+      await technicalFilesApi.remove(deleteId);
+      setFiles((current) =>
+        current.filter((item) => item.id !== deleteId)
+      );
+      setDeleteId(null);
+    } catch (error) {
+      alert(errorMessage(error));
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
+    }
   }
 
   function getShowName(
@@ -255,7 +253,7 @@ function TechnicalFiles() {
 
     return (
       show?.name ??
-      "Show removido"
+      "Show"
     );
   }
 
@@ -403,6 +401,8 @@ function TechnicalFiles() {
 
       </section>
 
+      <LoadStatus loading={loading} error={error} onRetry={reload} />
+
       {/* ARQUIVOS */}
 
       <section className="technical-files-grid">
@@ -425,8 +425,19 @@ function TechnicalFiles() {
 
                 <div className="technical-file-actions">
 
+                  {file.size !== null && (
+                    <a
+                      href={technicalFilesApi.downloadUrl(file.id)}
+                      title="Baixar"
+                      aria-label={`Baixar ${file.name}`}
+                    >
+                      <Download size={14} />
+                    </a>
+                  )}
+
                   <button
                     title="Editar"
+                    aria-label={`Editar ${file.name}`}
                     onClick={() =>
                       openEditFile(
                         file
@@ -441,6 +452,7 @@ function TechnicalFiles() {
                   <button
                     className="danger"
                     title="Excluir"
+                    aria-label={`Excluir ${file.name}`}
                     onClick={() =>
                       setDeleteId(
                         file.id
@@ -468,8 +480,9 @@ function TechnicalFiles() {
 
                 <File size={12} />
 
-                {file.fileName ||
-                  "Nenhum arquivo selecionado"}
+                {file.fileName && file.size !== null
+                  ? `${file.fileName} (${formatBytes(file.size)})`
+                  : "Nenhum arquivo enviado"}
 
               </div>
 
@@ -514,7 +527,7 @@ function TechnicalFiles() {
           )
         )}
 
-{filteredFiles.length === 0 && (
+{!loading && !error && filteredFiles.length === 0 && (
   <div className="technical-empty">
     <div className="technical-empty-content">
       <FolderOpen
@@ -553,7 +566,7 @@ function TechnicalFiles() {
 
         <div
           className="modal-overlay"
-          onMouseDown={closeModal}
+          onMouseDown={dismissModal}
         >
 
           <div
@@ -591,7 +604,7 @@ function TechnicalFiles() {
                 type="button"
                 className="close-button"
                 aria-label="Fechar formulário"
-                onClick={closeModal}
+                onClick={dismissModal}
               >
                 <X size={20} />
               </button>
@@ -686,7 +699,7 @@ function TechnicalFiles() {
                     <span>
                       PDF, imagem,
                       planilha ou
-                      documento
+                      documento, até 10 MB
                     </span>
 
                   </div>
@@ -704,6 +717,13 @@ function TechnicalFiles() {
                         return;
                       }
 
+                      if (selected.size > MAX_FILE_BYTES) {
+                        event.target.value = "";
+                        alert("O arquivo deve ter no máximo 10 MB.");
+                        return;
+                      }
+
+                      setUpload(selected);
                       setForm({
                         ...form,
                         fileName:
@@ -782,7 +802,7 @@ function TechnicalFiles() {
                 <button
                   type="button"
                   className="secondary-button"
-                  onClick={closeModal}
+                  onClick={dismissModal}
                 >
                   Cancelar
                 </button>
@@ -790,8 +810,11 @@ function TechnicalFiles() {
                 <button
                   type="submit"
                   className="primary-button"
+                  disabled={saving}
                 >
-                  {editingId !== null
+                  {saving
+                    ? "Salvando..."
+                    : editingId !== null
                     ? "Salvar Alterações"
                     : "Adicionar Arquivo"}
                 </button>
@@ -836,8 +859,8 @@ function TechnicalFiles() {
             </h2>
 
             <p>
-              O registro será removido
-              dos arquivos técnicos.
+              O documento será apagado
+              e não poderá ser recuperado.
             </p>
 
             <div className="delete-actions">
@@ -853,6 +876,7 @@ function TechnicalFiles() {
 
               <button
                 className="delete-button"
+                disabled={saving}
                 onClick={confirmDelete}
               >
                 Excluir

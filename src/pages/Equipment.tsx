@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 
 import {
@@ -9,34 +9,17 @@ import {
   X,
 } from "lucide-react";
 
-import {
-  getEquipment,
-  getMembers,
-  saveEquipment,
-} from "../services/storage";
+import LoadStatus from "../components/LoadStatus";
+import { equipmentApi, membersApi } from "../services/api";
+import type {
+  ApiEquipment,
+  ApiMember,
+  EquipmentStatus,
+} from "../services/api";
+import { errorMessage, useResource } from "../services/useResource";
 
-
-
-type EquipmentStatus =
-  | "OK"
-  | "Manutenção"
-  | "Indisponível";
-
-type Member = {
-  id: number;
-  name: string;
-  role: string;
-};
-
-type EquipmentItem = {
-  id: number;
-  name: string;
-  category: string;
-  quantity: number;
-  responsibleId: number | null;
-  status: EquipmentStatus;
-  notes: string;
-};
+const NO_EQUIPMENT: ApiEquipment[] = [];
+const NO_MEMBERS: ApiMember[] = [];
 
 const emptyForm = {
   name: "",
@@ -49,15 +32,18 @@ const emptyForm = {
 
 
 function Equipment() {
-  const [equipment, setEquipment] =
-  useState<EquipmentItem[]>(() =>
-    getEquipment<EquipmentItem[]>()
-  );
+  const {
+    data: equipment,
+    setData: setEquipment,
+    loading,
+    error,
+    reload,
+  } = useResource(equipmentApi.list, NO_EQUIPMENT);
 
-  const [members] =
-  useState<Member[]>(() =>
-    getMembers<Member[]>()
-  );
+  const { data: members } = useResource(membersApi.list, NO_MEMBERS);
+
+  const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
 
   const [modalOpen, setModalOpen] =
     useState(false);
@@ -71,17 +57,13 @@ function Equipment() {
   const [form, setForm] =
     useState(emptyForm);
 
-    useEffect(() => {
-      saveEquipment(equipment);
-    }, [equipment]);
-
   useEffect(() => {
     if (!modalOpen && deleteId === null) {
       return;
     }
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key !== "Escape") {
+      if (event.key !== "Escape" || savingRef.current) {
         return;
       }
 
@@ -109,27 +91,27 @@ function Equipment() {
   }
 
   function openEditEquipment(
-    item: EquipmentItem
+    item: ApiEquipment
   ) {
     setEditingId(item.id);
-
-    // Se o integrante foi removido, o select não tem a opção dele.
-    const hasResponsible = members.some(
-      (member) => member.id === item.responsibleId
-    );
 
     setForm({
       name: item.name,
       category: item.category,
       quantity: String(item.quantity),
-      responsibleId: hasResponsible
+      responsibleId: item.responsibleId
         ? String(item.responsibleId)
         : "",
       status: item.status,
-      notes: item.notes,
+      notes: item.notes ?? "",
     });
 
     setModalOpen(true);
+  }
+
+  // Fechar durante o envio apagaria o formulário antes da resposta.
+  function dismissModal() {
+    if (!savingRef.current) closeModal();
   }
 
   function closeModal() {
@@ -138,7 +120,7 @@ function Equipment() {
     setForm(emptyForm);
   }
 
-  function handleSubmit(
+  async function handleSubmit(
     event: FormEvent<HTMLFormElement>
   ) {
     event.preventDefault();
@@ -165,59 +147,62 @@ function Equipment() {
         ? null
         : Number(form.responsibleId);
 
-    if (editingId !== null) {
-      setEquipment((current) =>
-        current.map((item) =>
-          item.id === editingId
-            ? {
-                ...item,
-                name: form.name.trim(),
-                category:
-                  form.category.trim(),
-                quantity,
-                responsibleId,
-                status: form.status,
-                notes: form.notes.trim(),
-              }
-            : item
-        )
-      );
+    if (savingRef.current) {
+      return;
+    }
+
+    savingRef.current = true;
+    setSaving(true);
+
+    try {
+      const input = {
+        name: form.name.trim(),
+        category: form.category.trim(),
+        quantity,
+        responsibleId,
+        status: form.status,
+        notes: form.notes.trim(),
+      };
+
+      if (editingId !== null) {
+        const saved = await equipmentApi.update(editingId, input);
+        setEquipment((current) =>
+          current.map((item) => (item.id === editingId ? saved : item))
+        );
+      } else {
+        const created = await equipmentApi.create(input);
+        setEquipment((current) => [...current, created]);
+      }
 
       closeModal();
-      return;
+    } catch (error) {
+      alert(errorMessage(error));
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
     }
-
-    const newEquipment: EquipmentItem = {
-      id: Date.now(),
-      name: form.name.trim(),
-      category: form.category.trim(),
-      quantity,
-      responsibleId,
-      status: form.status,
-      notes: form.notes.trim(),
-    };
-
-    setEquipment((current) => [
-      ...current,
-      newEquipment,
-    ]);
-
-    closeModal();
   }
 
-  function confirmDelete() {
-    if (deleteId === null) {
+  async function confirmDelete() {
+    if (deleteId === null || savingRef.current) {
       return;
     }
 
-    setEquipment((current) =>
-      current.filter(
-        (item) =>
-          item.id !== deleteId
-      )
-    );
+    savingRef.current = true;
+    setSaving(true);
 
-    setDeleteId(null);
+    try {
+      await equipmentApi.remove(deleteId);
+      setEquipment((current) =>
+        current.filter((item) => item.id !== deleteId)
+      );
+      setDeleteId(null);
+    } catch (error) {
+      alert(errorMessage(error));
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
+    }
   }
 
   function getResponsibleName(
@@ -232,9 +217,7 @@ function Equipment() {
         item.id === responsibleId
     );
 
-    return member
-      ? member.name
-      : "Integrante removido";
+    return member?.name ?? "—";
   }
 
   const totalUnits =
@@ -320,6 +303,8 @@ function Equipment() {
         </div>
 
       </section>
+
+      <LoadStatus loading={loading} error={error} onRetry={reload} />
 
       {/* EQUIPAMENTOS */}
 
@@ -453,7 +438,7 @@ function Equipment() {
 
         <div
           className="modal-overlay"
-          onMouseDown={closeModal}
+          onMouseDown={dismissModal}
         >
 
           <div
@@ -489,7 +474,7 @@ function Equipment() {
                 type="button"
                 className="close-button"
                 aria-label="Fechar formulário"
-                onClick={closeModal}
+                onClick={dismissModal}
               >
                 <X size={20} />
               </button>
@@ -678,7 +663,7 @@ function Equipment() {
                 <button
                   type="button"
                   className="secondary-button"
-                  onClick={closeModal}
+                  onClick={dismissModal}
                 >
                   Cancelar
                 </button>
@@ -686,8 +671,11 @@ function Equipment() {
                 <button
                   type="submit"
                   className="primary-button"
+                  disabled={saving}
                 >
-                  {editingId !== null
+                  {saving
+                    ? "Salvando..."
+                    : editingId !== null
                     ? "Salvar Alterações"
                     : "Adicionar Equipamento"}
                 </button>
@@ -749,6 +737,7 @@ function Equipment() {
 
               <button
                 className="delete-button"
+                disabled={saving}
                 onClick={confirmDelete}
               >
                 Excluir

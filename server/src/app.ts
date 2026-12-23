@@ -1,28 +1,24 @@
 import express from "express";
 import cors from "cors";
+import { existsSync } from "node:fs";
+import path from "node:path";
 
 import { prisma } from "./lib/prisma";
 import { ALLOWED_ORIGINS, IS_PRODUCTION } from "./auth/config";
 import { requireAuth } from "./auth/middleware";
 import authRouter from "./routes/auth";
+import workspaceRouter from "./routes/workspace";
+import { MAX_INT, isValidId, optionalText } from "./lib/validation";
 
 const app = express();
 
 const SONG_STATUSES = ["Pronta", "Ensaiando", "Nova", "Pausada"];
 
-// Limite da coluna Int do banco: acima disso o Prisma falha com 500.
-const MAX_INT = 2_147_483_647;
-
-function isValidId(value: unknown): value is number {
-  const id = value as number;
-  return Number.isInteger(id) && id > 0 && id <= MAX_INT;
-}
-
-// Texto opcional: tira espaços das pontas e grava vazio como null,
-// para " " não aparecer como artista/tom/afinação preenchidos.
-function optionalText(value: string | null | undefined) {
-  return value?.trim() || null;
-}
+// Em produção a API também entrega o SPA compilado. Site e API na mesma
+// origem dispensam CORS e mantêm o cookie de sessão `SameSite=Lax`.
+const WEB_DIST = path.resolve(__dirname, "../../dist");
+const SERVE_WEB =
+  IS_PRODUCTION && existsSync(path.join(WEB_DIST, "index.html"));
 
 // Atrás do proxy/túnel (Cloudflare, Render, etc.) o IP real vem em
 // X-Forwarded-For. `1` confia apenas no primeiro proxy.
@@ -69,6 +65,18 @@ app.use(express.json({ limit: "256kb" }));
 // A Apple responde com `form_post` no callback de login.
 app.use(express.urlencoded({ extended: false, limit: "64kb" }));
 
+if (SERVE_WEB) {
+  // Arquivos em /assets têm hash no nome, então podem ficar em cache.
+  app.use(
+    "/assets",
+    express.static(path.join(WEB_DIST, "assets"), {
+      immutable: true,
+      maxAge: "1y",
+    })
+  );
+  app.use(express.static(WEB_DIST));
+}
+
 app.get("/", (_request, response) => {
   response.json({
     name: "StageManager API",
@@ -90,6 +98,9 @@ app.use("/api/auth", authRouter);
 
 // A partir daqui, todo /api exige sessão válida.
 app.use("/api", requireAuth);
+
+// Integrantes, equipamentos, checklist e arquivos técnicos.
+app.use("/api", workspaceRouter);
 
 app.get("/api/bands", async (request, response) => {
   try {
@@ -1077,6 +1088,34 @@ app.put("/api/shows/:id", async (request, response) => {
   }
 });
 
+app.delete("/api/shows/:id", async (request, response) => {
+  const id = Number(request.params.id);
+
+  if (!isValidId(id)) {
+    response.status(400).json({ error: "ID do show inválido." });
+    return;
+  }
+
+  const show = await prisma.show.findFirst({
+    where: { id, bandId: request.auth!.bandId },
+    select: { id: true },
+  });
+
+  if (!show) {
+    response.status(404).json({ error: "Show não encontrado." });
+    return;
+  }
+
+  // A setlist do show vai junto (itens caem por cascade); as músicas
+  // continuam no repertório e os arquivos viram arquivos gerais.
+  await prisma.$transaction([
+    prisma.setlist.deleteMany({ where: { showId: id } }),
+    prisma.show.delete({ where: { id } }),
+  ]);
+
+  response.status(204).send();
+});
+
 // Rota /api inexistente: responde JSON em vez da página HTML padrão.
 app.use("/api", (_request, response) => {
   response.status(404).json({ error: "Rota não encontrada." });
@@ -1103,7 +1142,13 @@ app.use(
       return;
     }
 
-    next(error);
+    if (response.headersSent) {
+      next(error);
+      return;
+    }
+
+    console.error("Erro não tratado:", error);
+    response.status(500).json({ error: "Erro interno do servidor." });
   }
 );
 

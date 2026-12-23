@@ -42,6 +42,9 @@ export type BandMemberMinAggregateOutputType = {
   role: string | null
   email: string | null
   phone: string | null
+  equipment: string | null
+  status: string | null
+  notes: string | null
   bandId: number | null
   userId: string | null
   createdAt: Date | null
@@ -54,6 +57,9 @@ export type BandMemberMaxAggregateOutputType = {
   role: string | null
   email: string | null
   phone: string | null
+  equipment: string | null
+  status: string | null
+  notes: string | null
   bandId: number | null
   userId: string | null
   createdAt: Date | null
@@ -66,6 +72,9 @@ export type BandMemberCountAggregateOutputType = {
   role: number
   email: number
   phone: number
+  equipment: number
+  status: number
+  notes: number
   bandId: number
   userId: number
   createdAt: number
@@ -90,6 +99,9 @@ export type BandMemberMinAggregateInputType = {
   role?: true
   email?: true
   phone?: true
+  equipment?: true
+  status?: true
+  notes?: true
   bandId?: true
   userId?: true
   createdAt?: true
@@ -102,6 +114,9 @@ export type BandMemberMaxAggregateInputType = {
   role?: true
   email?: true
   phone?: true
+  equipment?: true
+  status?: true
+  notes?: true
   bandId?: true
   userId?: true
   createdAt?: true
@@ -114,6 +129,9 @@ export type BandMemberCountAggregateInputType = {
   role?: true
   email?: true
   phone?: true
+  equipment?: true
+  status?: true
+  notes?: true
   bandId?: true
   userId?: true
   createdAt?: true
@@ -213,6 +231,9 @@ export type BandMemberGroupByOutputType = {
   role: string
   email: string | null
   phone: string | null
+  equipment: string | null
+  status: string
+  notes: string | null
   bandId: number
   userId: string | null
   createdAt: Date
@@ -248,12 +269,16 @@ export type BandMemberWhereInput = {
   role?: Prisma.StringFilter<"BandMember"> | string
   email?: Prisma.StringNullableFilter<"BandMember"> | string | null
   phone?: Prisma.StringNullableFilter<"BandMember"> | string | null
+  equipment?: Prisma.StringNullableFilter<"BandMember"> | string | null
+  status?: Prisma.StringFilter<"BandMember"> | string
+  notes?: Prisma.StringNullableFilter<"BandMember"> | string | null
   bandId?: Prisma.IntFilter<"BandMember"> | number
   userId?: Prisma.StringNullableFilter<"BandMember"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BandMember"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BandMember"> | Date | string
   band?: Prisma.XOR<Prisma.BandScalarRelationFilter, Prisma.BandWhereInput>
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  responsibleFor?: Prisma.EquipmentListRelationFilter
 }
 
 export type BandMemberOrderByWithRelationInput = {
@@ -262,12 +287,16 @@ export type BandMemberOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  equipment?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder
   bandId?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   band?: Prisma.BandOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
+  responsibleFor?: Prisma.EquipmentOrderByRelationAggregateInput
 }
 
 export type BandMemberWhereUniqueInput = Prisma.AtLeast<{
@@ -279,12 +308,16 @@ export type BandMemberWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.StringFilter<"BandMember"> | string
   email?: Prisma.StringNullableFilter<"BandMember"> | string | null
   phone?: Prisma.StringNullableFilter<"BandMember"> | string | null
+  equipment?: Prisma.StringNullableFilter<"BandMember"> | string | null
+  status?: Prisma.StringFilter<"BandMember"> | string
+  notes?: Prisma.StringNullableFilter<"BandMember"> | string | null
   bandId?: Prisma.IntFilter<"BandMember"> | number
   userId?: Prisma.StringNullableFilter<"BandMember"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BandMember"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BandMember"> | Date | string
   band?: Prisma.XOR<Prisma.BandScalarRelationFilter, Prisma.BandWhereInput>
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  responsibleFor?: Prisma.EquipmentListRelationFilter
 }, "id">
 
 export type BandMemberOrderByWithAggregationInput = {
@@ -293,6 +326,9 @@ export type BandMemberOrderByWithAggregationInput = {
   role?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  equipment?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder
   bandId?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -313,6 +349,9 @@ export type BandMemberScalarWhereWithAggregatesInput = {
   role?: Prisma.StringWithAggregatesFilter<"BandMember"> | string
   email?: Prisma.StringNullableWithAggregatesFilter<"BandMember"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"BandMember"> | string | null
+  equipment?: Prisma.StringNullableWithAggregatesFilter<"BandMember"> | string | null
+  status?: Prisma.StringWithAggregatesFilter<"BandMember"> | string
+  notes?: Prisma.StringNullableWithAggregatesFilter<"BandMember"> | string | null
   bandId?: Prisma.IntWithAggregatesFilter<"BandMember"> | number
   userId?: Prisma.StringNullableWithAggregatesFilter<"BandMember"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BandMember"> | Date | string
@@ -324,10 +363,14 @@ export type BandMemberCreateInput = {
   role: string
   email?: string | null
   phone?: string | null
+  equipment?: string | null
+  status?: string
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   band: Prisma.BandCreateNestedOneWithoutMembersInput
   user?: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  responsibleFor?: Prisma.EquipmentCreateNestedManyWithoutResponsibleInput
 }
 
 export type BandMemberUncheckedCreateInput = {
@@ -336,10 +379,14 @@ export type BandMemberUncheckedCreateInput = {
   role: string
   email?: string | null
   phone?: string | null
+  equipment?: string | null
+  status?: string
+  notes?: string | null
   bandId: number
   userId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  responsibleFor?: Prisma.EquipmentUncheckedCreateNestedManyWithoutResponsibleInput
 }
 
 export type BandMemberUpdateInput = {
@@ -347,10 +394,14 @@ export type BandMemberUpdateInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   band?: Prisma.BandUpdateOneRequiredWithoutMembersNestedInput
   user?: Prisma.UserUpdateOneWithoutMembershipsNestedInput
+  responsibleFor?: Prisma.EquipmentUpdateManyWithoutResponsibleNestedInput
 }
 
 export type BandMemberUncheckedUpdateInput = {
@@ -359,10 +410,14 @@ export type BandMemberUncheckedUpdateInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bandId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  responsibleFor?: Prisma.EquipmentUncheckedUpdateManyWithoutResponsibleNestedInput
 }
 
 export type BandMemberCreateManyInput = {
@@ -371,6 +426,9 @@ export type BandMemberCreateManyInput = {
   role: string
   email?: string | null
   phone?: string | null
+  equipment?: string | null
+  status?: string
+  notes?: string | null
   bandId: number
   userId?: string | null
   createdAt?: Date | string
@@ -382,6 +440,9 @@ export type BandMemberUpdateManyMutationInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -392,6 +453,9 @@ export type BandMemberUncheckedUpdateManyInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bandId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -414,6 +478,9 @@ export type BandMemberCountOrderByAggregateInput = {
   role?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  equipment?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   bandId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -431,6 +498,9 @@ export type BandMemberMaxOrderByAggregateInput = {
   role?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  equipment?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   bandId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -443,6 +513,9 @@ export type BandMemberMinOrderByAggregateInput = {
   role?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  equipment?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   bandId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -452,6 +525,11 @@ export type BandMemberMinOrderByAggregateInput = {
 export type BandMemberSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bandId?: Prisma.SortOrder
+}
+
+export type BandMemberNullableScalarRelationFilter = {
+  is?: Prisma.BandMemberWhereInput | null
+  isNot?: Prisma.BandMemberWhereInput | null
 }
 
 export type BandMemberCreateNestedManyWithoutBandInput = {
@@ -494,6 +572,22 @@ export type BandMemberUncheckedUpdateManyWithoutBandNestedInput = {
   update?: Prisma.BandMemberUpdateWithWhereUniqueWithoutBandInput | Prisma.BandMemberUpdateWithWhereUniqueWithoutBandInput[]
   updateMany?: Prisma.BandMemberUpdateManyWithWhereWithoutBandInput | Prisma.BandMemberUpdateManyWithWhereWithoutBandInput[]
   deleteMany?: Prisma.BandMemberScalarWhereInput | Prisma.BandMemberScalarWhereInput[]
+}
+
+export type BandMemberCreateNestedOneWithoutResponsibleForInput = {
+  create?: Prisma.XOR<Prisma.BandMemberCreateWithoutResponsibleForInput, Prisma.BandMemberUncheckedCreateWithoutResponsibleForInput>
+  connectOrCreate?: Prisma.BandMemberCreateOrConnectWithoutResponsibleForInput
+  connect?: Prisma.BandMemberWhereUniqueInput
+}
+
+export type BandMemberUpdateOneWithoutResponsibleForNestedInput = {
+  create?: Prisma.XOR<Prisma.BandMemberCreateWithoutResponsibleForInput, Prisma.BandMemberUncheckedCreateWithoutResponsibleForInput>
+  connectOrCreate?: Prisma.BandMemberCreateOrConnectWithoutResponsibleForInput
+  upsert?: Prisma.BandMemberUpsertWithoutResponsibleForInput
+  disconnect?: Prisma.BandMemberWhereInput | boolean
+  delete?: Prisma.BandMemberWhereInput | boolean
+  connect?: Prisma.BandMemberWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BandMemberUpdateToOneWithWhereWithoutResponsibleForInput, Prisma.BandMemberUpdateWithoutResponsibleForInput>, Prisma.BandMemberUncheckedUpdateWithoutResponsibleForInput>
 }
 
 export type BandMemberCreateNestedManyWithoutUserInput = {
@@ -543,9 +637,13 @@ export type BandMemberCreateWithoutBandInput = {
   role: string
   email?: string | null
   phone?: string | null
+  equipment?: string | null
+  status?: string
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  responsibleFor?: Prisma.EquipmentCreateNestedManyWithoutResponsibleInput
 }
 
 export type BandMemberUncheckedCreateWithoutBandInput = {
@@ -554,9 +652,13 @@ export type BandMemberUncheckedCreateWithoutBandInput = {
   role: string
   email?: string | null
   phone?: string | null
+  equipment?: string | null
+  status?: string
+  notes?: string | null
   userId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  responsibleFor?: Prisma.EquipmentUncheckedCreateNestedManyWithoutResponsibleInput
 }
 
 export type BandMemberCreateOrConnectWithoutBandInput = {
@@ -594,10 +696,87 @@ export type BandMemberScalarWhereInput = {
   role?: Prisma.StringFilter<"BandMember"> | string
   email?: Prisma.StringNullableFilter<"BandMember"> | string | null
   phone?: Prisma.StringNullableFilter<"BandMember"> | string | null
+  equipment?: Prisma.StringNullableFilter<"BandMember"> | string | null
+  status?: Prisma.StringFilter<"BandMember"> | string
+  notes?: Prisma.StringNullableFilter<"BandMember"> | string | null
   bandId?: Prisma.IntFilter<"BandMember"> | number
   userId?: Prisma.StringNullableFilter<"BandMember"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BandMember"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BandMember"> | Date | string
+}
+
+export type BandMemberCreateWithoutResponsibleForInput = {
+  name: string
+  role: string
+  email?: string | null
+  phone?: string | null
+  equipment?: string | null
+  status?: string
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  band: Prisma.BandCreateNestedOneWithoutMembersInput
+  user?: Prisma.UserCreateNestedOneWithoutMembershipsInput
+}
+
+export type BandMemberUncheckedCreateWithoutResponsibleForInput = {
+  id?: number
+  name: string
+  role: string
+  email?: string | null
+  phone?: string | null
+  equipment?: string | null
+  status?: string
+  notes?: string | null
+  bandId: number
+  userId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BandMemberCreateOrConnectWithoutResponsibleForInput = {
+  where: Prisma.BandMemberWhereUniqueInput
+  create: Prisma.XOR<Prisma.BandMemberCreateWithoutResponsibleForInput, Prisma.BandMemberUncheckedCreateWithoutResponsibleForInput>
+}
+
+export type BandMemberUpsertWithoutResponsibleForInput = {
+  update: Prisma.XOR<Prisma.BandMemberUpdateWithoutResponsibleForInput, Prisma.BandMemberUncheckedUpdateWithoutResponsibleForInput>
+  create: Prisma.XOR<Prisma.BandMemberCreateWithoutResponsibleForInput, Prisma.BandMemberUncheckedCreateWithoutResponsibleForInput>
+  where?: Prisma.BandMemberWhereInput
+}
+
+export type BandMemberUpdateToOneWithWhereWithoutResponsibleForInput = {
+  where?: Prisma.BandMemberWhereInput
+  data: Prisma.XOR<Prisma.BandMemberUpdateWithoutResponsibleForInput, Prisma.BandMemberUncheckedUpdateWithoutResponsibleForInput>
+}
+
+export type BandMemberUpdateWithoutResponsibleForInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  band?: Prisma.BandUpdateOneRequiredWithoutMembersNestedInput
+  user?: Prisma.UserUpdateOneWithoutMembershipsNestedInput
+}
+
+export type BandMemberUncheckedUpdateWithoutResponsibleForInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bandId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BandMemberCreateWithoutUserInput = {
@@ -605,9 +784,13 @@ export type BandMemberCreateWithoutUserInput = {
   role: string
   email?: string | null
   phone?: string | null
+  equipment?: string | null
+  status?: string
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   band: Prisma.BandCreateNestedOneWithoutMembersInput
+  responsibleFor?: Prisma.EquipmentCreateNestedManyWithoutResponsibleInput
 }
 
 export type BandMemberUncheckedCreateWithoutUserInput = {
@@ -616,9 +799,13 @@ export type BandMemberUncheckedCreateWithoutUserInput = {
   role: string
   email?: string | null
   phone?: string | null
+  equipment?: string | null
+  status?: string
+  notes?: string | null
   bandId: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  responsibleFor?: Prisma.EquipmentUncheckedCreateNestedManyWithoutResponsibleInput
 }
 
 export type BandMemberCreateOrConnectWithoutUserInput = {
@@ -653,6 +840,9 @@ export type BandMemberCreateManyBandInput = {
   role: string
   email?: string | null
   phone?: string | null
+  equipment?: string | null
+  status?: string
+  notes?: string | null
   userId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -663,9 +853,13 @@ export type BandMemberUpdateWithoutBandInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutMembershipsNestedInput
+  responsibleFor?: Prisma.EquipmentUpdateManyWithoutResponsibleNestedInput
 }
 
 export type BandMemberUncheckedUpdateWithoutBandInput = {
@@ -674,9 +868,13 @@ export type BandMemberUncheckedUpdateWithoutBandInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  responsibleFor?: Prisma.EquipmentUncheckedUpdateManyWithoutResponsibleNestedInput
 }
 
 export type BandMemberUncheckedUpdateManyWithoutBandInput = {
@@ -685,6 +883,9 @@ export type BandMemberUncheckedUpdateManyWithoutBandInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -696,6 +897,9 @@ export type BandMemberCreateManyUserInput = {
   role: string
   email?: string | null
   phone?: string | null
+  equipment?: string | null
+  status?: string
+  notes?: string | null
   bandId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -706,9 +910,13 @@ export type BandMemberUpdateWithoutUserInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   band?: Prisma.BandUpdateOneRequiredWithoutMembersNestedInput
+  responsibleFor?: Prisma.EquipmentUpdateManyWithoutResponsibleNestedInput
 }
 
 export type BandMemberUncheckedUpdateWithoutUserInput = {
@@ -717,9 +925,13 @@ export type BandMemberUncheckedUpdateWithoutUserInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bandId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  responsibleFor?: Prisma.EquipmentUncheckedUpdateManyWithoutResponsibleNestedInput
 }
 
 export type BandMemberUncheckedUpdateManyWithoutUserInput = {
@@ -728,11 +940,43 @@ export type BandMemberUncheckedUpdateManyWithoutUserInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bandId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type BandMemberCountOutputType
+ */
+
+export type BandMemberCountOutputType = {
+  responsibleFor: number
+}
+
+export type BandMemberCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  responsibleFor?: boolean | BandMemberCountOutputTypeCountResponsibleForArgs
+}
+
+/**
+ * BandMemberCountOutputType without action
+ */
+export type BandMemberCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BandMemberCountOutputType
+   */
+  select?: Prisma.BandMemberCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * BandMemberCountOutputType without action
+ */
+export type BandMemberCountOutputTypeCountResponsibleForArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EquipmentWhereInput
+}
 
 
 export type BandMemberSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -741,12 +985,17 @@ export type BandMemberSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   role?: boolean
   email?: boolean
   phone?: boolean
+  equipment?: boolean
+  status?: boolean
+  notes?: boolean
   bandId?: boolean
   userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   band?: boolean | Prisma.BandDefaultArgs<ExtArgs>
   user?: boolean | Prisma.BandMember$userArgs<ExtArgs>
+  responsibleFor?: boolean | Prisma.BandMember$responsibleForArgs<ExtArgs>
+  _count?: boolean | Prisma.BandMemberCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bandMember"]>
 
 export type BandMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -755,6 +1004,9 @@ export type BandMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   role?: boolean
   email?: boolean
   phone?: boolean
+  equipment?: boolean
+  status?: boolean
+  notes?: boolean
   bandId?: boolean
   userId?: boolean
   createdAt?: boolean
@@ -769,6 +1021,9 @@ export type BandMemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   role?: boolean
   email?: boolean
   phone?: boolean
+  equipment?: boolean
+  status?: boolean
+  notes?: boolean
   bandId?: boolean
   userId?: boolean
   createdAt?: boolean
@@ -783,16 +1038,21 @@ export type BandMemberSelectScalar = {
   role?: boolean
   email?: boolean
   phone?: boolean
+  equipment?: boolean
+  status?: boolean
+  notes?: boolean
   bandId?: boolean
   userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BandMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "role" | "email" | "phone" | "bandId" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["bandMember"]>
+export type BandMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "role" | "email" | "phone" | "equipment" | "status" | "notes" | "bandId" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["bandMember"]>
 export type BandMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   band?: boolean | Prisma.BandDefaultArgs<ExtArgs>
   user?: boolean | Prisma.BandMember$userArgs<ExtArgs>
+  responsibleFor?: boolean | Prisma.BandMember$responsibleForArgs<ExtArgs>
+  _count?: boolean | Prisma.BandMemberCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BandMemberIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   band?: boolean | Prisma.BandDefaultArgs<ExtArgs>
@@ -808,6 +1068,7 @@ export type $BandMemberPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     band: Prisma.$BandPayload<ExtArgs>
     user: Prisma.$UserPayload<ExtArgs> | null
+    responsibleFor: Prisma.$EquipmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -815,6 +1076,9 @@ export type $BandMemberPayload<ExtArgs extends runtime.Types.Extensions.Internal
     role: string
     email: string | null
     phone: string | null
+    equipment: string | null
+    status: string
+    notes: string | null
     bandId: number
     userId: string | null
     createdAt: Date
@@ -1215,6 +1479,7 @@ export interface Prisma__BandMemberClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   band<T extends Prisma.BandDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BandDefaultArgs<ExtArgs>>): Prisma.Prisma__BandClient<runtime.Types.Result.GetResult<Prisma.$BandPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.BandMember$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BandMember$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  responsibleFor<T extends Prisma.BandMember$responsibleForArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BandMember$responsibleForArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1249,6 +1514,9 @@ export interface BandMemberFieldRefs {
   readonly role: Prisma.FieldRef<"BandMember", 'String'>
   readonly email: Prisma.FieldRef<"BandMember", 'String'>
   readonly phone: Prisma.FieldRef<"BandMember", 'String'>
+  readonly equipment: Prisma.FieldRef<"BandMember", 'String'>
+  readonly status: Prisma.FieldRef<"BandMember", 'String'>
+  readonly notes: Prisma.FieldRef<"BandMember", 'String'>
   readonly bandId: Prisma.FieldRef<"BandMember", 'Int'>
   readonly userId: Prisma.FieldRef<"BandMember", 'String'>
   readonly createdAt: Prisma.FieldRef<"BandMember", 'DateTime'>
@@ -1670,6 +1938,30 @@ export type BandMember$userArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * BandMember.responsibleFor
+ */
+export type BandMember$responsibleForArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Equipment
+   */
+  select?: Prisma.EquipmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Equipment
+   */
+  omit?: Prisma.EquipmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EquipmentInclude<ExtArgs> | null
+  where?: Prisma.EquipmentWhereInput
+  orderBy?: Prisma.EquipmentOrderByWithRelationInput | Prisma.EquipmentOrderByWithRelationInput[]
+  cursor?: Prisma.EquipmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EquipmentScalarFieldEnum | Prisma.EquipmentScalarFieldEnum[]
 }
 
 /**

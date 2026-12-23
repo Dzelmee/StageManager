@@ -124,6 +124,8 @@ function runMigrations() {
 async function cleanDatabase() {
   await prisma.setlistSong.deleteMany();
   await prisma.setlist.deleteMany();
+  await prisma.technicalFile.deleteMany();
+  await prisma.equipment.deleteMany();
   await prisma.show.deleteMany();
   await prisma.song.deleteMany();
   await prisma.bandMember.deleteMany();
@@ -900,5 +902,335 @@ describe("ids fora do limite do banco", () => {
 
       assert.equal(response.status, 400, `${init.method} ${route}`);
     }
+  });
+});
+
+function send(method: string, body: unknown): RequestInit {
+  return { method, body: JSON.stringify(body) };
+}
+
+describe("exclusão de show", () => {
+  it("apaga o show e a setlist, mas mantém músicas e arquivos", async () => {
+    const { cookie, user } = await registerAccount();
+    const { bandId } = user;
+    const show = await prisma.show.create({
+      data: { name: "Show", venue: "Bar", date: new Date(), bandId },
+    });
+    const song = await prisma.song.create({ data: { title: "A", bandId } });
+    const setlist = await prisma.setlist.create({
+      data: {
+        name: "Set",
+        bandId,
+        showId: show.id,
+        songs: { create: { songId: song.id, position: 1 } },
+      },
+    });
+    const file = await prisma.technicalFile.create({
+      data: { name: "Rider", category: "Outro", bandId, showId: show.id },
+    });
+
+    const response = await api(
+      `/api/shows/${show.id}`,
+      { method: "DELETE" },
+      cookie
+    );
+
+    assert.equal(response.status, 204);
+    assert.equal(await prisma.show.count({ where: { id: show.id } }), 0);
+    assert.equal(await prisma.setlist.count({ where: { id: setlist.id } }), 0);
+    assert.equal(await prisma.song.count({ where: { id: song.id } }), 1);
+
+    const kept = await prisma.technicalFile.findUnique({
+      where: { id: file.id },
+    });
+    assert.equal(kept?.showId, null);
+  });
+
+  it("responde 404 quando o show é de outra conta", async () => {
+    const owner = await registerAccount();
+    const intruder = await registerAccount();
+    const show = await prisma.show.create({
+      data: {
+        name: "Show",
+        venue: "Bar",
+        date: new Date(),
+        bandId: owner.user.bandId,
+      },
+    });
+
+    const response = await api(
+      `/api/shows/${show.id}`,
+      { method: "DELETE" },
+      intruder.cookie
+    );
+
+    assert.equal(response.status, 404);
+    assert.equal(await prisma.show.count({ where: { id: show.id } }), 1);
+  });
+});
+
+describe("integrantes", () => {
+  it("cria, edita, lista e exclui", async () => {
+    const { cookie } = await registerAccount();
+    const created = await api<{ id: number; status: string }>(
+      "/api/members",
+      send("POST", { name: " Ana ", role: "Baixo", email: "" }),
+      cookie
+    );
+
+    assert.equal(created.status, 201);
+    assert.equal(created.body.status, "Ativo");
+
+    const updated = await api<{ name: string; status: string }>(
+      `/api/members/${created.body.id}`,
+      send("PUT", { name: "Ana", role: "Voz", status: "Convidado" }),
+      cookie
+    );
+    assert.equal(updated.body.status, "Convidado");
+
+    const list = await api<{ name: string }[]>("/api/members", {}, cookie);
+    assert.deepEqual(
+      list.body.map((member) => member.name).slice(1),
+      ["Ana"]
+    );
+
+    const removed = await api(
+      `/api/members/${created.body.id}`,
+      { method: "DELETE" },
+      cookie
+    );
+    assert.equal(removed.status, 204);
+  });
+
+  it("não deixa excluir o integrante que é a própria conta", async () => {
+    const { cookie, user } = await registerAccount();
+    const own = await prisma.bandMember.findFirstOrThrow({
+      where: { userId: user.id },
+    });
+
+    const response = await api(
+      `/api/members/${own.id}`,
+      { method: "DELETE" },
+      cookie
+    );
+
+    assert.equal(response.status, 409);
+  });
+
+  it("valida os campos", async () => {
+    const { cookie } = await registerAccount();
+
+    for (const body of [
+      { role: "Voz" },
+      { name: "Ana" },
+      { name: "Ana", role: "Voz", status: "Outro" },
+      { name: "a".repeat(81), role: "Voz" },
+      { name: "Ana", role: "Voz", phone: 123 },
+    ]) {
+      const response = await api("/api/members", send("POST", body), cookie);
+      assert.equal(response.status, 400, JSON.stringify(body));
+    }
+  });
+});
+
+describe("equipamentos e checklist", () => {
+  it("salva o checklist e limpa o responsável removido", async () => {
+    const { cookie, user } = await registerAccount();
+    const { bandId } = user;
+    const member = await prisma.bandMember.create({
+      data: { name: "Ana", role: "Baixo", bandId },
+    });
+    const show = await prisma.show.create({
+      data: { name: "Show", venue: "Bar", date: new Date(), bandId },
+    });
+    const item = await api<{ id: number; responsibleId: number | null }>(
+      "/api/equipment",
+      send("POST", {
+        name: "Ampli",
+        category: "Backline",
+        quantity: 2,
+        responsibleId: member.id,
+      }),
+      cookie
+    );
+
+    assert.equal(item.status, 201);
+    assert.equal(item.body.responsibleId, member.id);
+
+    const route = `/api/shows/${show.id}/checklist`;
+    const saved = await api(
+      route,
+      send("PUT", { equipmentIds: [item.body.id, item.body.id] }),
+      cookie
+    );
+    assert.equal(saved.status, 200);
+
+    const loaded = await api<{ equipmentIds: number[] }>(route, {}, cookie);
+    assert.deepEqual(loaded.body.equipmentIds, [item.body.id]);
+
+    await api(`/api/members/${member.id}`, { method: "DELETE" }, cookie);
+    const list = await api<{ responsibleId: number | null }[]>(
+      "/api/equipment",
+      {},
+      cookie
+    );
+    assert.equal(list.body[0].responsibleId, null);
+
+    await api(
+      `/api/equipment/${item.body.id}`,
+      { method: "DELETE" },
+      cookie
+    );
+    const after = await api<{ equipmentIds: number[] }>(route, {}, cookie);
+    assert.deepEqual(after.body.equipmentIds, []);
+  });
+
+  it("recusa quantidade inválida e dados de outra conta", async () => {
+    const owner = await registerAccount();
+    const intruder = await registerAccount();
+    const base = { name: "Ampli", category: "Backline" };
+    const foreign = await prisma.equipment.create({
+      data: { ...base, bandId: owner.user.bandId },
+    });
+    const foreignMember = await prisma.bandMember.findFirstOrThrow({
+      where: { userId: owner.user.id },
+    });
+    const ownShow = await prisma.show.create({
+      data: {
+        name: "Show",
+        venue: "Bar",
+        date: new Date(),
+        bandId: intruder.user.bandId,
+      },
+    });
+
+    const attempts: [string, RequestInit, number][] = [
+      ["/api/equipment", send("POST", { ...base, quantity: 0 }), 400],
+      ["/api/equipment", send("POST", { ...base, quantity: 1.5 }), 400],
+      [
+        "/api/equipment",
+        send("POST", { ...base, responsibleId: foreignMember.id }),
+        404,
+      ],
+      [`/api/equipment/${foreign.id}`, send("PUT", base), 404],
+      [`/api/equipment/${foreign.id}`, { method: "DELETE" }, 404],
+      [
+        `/api/shows/${ownShow.id}/checklist`,
+        send("PUT", { equipmentIds: [foreign.id] }),
+        404,
+      ],
+    ];
+
+    for (const [route, init, status] of attempts) {
+      const response = await api(route, init, intruder.cookie);
+      assert.equal(response.status, status, `${init.method} ${route}`);
+    }
+  });
+});
+
+describe("arquivos técnicos", () => {
+  async function upload(id: number, content: Uint8Array, cookie: string) {
+    return fetch(
+      `${baseUrl}/api/technical-files/${id}/content?fileName=${encodeURIComponent("mapa de palco ção.pdf")}`,
+      {
+        method: "PUT",
+        headers: {
+          Cookie: cookie,
+          "Content-Type": "application/octet-stream",
+        },
+        body: new Blob([content.slice()]),
+      }
+    );
+  }
+
+  it("guarda o conteúdo e devolve os mesmos bytes no download", async () => {
+    const owner = await registerAccount();
+    const intruder = await registerAccount();
+    const created = await api<{ id: number }>(
+      "/api/technical-files",
+      send("POST", { name: "Mapa", category: "Stage Plot" }),
+      owner.cookie
+    );
+    assert.equal(created.status, 201);
+
+    const bytes = new Uint8Array([0, 255, 13, 10, 37, 80, 68, 70]);
+    const uploaded = await upload(created.body.id, bytes, owner.cookie);
+    const saved = (await uploaded.json()) as Record<string, unknown>;
+
+    assert.equal(uploaded.status, 200);
+    assert.equal(saved.fileName, "mapa de palco ção.pdf");
+    assert.equal(saved.size, bytes.length);
+    assert.ok(!("content" in saved));
+
+    const route = `${baseUrl}/api/technical-files/${created.body.id}/content`;
+    const download = await fetch(route, {
+      headers: { Cookie: owner.cookie },
+    });
+    assert.deepEqual(new Uint8Array(await download.arrayBuffer()), bytes);
+    assert.match(
+      download.headers.get("content-disposition") ?? "",
+      /^attachment;.*filename\*=UTF-8''mapa%20de%20palco%20%C3%A7%C3%A3o\.pdf$/
+    );
+
+    const denied = await fetch(route, {
+      headers: { Cookie: intruder.cookie },
+    });
+    assert.equal(denied.status, 404);
+    assert.equal(
+      (await upload(created.body.id, bytes, intruder.cookie)).status,
+      404
+    );
+  });
+
+  it("recusa arquivo vazio e acima de 10 MB", async () => {
+    const { cookie } = await registerAccount();
+    const created = await api<{ id: number }>(
+      "/api/technical-files",
+      send("POST", { name: "Mapa", category: "Stage Plot" }),
+      cookie
+    );
+
+    const empty = await upload(created.body.id, new Uint8Array(), cookie);
+    assert.equal(empty.status, 400);
+
+    const big = await upload(
+      created.body.id,
+      new Uint8Array(10 * 1024 * 1024 + 1),
+      cookie
+    );
+    assert.equal(big.status, 413);
+  });
+});
+
+describe("dados do workspace na conta", () => {
+  it("entram na exportação e somem com a exclusão da conta", async () => {
+    const { cookie, user } = await registerAccount();
+    const { bandId } = user;
+    await prisma.equipment.create({
+      data: { name: "Ampli", category: "Backline", bandId },
+    });
+    await prisma.technicalFile.create({
+      data: { name: "Rider", category: "Outro", bandId },
+    });
+
+    const exported = await api<{
+      content: Record<string, unknown[]>;
+    }>("/api/auth/me/export", {}, cookie);
+    assert.equal(exported.body.content.members.length, 1);
+    assert.equal(exported.body.content.equipment.length, 1);
+    assert.equal(exported.body.content.technicalFiles.length, 1);
+
+    const removed = await api(
+      "/api/auth/me",
+      send("DELETE", {
+        confirmation: "EXCLUIR",
+        email: user.email,
+        password: "senhaSegura123",
+      }),
+      cookie
+    );
+    assert.equal(removed.status, 204);
+    assert.equal(await prisma.band.count({ where: { id: bandId } }), 0);
+    assert.equal(await prisma.technicalFile.count({ where: { bandId } }), 0);
   });
 });

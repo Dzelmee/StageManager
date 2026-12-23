@@ -125,6 +125,7 @@ export async function deleteAccount(userId: string) {
       }
 
       await tx.setlist.deleteMany({ where: { bandId } });
+      await tx.technicalFile.deleteMany({ where: { bandId } });
       await tx.show.deleteMany({ where: { bandId } });
       await tx.song.deleteMany({ where: { bandId } });
       await tx.equipment.deleteMany({ where: { bandId } });

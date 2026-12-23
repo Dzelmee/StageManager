@@ -31,14 +31,17 @@ export const PASSWORD_MAX_LENGTH = 128;
 export const CONSENT_VERSION = "2026-11-04";
 export const TERMS_VERSION = "2026-11-04";
 
+// O Render informa a URL pública do serviço nesta variável.
+const HOSTED_URL = process.env.RENDER_EXTERNAL_URL;
+
 export const FRONTEND_URL = trimUrl(
   process.env.FRONTEND_URL,
-  "http://localhost:5173"
+  HOSTED_URL || "http://localhost:5173"
 );
 
 export const API_PUBLIC_URL = trimUrl(
   process.env.API_PUBLIC_URL,
-  "http://localhost:3333"
+  HOSTED_URL || "http://localhost:3333"
 );
 
 export const COOKIE_SECURE =

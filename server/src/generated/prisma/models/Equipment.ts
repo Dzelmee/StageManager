@@ -30,12 +30,14 @@ export type EquipmentAvgAggregateOutputType = {
   id: number | null
   quantity: number | null
   bandId: number | null
+  responsibleId: number | null
 }
 
 export type EquipmentSumAggregateOutputType = {
   id: number | null
   quantity: number | null
   bandId: number | null
+  responsibleId: number | null
 }
 
 export type EquipmentMinAggregateOutputType = {
@@ -43,8 +45,10 @@ export type EquipmentMinAggregateOutputType = {
   name: string | null
   category: string | null
   quantity: number | null
+  status: string | null
   notes: string | null
   bandId: number | null
+  responsibleId: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,8 +58,10 @@ export type EquipmentMaxAggregateOutputType = {
   name: string | null
   category: string | null
   quantity: number | null
+  status: string | null
   notes: string | null
   bandId: number | null
+  responsibleId: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -65,8 +71,10 @@ export type EquipmentCountAggregateOutputType = {
   name: number
   category: number
   quantity: number
+  status: number
   notes: number
   bandId: number
+  responsibleId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -77,12 +85,14 @@ export type EquipmentAvgAggregateInputType = {
   id?: true
   quantity?: true
   bandId?: true
+  responsibleId?: true
 }
 
 export type EquipmentSumAggregateInputType = {
   id?: true
   quantity?: true
   bandId?: true
+  responsibleId?: true
 }
 
 export type EquipmentMinAggregateInputType = {
@@ -90,8 +100,10 @@ export type EquipmentMinAggregateInputType = {
   name?: true
   category?: true
   quantity?: true
+  status?: true
   notes?: true
   bandId?: true
+  responsibleId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -101,8 +113,10 @@ export type EquipmentMaxAggregateInputType = {
   name?: true
   category?: true
   quantity?: true
+  status?: true
   notes?: true
   bandId?: true
+  responsibleId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -112,8 +126,10 @@ export type EquipmentCountAggregateInputType = {
   name?: true
   category?: true
   quantity?: true
+  status?: true
   notes?: true
   bandId?: true
+  responsibleId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -210,8 +226,10 @@ export type EquipmentGroupByOutputType = {
   name: string
   category: string | null
   quantity: number
+  status: string
   notes: string | null
   bandId: number
+  responsibleId: number | null
   createdAt: Date
   updatedAt: Date
   _count: EquipmentCountAggregateOutputType | null
@@ -244,11 +262,15 @@ export type EquipmentWhereInput = {
   name?: Prisma.StringFilter<"Equipment"> | string
   category?: Prisma.StringNullableFilter<"Equipment"> | string | null
   quantity?: Prisma.IntFilter<"Equipment"> | number
+  status?: Prisma.StringFilter<"Equipment"> | string
   notes?: Prisma.StringNullableFilter<"Equipment"> | string | null
   bandId?: Prisma.IntFilter<"Equipment"> | number
+  responsibleId?: Prisma.IntNullableFilter<"Equipment"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Equipment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Equipment"> | Date | string
   band?: Prisma.XOR<Prisma.BandScalarRelationFilter, Prisma.BandWhereInput>
+  responsible?: Prisma.XOR<Prisma.BandMemberNullableScalarRelationFilter, Prisma.BandMemberWhereInput> | null
+  checklistItems?: Prisma.ChecklistItemListRelationFilter
 }
 
 export type EquipmentOrderByWithRelationInput = {
@@ -256,11 +278,15 @@ export type EquipmentOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   category?: Prisma.SortOrderInput | Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   bandId?: Prisma.SortOrder
+  responsibleId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   band?: Prisma.BandOrderByWithRelationInput
+  responsible?: Prisma.BandMemberOrderByWithRelationInput
+  checklistItems?: Prisma.ChecklistItemOrderByRelationAggregateInput
 }
 
 export type EquipmentWhereUniqueInput = Prisma.AtLeast<{
@@ -271,11 +297,15 @@ export type EquipmentWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Equipment"> | string
   category?: Prisma.StringNullableFilter<"Equipment"> | string | null
   quantity?: Prisma.IntFilter<"Equipment"> | number
+  status?: Prisma.StringFilter<"Equipment"> | string
   notes?: Prisma.StringNullableFilter<"Equipment"> | string | null
   bandId?: Prisma.IntFilter<"Equipment"> | number
+  responsibleId?: Prisma.IntNullableFilter<"Equipment"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Equipment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Equipment"> | Date | string
   band?: Prisma.XOR<Prisma.BandScalarRelationFilter, Prisma.BandWhereInput>
+  responsible?: Prisma.XOR<Prisma.BandMemberNullableScalarRelationFilter, Prisma.BandMemberWhereInput> | null
+  checklistItems?: Prisma.ChecklistItemListRelationFilter
 }, "id">
 
 export type EquipmentOrderByWithAggregationInput = {
@@ -283,8 +313,10 @@ export type EquipmentOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   category?: Prisma.SortOrderInput | Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   bandId?: Prisma.SortOrder
+  responsibleId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.EquipmentCountOrderByAggregateInput
@@ -302,8 +334,10 @@ export type EquipmentScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Equipment"> | string
   category?: Prisma.StringNullableWithAggregatesFilter<"Equipment"> | string | null
   quantity?: Prisma.IntWithAggregatesFilter<"Equipment"> | number
+  status?: Prisma.StringWithAggregatesFilter<"Equipment"> | string
   notes?: Prisma.StringNullableWithAggregatesFilter<"Equipment"> | string | null
   bandId?: Prisma.IntWithAggregatesFilter<"Equipment"> | number
+  responsibleId?: Prisma.IntNullableWithAggregatesFilter<"Equipment"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Equipment"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Equipment"> | Date | string
 }
@@ -312,10 +346,13 @@ export type EquipmentCreateInput = {
   name: string
   category?: string | null
   quantity?: number
+  status?: string
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   band: Prisma.BandCreateNestedOneWithoutEquipmentInput
+  responsible?: Prisma.BandMemberCreateNestedOneWithoutResponsibleForInput
+  checklistItems?: Prisma.ChecklistItemCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentUncheckedCreateInput = {
@@ -323,20 +360,26 @@ export type EquipmentUncheckedCreateInput = {
   name: string
   category?: string | null
   quantity?: number
+  status?: string
   notes?: string | null
   bandId: number
+  responsibleId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  checklistItems?: Prisma.ChecklistItemUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   band?: Prisma.BandUpdateOneRequiredWithoutEquipmentNestedInput
+  responsible?: Prisma.BandMemberUpdateOneWithoutResponsibleForNestedInput
+  checklistItems?: Prisma.ChecklistItemUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentUncheckedUpdateInput = {
@@ -344,10 +387,13 @@ export type EquipmentUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bandId?: Prisma.IntFieldUpdateOperationsInput | number
+  responsibleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  checklistItems?: Prisma.ChecklistItemUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentCreateManyInput = {
@@ -355,8 +401,10 @@ export type EquipmentCreateManyInput = {
   name: string
   category?: string | null
   quantity?: number
+  status?: string
   notes?: string | null
   bandId: number
+  responsibleId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -365,6 +413,7 @@ export type EquipmentUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -375,8 +424,10 @@ export type EquipmentUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bandId?: Prisma.IntFieldUpdateOperationsInput | number
+  responsibleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -396,8 +447,10 @@ export type EquipmentCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   category?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   bandId?: Prisma.SortOrder
+  responsibleId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -406,6 +459,7 @@ export type EquipmentAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   bandId?: Prisma.SortOrder
+  responsibleId?: Prisma.SortOrder
 }
 
 export type EquipmentMaxOrderByAggregateInput = {
@@ -413,8 +467,10 @@ export type EquipmentMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   category?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   bandId?: Prisma.SortOrder
+  responsibleId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -424,8 +480,10 @@ export type EquipmentMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   category?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   bandId?: Prisma.SortOrder
+  responsibleId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -434,6 +492,12 @@ export type EquipmentSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   bandId?: Prisma.SortOrder
+  responsibleId?: Prisma.SortOrder
+}
+
+export type EquipmentScalarRelationFilter = {
+  is?: Prisma.EquipmentWhereInput
+  isNot?: Prisma.EquipmentWhereInput
 }
 
 export type EquipmentCreateNestedManyWithoutBandInput = {
@@ -478,13 +542,72 @@ export type EquipmentUncheckedUpdateManyWithoutBandNestedInput = {
   deleteMany?: Prisma.EquipmentScalarWhereInput | Prisma.EquipmentScalarWhereInput[]
 }
 
+export type EquipmentCreateNestedManyWithoutResponsibleInput = {
+  create?: Prisma.XOR<Prisma.EquipmentCreateWithoutResponsibleInput, Prisma.EquipmentUncheckedCreateWithoutResponsibleInput> | Prisma.EquipmentCreateWithoutResponsibleInput[] | Prisma.EquipmentUncheckedCreateWithoutResponsibleInput[]
+  connectOrCreate?: Prisma.EquipmentCreateOrConnectWithoutResponsibleInput | Prisma.EquipmentCreateOrConnectWithoutResponsibleInput[]
+  createMany?: Prisma.EquipmentCreateManyResponsibleInputEnvelope
+  connect?: Prisma.EquipmentWhereUniqueInput | Prisma.EquipmentWhereUniqueInput[]
+}
+
+export type EquipmentUncheckedCreateNestedManyWithoutResponsibleInput = {
+  create?: Prisma.XOR<Prisma.EquipmentCreateWithoutResponsibleInput, Prisma.EquipmentUncheckedCreateWithoutResponsibleInput> | Prisma.EquipmentCreateWithoutResponsibleInput[] | Prisma.EquipmentUncheckedCreateWithoutResponsibleInput[]
+  connectOrCreate?: Prisma.EquipmentCreateOrConnectWithoutResponsibleInput | Prisma.EquipmentCreateOrConnectWithoutResponsibleInput[]
+  createMany?: Prisma.EquipmentCreateManyResponsibleInputEnvelope
+  connect?: Prisma.EquipmentWhereUniqueInput | Prisma.EquipmentWhereUniqueInput[]
+}
+
+export type EquipmentUpdateManyWithoutResponsibleNestedInput = {
+  create?: Prisma.XOR<Prisma.EquipmentCreateWithoutResponsibleInput, Prisma.EquipmentUncheckedCreateWithoutResponsibleInput> | Prisma.EquipmentCreateWithoutResponsibleInput[] | Prisma.EquipmentUncheckedCreateWithoutResponsibleInput[]
+  connectOrCreate?: Prisma.EquipmentCreateOrConnectWithoutResponsibleInput | Prisma.EquipmentCreateOrConnectWithoutResponsibleInput[]
+  upsert?: Prisma.EquipmentUpsertWithWhereUniqueWithoutResponsibleInput | Prisma.EquipmentUpsertWithWhereUniqueWithoutResponsibleInput[]
+  createMany?: Prisma.EquipmentCreateManyResponsibleInputEnvelope
+  set?: Prisma.EquipmentWhereUniqueInput | Prisma.EquipmentWhereUniqueInput[]
+  disconnect?: Prisma.EquipmentWhereUniqueInput | Prisma.EquipmentWhereUniqueInput[]
+  delete?: Prisma.EquipmentWhereUniqueInput | Prisma.EquipmentWhereUniqueInput[]
+  connect?: Prisma.EquipmentWhereUniqueInput | Prisma.EquipmentWhereUniqueInput[]
+  update?: Prisma.EquipmentUpdateWithWhereUniqueWithoutResponsibleInput | Prisma.EquipmentUpdateWithWhereUniqueWithoutResponsibleInput[]
+  updateMany?: Prisma.EquipmentUpdateManyWithWhereWithoutResponsibleInput | Prisma.EquipmentUpdateManyWithWhereWithoutResponsibleInput[]
+  deleteMany?: Prisma.EquipmentScalarWhereInput | Prisma.EquipmentScalarWhereInput[]
+}
+
+export type EquipmentUncheckedUpdateManyWithoutResponsibleNestedInput = {
+  create?: Prisma.XOR<Prisma.EquipmentCreateWithoutResponsibleInput, Prisma.EquipmentUncheckedCreateWithoutResponsibleInput> | Prisma.EquipmentCreateWithoutResponsibleInput[] | Prisma.EquipmentUncheckedCreateWithoutResponsibleInput[]
+  connectOrCreate?: Prisma.EquipmentCreateOrConnectWithoutResponsibleInput | Prisma.EquipmentCreateOrConnectWithoutResponsibleInput[]
+  upsert?: Prisma.EquipmentUpsertWithWhereUniqueWithoutResponsibleInput | Prisma.EquipmentUpsertWithWhereUniqueWithoutResponsibleInput[]
+  createMany?: Prisma.EquipmentCreateManyResponsibleInputEnvelope
+  set?: Prisma.EquipmentWhereUniqueInput | Prisma.EquipmentWhereUniqueInput[]
+  disconnect?: Prisma.EquipmentWhereUniqueInput | Prisma.EquipmentWhereUniqueInput[]
+  delete?: Prisma.EquipmentWhereUniqueInput | Prisma.EquipmentWhereUniqueInput[]
+  connect?: Prisma.EquipmentWhereUniqueInput | Prisma.EquipmentWhereUniqueInput[]
+  update?: Prisma.EquipmentUpdateWithWhereUniqueWithoutResponsibleInput | Prisma.EquipmentUpdateWithWhereUniqueWithoutResponsibleInput[]
+  updateMany?: Prisma.EquipmentUpdateManyWithWhereWithoutResponsibleInput | Prisma.EquipmentUpdateManyWithWhereWithoutResponsibleInput[]
+  deleteMany?: Prisma.EquipmentScalarWhereInput | Prisma.EquipmentScalarWhereInput[]
+}
+
+export type EquipmentCreateNestedOneWithoutChecklistItemsInput = {
+  create?: Prisma.XOR<Prisma.EquipmentCreateWithoutChecklistItemsInput, Prisma.EquipmentUncheckedCreateWithoutChecklistItemsInput>
+  connectOrCreate?: Prisma.EquipmentCreateOrConnectWithoutChecklistItemsInput
+  connect?: Prisma.EquipmentWhereUniqueInput
+}
+
+export type EquipmentUpdateOneRequiredWithoutChecklistItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.EquipmentCreateWithoutChecklistItemsInput, Prisma.EquipmentUncheckedCreateWithoutChecklistItemsInput>
+  connectOrCreate?: Prisma.EquipmentCreateOrConnectWithoutChecklistItemsInput
+  upsert?: Prisma.EquipmentUpsertWithoutChecklistItemsInput
+  connect?: Prisma.EquipmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EquipmentUpdateToOneWithWhereWithoutChecklistItemsInput, Prisma.EquipmentUpdateWithoutChecklistItemsInput>, Prisma.EquipmentUncheckedUpdateWithoutChecklistItemsInput>
+}
+
 export type EquipmentCreateWithoutBandInput = {
   name: string
   category?: string | null
   quantity?: number
+  status?: string
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  responsible?: Prisma.BandMemberCreateNestedOneWithoutResponsibleForInput
+  checklistItems?: Prisma.ChecklistItemCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentUncheckedCreateWithoutBandInput = {
@@ -492,9 +615,12 @@ export type EquipmentUncheckedCreateWithoutBandInput = {
   name: string
   category?: string | null
   quantity?: number
+  status?: string
   notes?: string | null
+  responsibleId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  checklistItems?: Prisma.ChecklistItemUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentCreateOrConnectWithoutBandInput = {
@@ -531,10 +657,129 @@ export type EquipmentScalarWhereInput = {
   name?: Prisma.StringFilter<"Equipment"> | string
   category?: Prisma.StringNullableFilter<"Equipment"> | string | null
   quantity?: Prisma.IntFilter<"Equipment"> | number
+  status?: Prisma.StringFilter<"Equipment"> | string
   notes?: Prisma.StringNullableFilter<"Equipment"> | string | null
   bandId?: Prisma.IntFilter<"Equipment"> | number
+  responsibleId?: Prisma.IntNullableFilter<"Equipment"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Equipment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Equipment"> | Date | string
+}
+
+export type EquipmentCreateWithoutResponsibleInput = {
+  name: string
+  category?: string | null
+  quantity?: number
+  status?: string
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  band: Prisma.BandCreateNestedOneWithoutEquipmentInput
+  checklistItems?: Prisma.ChecklistItemCreateNestedManyWithoutEquipmentInput
+}
+
+export type EquipmentUncheckedCreateWithoutResponsibleInput = {
+  id?: number
+  name: string
+  category?: string | null
+  quantity?: number
+  status?: string
+  notes?: string | null
+  bandId: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  checklistItems?: Prisma.ChecklistItemUncheckedCreateNestedManyWithoutEquipmentInput
+}
+
+export type EquipmentCreateOrConnectWithoutResponsibleInput = {
+  where: Prisma.EquipmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.EquipmentCreateWithoutResponsibleInput, Prisma.EquipmentUncheckedCreateWithoutResponsibleInput>
+}
+
+export type EquipmentCreateManyResponsibleInputEnvelope = {
+  data: Prisma.EquipmentCreateManyResponsibleInput | Prisma.EquipmentCreateManyResponsibleInput[]
+  skipDuplicates?: boolean
+}
+
+export type EquipmentUpsertWithWhereUniqueWithoutResponsibleInput = {
+  where: Prisma.EquipmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.EquipmentUpdateWithoutResponsibleInput, Prisma.EquipmentUncheckedUpdateWithoutResponsibleInput>
+  create: Prisma.XOR<Prisma.EquipmentCreateWithoutResponsibleInput, Prisma.EquipmentUncheckedCreateWithoutResponsibleInput>
+}
+
+export type EquipmentUpdateWithWhereUniqueWithoutResponsibleInput = {
+  where: Prisma.EquipmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.EquipmentUpdateWithoutResponsibleInput, Prisma.EquipmentUncheckedUpdateWithoutResponsibleInput>
+}
+
+export type EquipmentUpdateManyWithWhereWithoutResponsibleInput = {
+  where: Prisma.EquipmentScalarWhereInput
+  data: Prisma.XOR<Prisma.EquipmentUpdateManyMutationInput, Prisma.EquipmentUncheckedUpdateManyWithoutResponsibleInput>
+}
+
+export type EquipmentCreateWithoutChecklistItemsInput = {
+  name: string
+  category?: string | null
+  quantity?: number
+  status?: string
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  band: Prisma.BandCreateNestedOneWithoutEquipmentInput
+  responsible?: Prisma.BandMemberCreateNestedOneWithoutResponsibleForInput
+}
+
+export type EquipmentUncheckedCreateWithoutChecklistItemsInput = {
+  id?: number
+  name: string
+  category?: string | null
+  quantity?: number
+  status?: string
+  notes?: string | null
+  bandId: number
+  responsibleId?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type EquipmentCreateOrConnectWithoutChecklistItemsInput = {
+  where: Prisma.EquipmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.EquipmentCreateWithoutChecklistItemsInput, Prisma.EquipmentUncheckedCreateWithoutChecklistItemsInput>
+}
+
+export type EquipmentUpsertWithoutChecklistItemsInput = {
+  update: Prisma.XOR<Prisma.EquipmentUpdateWithoutChecklistItemsInput, Prisma.EquipmentUncheckedUpdateWithoutChecklistItemsInput>
+  create: Prisma.XOR<Prisma.EquipmentCreateWithoutChecklistItemsInput, Prisma.EquipmentUncheckedCreateWithoutChecklistItemsInput>
+  where?: Prisma.EquipmentWhereInput
+}
+
+export type EquipmentUpdateToOneWithWhereWithoutChecklistItemsInput = {
+  where?: Prisma.EquipmentWhereInput
+  data: Prisma.XOR<Prisma.EquipmentUpdateWithoutChecklistItemsInput, Prisma.EquipmentUncheckedUpdateWithoutChecklistItemsInput>
+}
+
+export type EquipmentUpdateWithoutChecklistItemsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  band?: Prisma.BandUpdateOneRequiredWithoutEquipmentNestedInput
+  responsible?: Prisma.BandMemberUpdateOneWithoutResponsibleForNestedInput
+}
+
+export type EquipmentUncheckedUpdateWithoutChecklistItemsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bandId?: Prisma.IntFieldUpdateOperationsInput | number
+  responsibleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type EquipmentCreateManyBandInput = {
@@ -542,7 +787,9 @@ export type EquipmentCreateManyBandInput = {
   name: string
   category?: string | null
   quantity?: number
+  status?: string
   notes?: string | null
+  responsibleId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -551,9 +798,12 @@ export type EquipmentUpdateWithoutBandInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  responsible?: Prisma.BandMemberUpdateOneWithoutResponsibleForNestedInput
+  checklistItems?: Prisma.ChecklistItemUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentUncheckedUpdateWithoutBandInput = {
@@ -561,9 +811,12 @@ export type EquipmentUncheckedUpdateWithoutBandInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  checklistItems?: Prisma.ChecklistItemUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentUncheckedUpdateManyWithoutBandInput = {
@@ -571,11 +824,91 @@ export type EquipmentUncheckedUpdateManyWithoutBandInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type EquipmentCreateManyResponsibleInput = {
+  id?: number
+  name: string
+  category?: string | null
+  quantity?: number
+  status?: string
+  notes?: string | null
+  bandId: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type EquipmentUpdateWithoutResponsibleInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  band?: Prisma.BandUpdateOneRequiredWithoutEquipmentNestedInput
+  checklistItems?: Prisma.ChecklistItemUpdateManyWithoutEquipmentNestedInput
+}
+
+export type EquipmentUncheckedUpdateWithoutResponsibleInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bandId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  checklistItems?: Prisma.ChecklistItemUncheckedUpdateManyWithoutEquipmentNestedInput
+}
+
+export type EquipmentUncheckedUpdateManyWithoutResponsibleInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bandId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type EquipmentCountOutputType
+ */
+
+export type EquipmentCountOutputType = {
+  checklistItems: number
+}
+
+export type EquipmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  checklistItems?: boolean | EquipmentCountOutputTypeCountChecklistItemsArgs
+}
+
+/**
+ * EquipmentCountOutputType without action
+ */
+export type EquipmentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EquipmentCountOutputType
+   */
+  select?: Prisma.EquipmentCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * EquipmentCountOutputType without action
+ */
+export type EquipmentCountOutputTypeCountChecklistItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChecklistItemWhereInput
+}
 
 
 export type EquipmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -583,11 +916,16 @@ export type EquipmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   name?: boolean
   category?: boolean
   quantity?: boolean
+  status?: boolean
   notes?: boolean
   bandId?: boolean
+  responsibleId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   band?: boolean | Prisma.BandDefaultArgs<ExtArgs>
+  responsible?: boolean | Prisma.Equipment$responsibleArgs<ExtArgs>
+  checklistItems?: boolean | Prisma.Equipment$checklistItemsArgs<ExtArgs>
+  _count?: boolean | Prisma.EquipmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["equipment"]>
 
 export type EquipmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -595,11 +933,14 @@ export type EquipmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   name?: boolean
   category?: boolean
   quantity?: boolean
+  status?: boolean
   notes?: boolean
   bandId?: boolean
+  responsibleId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   band?: boolean | Prisma.BandDefaultArgs<ExtArgs>
+  responsible?: boolean | Prisma.Equipment$responsibleArgs<ExtArgs>
 }, ExtArgs["result"]["equipment"]>
 
 export type EquipmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -607,11 +948,14 @@ export type EquipmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   name?: boolean
   category?: boolean
   quantity?: boolean
+  status?: boolean
   notes?: boolean
   bandId?: boolean
+  responsibleId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   band?: boolean | Prisma.BandDefaultArgs<ExtArgs>
+  responsible?: boolean | Prisma.Equipment$responsibleArgs<ExtArgs>
 }, ExtArgs["result"]["equipment"]>
 
 export type EquipmentSelectScalar = {
@@ -619,35 +963,46 @@ export type EquipmentSelectScalar = {
   name?: boolean
   category?: boolean
   quantity?: boolean
+  status?: boolean
   notes?: boolean
   bandId?: boolean
+  responsibleId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type EquipmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "category" | "quantity" | "notes" | "bandId" | "createdAt" | "updatedAt", ExtArgs["result"]["equipment"]>
+export type EquipmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "category" | "quantity" | "status" | "notes" | "bandId" | "responsibleId" | "createdAt" | "updatedAt", ExtArgs["result"]["equipment"]>
 export type EquipmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   band?: boolean | Prisma.BandDefaultArgs<ExtArgs>
+  responsible?: boolean | Prisma.Equipment$responsibleArgs<ExtArgs>
+  checklistItems?: boolean | Prisma.Equipment$checklistItemsArgs<ExtArgs>
+  _count?: boolean | Prisma.EquipmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type EquipmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   band?: boolean | Prisma.BandDefaultArgs<ExtArgs>
+  responsible?: boolean | Prisma.Equipment$responsibleArgs<ExtArgs>
 }
 export type EquipmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   band?: boolean | Prisma.BandDefaultArgs<ExtArgs>
+  responsible?: boolean | Prisma.Equipment$responsibleArgs<ExtArgs>
 }
 
 export type $EquipmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Equipment"
   objects: {
     band: Prisma.$BandPayload<ExtArgs>
+    responsible: Prisma.$BandMemberPayload<ExtArgs> | null
+    checklistItems: Prisma.$ChecklistItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
     category: string | null
     quantity: number
+    status: string
     notes: string | null
     bandId: number
+    responsibleId: number | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["equipment"]>
@@ -1045,6 +1400,8 @@ readonly fields: EquipmentFieldRefs;
 export interface Prisma__EquipmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   band<T extends Prisma.BandDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BandDefaultArgs<ExtArgs>>): Prisma.Prisma__BandClient<runtime.Types.Result.GetResult<Prisma.$BandPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  responsible<T extends Prisma.Equipment$responsibleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$responsibleArgs<ExtArgs>>): Prisma.Prisma__BandMemberClient<runtime.Types.Result.GetResult<Prisma.$BandMemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  checklistItems<T extends Prisma.Equipment$checklistItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$checklistItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChecklistItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1078,8 +1435,10 @@ export interface EquipmentFieldRefs {
   readonly name: Prisma.FieldRef<"Equipment", 'String'>
   readonly category: Prisma.FieldRef<"Equipment", 'String'>
   readonly quantity: Prisma.FieldRef<"Equipment", 'Int'>
+  readonly status: Prisma.FieldRef<"Equipment", 'String'>
   readonly notes: Prisma.FieldRef<"Equipment", 'String'>
   readonly bandId: Prisma.FieldRef<"Equipment", 'Int'>
+  readonly responsibleId: Prisma.FieldRef<"Equipment", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Equipment", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Equipment", 'DateTime'>
 }
@@ -1480,6 +1839,49 @@ export type EquipmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many Equipment to delete.
    */
   limit?: number
+}
+
+/**
+ * Equipment.responsible
+ */
+export type Equipment$responsibleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BandMember
+   */
+  select?: Prisma.BandMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BandMember
+   */
+  omit?: Prisma.BandMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BandMemberInclude<ExtArgs> | null
+  where?: Prisma.BandMemberWhereInput
+}
+
+/**
+ * Equipment.checklistItems
+ */
+export type Equipment$checklistItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChecklistItem
+   */
+  select?: Prisma.ChecklistItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChecklistItem
+   */
+  omit?: Prisma.ChecklistItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChecklistItemInclude<ExtArgs> | null
+  where?: Prisma.ChecklistItemWhereInput
+  orderBy?: Prisma.ChecklistItemOrderByWithRelationInput | Prisma.ChecklistItemOrderByWithRelationInput[]
+  cursor?: Prisma.ChecklistItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChecklistItemScalarFieldEnum | Prisma.ChecklistItemScalarFieldEnum[]
 }
 
 /**

@@ -274,6 +274,19 @@ export const showsApi = {
 
   update: (id: number, input: Partial<ShowInput>) =>
     http.put<ApiShow>(`/api/shows/${id}`, input),
+
+  remove: (id: number) => http.delete(`/api/shows/${id}`),
+
+  checklist: (id: number, signal?: AbortSignal) =>
+    http.get<{ equipmentIds: number[] }>(
+      `/api/shows/${id}/checklist`,
+      signal
+    ),
+
+  saveChecklist: (id: number, equipmentIds: number[]) =>
+    http.put<{ equipmentIds: number[] }>(`/api/shows/${id}/checklist`, {
+      equipmentIds,
+    }),
 };
 
 export const setlistsApi = {
@@ -298,4 +311,109 @@ export const setlistsApi = {
 
   duration: (setlistId: number) =>
     http.get<SetlistDuration>(`/api/setlists/${setlistId}/duration`),
+};
+
+export type MemberStatus = "Ativo" | "Convidado" | "Inativo";
+
+export type MemberInput = {
+  name: string;
+  role: string;
+  email: string | null;
+  phone: string | null;
+  equipment: string | null;
+  status: MemberStatus;
+  notes: string | null;
+};
+
+export type ApiMember = MemberInput & {
+  id: number;
+  /** Preenchido quando o integrante é o dono de uma conta. */
+  userId: string | null;
+};
+
+export type EquipmentStatus = "OK" | "Manutenção" | "Indisponível";
+
+export type EquipmentInput = {
+  name: string;
+  category: string;
+  quantity: number;
+  responsibleId: number | null;
+  status: EquipmentStatus;
+  notes: string | null;
+};
+
+export type ApiEquipment = EquipmentInput & { id: number };
+
+export type FileCategory =
+  | "Rider Técnico"
+  | "Stage Plot"
+  | "Input List"
+  | "Patch List"
+  | "Playback"
+  | "Iluminação"
+  | "Outro";
+
+export type TechnicalFileInput = {
+  name: string;
+  category: FileCategory;
+  showId: number | null;
+  notes: string | null;
+};
+
+export type ApiTechnicalFile = TechnicalFileInput & {
+  id: number;
+  fileName: string | null;
+  size: number | null;
+  updatedAt: string;
+};
+
+export const MAX_FILE_BYTES = 10 * 1024 * 1024;
+
+export const membersApi = {
+  list: (signal?: AbortSignal) =>
+    http.get<ApiMember[]>("/api/members", signal),
+
+  create: (input: MemberInput) =>
+    http.post<ApiMember>("/api/members", input),
+
+  update: (id: number, input: MemberInput) =>
+    http.put<ApiMember>(`/api/members/${id}`, input),
+
+  remove: (id: number) => http.delete(`/api/members/${id}`),
+};
+
+export const equipmentApi = {
+  list: (signal?: AbortSignal) =>
+    http.get<ApiEquipment[]>("/api/equipment", signal),
+
+  create: (input: EquipmentInput) =>
+    http.post<ApiEquipment>("/api/equipment", input),
+
+  update: (id: number, input: EquipmentInput) =>
+    http.put<ApiEquipment>(`/api/equipment/${id}`, input),
+
+  remove: (id: number) => http.delete(`/api/equipment/${id}`),
+};
+
+export const technicalFilesApi = {
+  list: (signal?: AbortSignal) =>
+    http.get<ApiTechnicalFile[]>("/api/technical-files", signal),
+
+  create: (input: TechnicalFileInput) =>
+    http.post<ApiTechnicalFile>("/api/technical-files", input),
+
+  update: (id: number, input: TechnicalFileInput) =>
+    http.put<ApiTechnicalFile>(`/api/technical-files/${id}`, input),
+
+  remove: (id: number) => http.delete(`/api/technical-files/${id}`),
+
+  upload: (id: number, file: File) =>
+    http.upload<ApiTechnicalFile>(
+      `/api/technical-files/${id}/content?fileName=${encodeURIComponent(file.name)}`,
+      file
+    ),
+
+  /** A API responde como anexo, então o link baixa sem sair da tela. */
+  downloadUrl: (id: number) =>
+    `${API_URL}/api/technical-files/${id}/content`,
 };

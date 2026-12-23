@@ -4,6 +4,22 @@ Workspace para bandas organizarem repertório, setlists, shows, equipamentos e
 arquivos técnicos. O acesso é por conta própria: cada cadastro cria um workspace
 isolado e todas as rotas de dados usam a banda vinculada à sessão.
 
+![Dashboard com o próximo show e a preparação da banda](docs/dashboard.jpg)
+
+![Modo Palco mostrando a música atual e a próxima](docs/modo-palco.jpg)
+
+## O que o app faz
+
+- **Dashboard:** números do repertório, próximo show e o que falta para ele.
+- **Shows:** agenda com horários de chegada, passagem de som e apresentação.
+- **Setlists:** ordem das músicas por show, com a duração comparada ao limite.
+- **Repertório:** BPM, tom, afinação, duração e status de ensaio.
+- **Integrantes e equipamentos:** contatos, responsáveis e estado de cada item.
+- **Checklist técnico:** conferência dos equipamentos, separada por show.
+- **Arquivos técnicos:** envio e download de riders, stage plots e input lists.
+- **Modo Palco:** a setlist em letras grandes, com atalhos de teclado. Se o
+  servidor não responder, usa a última cópia salva no navegador.
+
 ## Stack
 
 - **Web:** React 19 + TypeScript + Vite
@@ -54,13 +70,22 @@ npm run dev
 O SPA abre em `http://localhost:5173` e conversa com a API definida em
 `VITE_API_URL`.
 
+### 3. Dados de exemplo (opcional)
+
+```bash
+npm run db:seed
+```
+
+Cria uma banda fictícia com a conta `demo@stagemanager.test` e a senha
+`demo-stagemanager`. O seed se recusa a rodar em produção.
+
 ## Variáveis de ambiente
 
 ### Frontend (`.env`)
 
 | Variável       | Padrão                  | Descrição                          |
 | -------------- | ----------------------- | ---------------------------------- |
-| `VITE_API_URL` | `http://localhost:3333` | URL base da API, sem barra no final |
+| `VITE_API_URL` | `http://localhost:3333` em desenvolvimento; mesma origem no build | URL base da API, sem barra no final |
 
 ### Backend (`server/.env`)
 
@@ -71,6 +96,9 @@ O SPA abre em `http://localhost:5173` e conversa com a API definida em
 | `API_PUBLIC_URL`    | não         | URL pública da API; usada nos links de verificação de e-mail    |
 | `SESSION_SECRET`    | em produção | Segredo para assinar/derivar tokens. Use 32+ bytes aleatórios   |
 | `COOKIE_SECURE`     | não         | `true` força cookie `Secure`; padrão é `true` em produção       |
+| `PORT`              | não         | Porta da API; padrão `3333`                                     |
+| `SMTP_URL`          | não         | Servidor de e-mail, ex.: `smtps://usuario:senha@host:465`       |
+| `MAIL_FROM`         | não         | Remetente dos e-mails                                           |
 | `GOOGLE_CLIENT_ID`  | não         | Habilita o botão de login com Google                            |
 | `GOOGLE_CLIENT_SECRET` | não      | Segredo do cliente Google                                       |
 | `APPLE_CLIENT_ID`   | não         | Service ID da Apple                                             |
@@ -84,8 +112,9 @@ Gere o segredo de sessão com:
 node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 ```
 
-Sem SMTP configurado, os links de confirmação de e-mail e redefinição de senha
-são impressos no console da API em ambiente de desenvolvimento.
+Sem `SMTP_URL`, os links de confirmação de e-mail e redefinição de senha são
+impressos no console da API em desenvolvimento. Em produção eles não são
+enviados, e a API avisa disso ao iniciar.
 
 ## Rotas da API
 
@@ -138,6 +167,30 @@ exige sessão válida.
 | GET    | `/api/shows`                       | Lista os shows                     |
 | POST   | `/api/shows`                       | Cria um show                       |
 | PUT    | `/api/shows/:id`                   | Edita um show                      |
+| DELETE | `/api/shows/:id`                   | Exclui o show e a setlist dele     |
+
+### Integrantes, equipamentos, checklist e arquivos
+
+| Método | Rota                                | O que faz                               |
+| ------ | ----------------------------------- | --------------------------------------- |
+| GET    | `/api/members`                      | Lista os integrantes                    |
+| POST   | `/api/members`                      | Cadastra um integrante                  |
+| PUT    | `/api/members/:id`                  | Edita um integrante                     |
+| DELETE | `/api/members/:id`                  | Remove um integrante sem conta          |
+| GET    | `/api/equipment`                    | Lista os equipamentos                   |
+| POST   | `/api/equipment`                    | Cadastra um equipamento                 |
+| PUT    | `/api/equipment/:id`                | Edita um equipamento                    |
+| DELETE | `/api/equipment/:id`                | Remove um equipamento                   |
+| GET    | `/api/shows/:id/checklist`          | Itens já conferidos do show             |
+| PUT    | `/api/shows/:id/checklist`          | Substitui a lista de itens conferidos   |
+| GET    | `/api/technical-files`              | Lista os arquivos técnicos              |
+| POST   | `/api/technical-files`              | Cadastra um arquivo                     |
+| PUT    | `/api/technical-files/:id`          | Edita os dados do arquivo               |
+| DELETE | `/api/technical-files/:id`          | Apaga o arquivo                         |
+| PUT    | `/api/technical-files/:id/content`  | Envia o documento (até 10 MB)           |
+| GET    | `/api/technical-files/:id/content`  | Baixa o documento                       |
+
+Os documentos ficam no PostgreSQL, com limite de 200 MB por banda.
 
 ## Autenticação e segurança
 
@@ -183,7 +236,7 @@ npm run preview  # serve o build
 npm run lint     # ESLint
 npm run dev:server  # atalho para subir a API a partir da raiz
 npm run db:migrate  # aplica as migrações (roda em server/)
-npm run db:seed     # popula o banco com dados de exemplo (roda em server/)
+npm run db:seed     # cria a banda de demonstração (roda em server/)
 ```
 
 ### `server/`
@@ -192,6 +245,7 @@ npm run db:seed     # popula o banco com dados de exemplo (roda em server/)
 npm run dev    # API com reload automático
 npm run build  # compila TypeScript para dist/
 npm start      # executa o build (via Node + Prisma/ESM)
+npm run start:prod  # aplica as migrações e executa o build
 npm test       # testes de integração (usa stagemanager_test)
 ```
 
@@ -210,15 +264,35 @@ Defina `TEST_DATABASE_URL` se quiser usar outro banco de teste.
 
 ## Dados guardados no navegador
 
-Parte dos dados fica no `localStorage`, com chaves que começam com
-`stagemanager-`: músicas, shows, integrantes, equipamentos, arquivos técnicos,
-a setlist e o checklist de cada show e a posição no Modo Palco. Alguns módulos
-(Modo Palco, checklist e arquivos técnicos) leem os shows dessa cópia local, não
-direto da API.
+O banco é a fonte de todos os dados. O `localStorage` guarda só o que o Modo
+Palco precisa, em chaves `stagemanager-stage-*`: a última cópia dos shows e a
+música em que a banda parou. Essas chaves são apagadas ao sair da conta.
 
-Se uma tela mostrar dados antigos durante o desenvolvimento, limpe as chaves
-`stagemanager-*` em Application > Local Storage nas ferramentas do navegador e
-recarregue a página.
+## Publicação
+
+Em produção (`NODE_ENV=production`) a API também entrega o site compilado em
+`dist/`, então basta um serviço Node e um PostgreSQL. O `render.yaml` descreve
+esse serviço para o Render:
+
+1. Crie um banco PostgreSQL (Neon, Supabase, Render...) e copie a string de
+   conexão.
+2. No Render, escolha **New > Blueprint** e aponte para este repositório.
+3. Preencha `DATABASE_URL`. `SMTP_URL` e `MAIL_FROM` podem ficar vazias, mas sem
+   elas ninguém consegue redefinir a senha.
+
+As migrações são aplicadas a cada início. Em outra hospedagem, defina também
+`SESSION_SECRET`, `FRONTEND_URL` e `API_PUBLIC_URL` (as duas com a URL pública).
+
+Para simular a produção na sua máquina, com `server/.env` configurado:
+
+```bash
+npm run build
+cd server
+npm run build
+NODE_ENV=production SESSION_SECRET=um-segredo-longo npm run start:prod
+```
+
+O site e a API respondem em `http://localhost:3333`.
 
 ## Problemas comuns no ambiente local
 

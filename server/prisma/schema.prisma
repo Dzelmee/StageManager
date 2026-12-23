@@ -19,6 +19,7 @@ model Band {
   members    BandMember[]
   equipment  Equipment[]
   setlists   Setlist[]
+  technicalFiles TechnicalFile[]
 }
 
 model Show {
@@ -38,6 +39,8 @@ model Show {
   band        Band      @relation(fields: [bandId], references: [id])
 
   setlists    Setlist[]
+  technicalFiles TechnicalFile[]
+  checklistItems ChecklistItem[]
 
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
@@ -97,12 +100,17 @@ model BandMember {
   role       String
   email      String?
   phone      String?
+  equipment  String?
+  status     String   @default("Ativo")
+  notes      String?
 
   bandId     Int
   band       Band     @relation(fields: [bandId], references: [id])
 
   userId     String?
   user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  responsibleFor Equipment[]
 
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
@@ -115,13 +123,53 @@ model Equipment {
   name       String
   category   String?
   quantity   Int      @default(1)
+  status     String   @default("OK")
   notes      String?
 
   bandId     Int
   band       Band     @relation(fields: [bandId], references: [id])
 
+  responsibleId Int?
+  responsible   BandMember? @relation(fields: [responsibleId], references: [id], onDelete: SetNull)
+
+  checklistItems ChecklistItem[]
+
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
+}
+
+// O conteúdo fica no próprio banco: os documentos são pequenos (até 10 MB)
+// e isso dispensa um serviço de armazenamento à parte.
+model TechnicalFile {
+  id         Int      @id @default(autoincrement())
+  name       String
+  category   String
+  fileName   String?
+  size       Int?
+  content    Bytes?
+  notes      String?
+
+  bandId     Int
+  band       Band     @relation(fields: [bandId], references: [id])
+
+  showId     Int?
+  show       Show?    @relation(fields: [showId], references: [id], onDelete: SetNull)
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([bandId])
+}
+
+// Uma linha por equipamento já conferido em cada show.
+model ChecklistItem {
+  showId      Int
+  show        Show      @relation(fields: [showId], references: [id], onDelete: Cascade)
+
+  equipmentId Int
+  equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+
+  @@id([showId, equipmentId])
 }
 
 /*

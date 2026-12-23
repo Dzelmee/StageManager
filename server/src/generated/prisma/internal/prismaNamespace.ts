@@ -404,6 +404,8 @@ export const ModelName = {
   SetlistSong: 'SetlistSong',
   BandMember: 'BandMember',
   Equipment: 'Equipment',
+  TechnicalFile: 'TechnicalFile',
+  ChecklistItem: 'ChecklistItem',
   User: 'User',
   Session: 'Session',
   OAuthAccount: 'OAuthAccount',
@@ -424,7 +426,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "band" | "show" | "song" | "setlist" | "setlistSong" | "bandMember" | "equipment" | "user" | "session" | "oAuthAccount" | "accountToken" | "authEvent"
+    modelProps: "band" | "show" | "song" | "setlist" | "setlistSong" | "bandMember" | "equipment" | "technicalFile" | "checklistItem" | "user" | "session" | "oAuthAccount" | "accountToken" | "authEvent"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -946,6 +948,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TechnicalFile: {
+      payload: Prisma.$TechnicalFilePayload<ExtArgs>
+      fields: Prisma.TechnicalFileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TechnicalFileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TechnicalFilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TechnicalFileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TechnicalFilePayload>
+        }
+        findFirst: {
+          args: Prisma.TechnicalFileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TechnicalFilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TechnicalFileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TechnicalFilePayload>
+        }
+        findMany: {
+          args: Prisma.TechnicalFileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TechnicalFilePayload>[]
+        }
+        create: {
+          args: Prisma.TechnicalFileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TechnicalFilePayload>
+        }
+        createMany: {
+          args: Prisma.TechnicalFileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TechnicalFileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TechnicalFilePayload>[]
+        }
+        delete: {
+          args: Prisma.TechnicalFileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TechnicalFilePayload>
+        }
+        update: {
+          args: Prisma.TechnicalFileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TechnicalFilePayload>
+        }
+        deleteMany: {
+          args: Prisma.TechnicalFileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TechnicalFileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TechnicalFileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TechnicalFilePayload>[]
+        }
+        upsert: {
+          args: Prisma.TechnicalFileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TechnicalFilePayload>
+        }
+        aggregate: {
+          args: Prisma.TechnicalFileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTechnicalFile>
+        }
+        groupBy: {
+          args: Prisma.TechnicalFileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TechnicalFileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TechnicalFileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TechnicalFileCountAggregateOutputType> | number
+        }
+      }
+    }
+    ChecklistItem: {
+      payload: Prisma.$ChecklistItemPayload<ExtArgs>
+      fields: Prisma.ChecklistItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChecklistItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChecklistItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChecklistItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChecklistItemPayload>
+        }
+        findFirst: {
+          args: Prisma.ChecklistItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChecklistItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChecklistItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChecklistItemPayload>
+        }
+        findMany: {
+          args: Prisma.ChecklistItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChecklistItemPayload>[]
+        }
+        create: {
+          args: Prisma.ChecklistItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChecklistItemPayload>
+        }
+        createMany: {
+          args: Prisma.ChecklistItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChecklistItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChecklistItemPayload>[]
+        }
+        delete: {
+          args: Prisma.ChecklistItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChecklistItemPayload>
+        }
+        update: {
+          args: Prisma.ChecklistItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChecklistItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChecklistItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChecklistItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChecklistItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChecklistItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChecklistItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChecklistItemPayload>
+        }
+        aggregate: {
+          args: Prisma.ChecklistItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChecklistItem>
+        }
+        groupBy: {
+          args: Prisma.ChecklistItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChecklistItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChecklistItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChecklistItemCountAggregateOutputType> | number
+        }
+      }
+    }
     User: {
       payload: Prisma.$UserPayload<ExtArgs>
       fields: Prisma.UserFieldRefs
@@ -1431,6 +1581,9 @@ export const BandMemberScalarFieldEnum = {
   role: 'role',
   email: 'email',
   phone: 'phone',
+  equipment: 'equipment',
+  status: 'status',
+  notes: 'notes',
   bandId: 'bandId',
   userId: 'userId',
   createdAt: 'createdAt',
@@ -1445,13 +1598,40 @@ export const EquipmentScalarFieldEnum = {
   name: 'name',
   category: 'category',
   quantity: 'quantity',
+  status: 'status',
   notes: 'notes',
   bandId: 'bandId',
+  responsibleId: 'responsibleId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type EquipmentScalarFieldEnum = (typeof EquipmentScalarFieldEnum)[keyof typeof EquipmentScalarFieldEnum]
+
+
+export const TechnicalFileScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  category: 'category',
+  fileName: 'fileName',
+  size: 'size',
+  content: 'content',
+  notes: 'notes',
+  bandId: 'bandId',
+  showId: 'showId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TechnicalFileScalarFieldEnum = (typeof TechnicalFileScalarFieldEnum)[keyof typeof TechnicalFileScalarFieldEnum]
+
+
+export const ChecklistItemScalarFieldEnum = {
+  showId: 'showId',
+  equipmentId: 'equipmentId'
+} as const
+
+export type ChecklistItemScalarFieldEnum = (typeof ChecklistItemScalarFieldEnum)[keyof typeof ChecklistItemScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
@@ -1590,6 +1770,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Bytes'
+ */
+export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+/**
+ * Reference to a field of type 'Bytes[]'
+ */
+export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
     
 
 
@@ -1771,6 +1965,8 @@ export type GlobalOmitConfig = {
   setlistSong?: Prisma.SetlistSongOmit
   bandMember?: Prisma.BandMemberOmit
   equipment?: Prisma.EquipmentOmit
+  technicalFile?: Prisma.TechnicalFileOmit
+  checklistItem?: Prisma.ChecklistItemOmit
   user?: Prisma.UserOmit
   session?: Prisma.SessionOmit
   oAuthAccount?: Prisma.OAuthAccountOmit

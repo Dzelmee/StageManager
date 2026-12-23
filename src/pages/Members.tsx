@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 
 import {
@@ -12,23 +12,12 @@ import {
   X,
 } from "lucide-react";
 
-import {
-  getMembers,
-  saveMembers,
-} from "../services/storage";
+import LoadStatus from "../components/LoadStatus";
+import { membersApi } from "../services/api";
+import type { ApiMember, MemberStatus } from "../services/api";
+import { errorMessage, useResource } from "../services/useResource";
 
-type MemberStatus = "Ativo" | "Convidado" | "Inativo";
-
-type Member = {
-  id: number;
-  name: string;
-  role: string;
-  email: string;
-  phone: string;
-  equipment: string;
-  status: MemberStatus;
-  notes: string;
-};
+const NO_MEMBERS: ApiMember[] = [];
 
 const emptyForm = {
   name: "",
@@ -42,10 +31,16 @@ const emptyForm = {
 
 
 function Members() {
-  const [members, setMembers] =
-  useState<Member[]>(() =>
-    getMembers<Member[]>()
-  );
+  const {
+    data: members,
+    setData: setMembers,
+    loading,
+    error,
+    reload,
+  } = useResource(membersApi.list, NO_MEMBERS);
+
+  const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
 
   const [modalOpen, setModalOpen] =
     useState(false);
@@ -59,17 +54,13 @@ function Members() {
   const [form, setForm] =
     useState(emptyForm);
 
-    useEffect(() => {
-      saveMembers(members);
-    }, [members]);
-
   useEffect(() => {
     if (!modalOpen && deleteId === null) {
       return;
     }
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key !== "Escape") {
+      if (event.key !== "Escape" || savingRef.current) {
         return;
       }
 
@@ -97,21 +88,26 @@ function Members() {
   }
 
   function openEditMember(
-    member: Member
+    member: ApiMember
   ) {
     setEditingId(member.id);
 
     setForm({
       name: member.name,
       role: member.role,
-      email: member.email,
-      phone: member.phone,
-      equipment: member.equipment,
+      email: member.email ?? "",
+      phone: member.phone ?? "",
+      equipment: member.equipment ?? "",
       status: member.status,
-      notes: member.notes,
+      notes: member.notes ?? "",
     });
 
     setModalOpen(true);
+  }
+
+  // Fechar durante o envio apagaria o formulário antes da resposta.
+  function dismissModal() {
+    if (!savingRef.current) closeModal();
   }
 
   function closeModal() {
@@ -120,7 +116,7 @@ function Members() {
     setForm(emptyForm);
   }
 
-  function handleSubmit(
+  async function handleSubmit(
     event: FormEvent<HTMLFormElement>
   ) {
     event.preventDefault();
@@ -132,62 +128,63 @@ function Members() {
       return;
     }
 
-    if (editingId !== null) {
-      setMembers((current) =>
-        current.map((member) =>
-          member.id === editingId
-            ? {
-                ...member,
-                name: form.name.trim(),
-                role: form.role.trim(),
-                email: form.email.trim(),
-                phone: form.phone.trim(),
-                equipment:
-                  form.equipment.trim(),
-                status: form.status,
-                notes: form.notes.trim(),
-              }
-            : member
-        )
-      );
+    if (savingRef.current) {
+      return;
+    }
+
+    savingRef.current = true;
+    setSaving(true);
+
+    try {
+      const input = {
+        name: form.name.trim(),
+        role: form.role.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        equipment: form.equipment.trim(),
+        status: form.status,
+        notes: form.notes.trim(),
+      };
+
+      if (editingId !== null) {
+        const saved = await membersApi.update(editingId, input);
+        setMembers((current) =>
+          current.map((item) => (item.id === editingId ? saved : item))
+        );
+      } else {
+        const created = await membersApi.create(input);
+        setMembers((current) => [...current, created]);
+      }
 
       closeModal();
-      return;
+    } catch (error) {
+      alert(errorMessage(error));
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
     }
-
-    const newMember: Member = {
-      id: Date.now(),
-      name: form.name.trim(),
-      role: form.role.trim(),
-      email: form.email.trim(),
-      phone: form.phone.trim(),
-      equipment:
-        form.equipment.trim(),
-      status: form.status,
-      notes: form.notes.trim(),
-    };
-
-    setMembers((current) => [
-      ...current,
-      newMember,
-    ]);
-
-    closeModal();
   }
 
-  function confirmDelete() {
-    if (deleteId === null) {
+  async function confirmDelete() {
+    if (deleteId === null || savingRef.current) {
       return;
     }
 
-    setMembers((current) =>
-      current.filter(
-        (member) =>
-          member.id !== deleteId
-      )
-    );
+    savingRef.current = true;
+    setSaving(true);
 
-    setDeleteId(null);
+    try {
+      await membersApi.remove(deleteId);
+      setMembers((current) =>
+        current.filter((item) => item.id !== deleteId)
+      );
+      setDeleteId(null);
+    } catch (error) {
+      alert(errorMessage(error));
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
+    }
   }
 
   const activeCount = members.filter(
@@ -255,6 +252,8 @@ function Members() {
 
       </section>
 
+      <LoadStatus loading={loading} error={error} onRetry={reload} />
+
       {/* CARDS */}
 
       <section className="members-grid">
@@ -290,17 +289,20 @@ function Members() {
                   <Edit3 size={14} />
                 </button>
 
-                <button
-                  type="button"
-                  className="danger"
-                  title="Excluir integrante"
-                  aria-label={`Excluir ${member.name}`}
-                  onClick={() =>
-                    setDeleteId(member.id)
-                  }
-                >
-                  <Trash2 size={14} />
-                </button>
+                {/* O dono da conta sai pela exclusão de conta, no Perfil. */}
+                {member.userId === null && (
+                  <button
+                    type="button"
+                    className="danger"
+                    title="Excluir integrante"
+                    aria-label={`Excluir ${member.name}`}
+                    onClick={() =>
+                      setDeleteId(member.id)
+                    }
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                )}
 
               </div>
 
@@ -389,7 +391,7 @@ function Members() {
 
         <div
           className="modal-overlay"
-          onMouseDown={closeModal}
+          onMouseDown={dismissModal}
         >
 
           <div
@@ -424,7 +426,7 @@ function Members() {
               <button
                 type="button"
                 className="close-button"
-                onClick={closeModal}
+                onClick={dismissModal}
                 aria-label="Fechar formulário"
               >
                 <X size={20} />
@@ -603,7 +605,7 @@ function Members() {
                 <button
                   type="button"
                   className="secondary-button"
-                  onClick={closeModal}
+                  onClick={dismissModal}
                 >
                   Cancelar
                 </button>
@@ -611,8 +613,11 @@ function Members() {
                 <button
                   type="submit"
                   className="primary-button"
+                  disabled={saving}
                 >
-                  {editingId !== null
+                  {saving
+                    ? "Salvando..."
+                    : editingId !== null
                     ? "Salvar Alterações"
                     : "Adicionar Integrante"}
                 </button>
@@ -677,6 +682,7 @@ function Members() {
 
               <button
                 className="delete-button"
+                disabled={saving}
                 onClick={confirmDelete}
               >
                 Excluir

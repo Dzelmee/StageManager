@@ -1,261 +1,60 @@
-const STORAGE_KEYS = {
-  songs: "stagemanager-songs",
-  shows: "stagemanager-shows",
-  members: "stagemanager-members",
-  equipment: "stagemanager-equipment",
-  technicalFiles: "stagemanager-technical-files",
-} as const;
+import type { ApiShow } from "./api";
 
 /*
-========================================
-FUNÇÕES GENÉRICAS
-========================================
+  O banco é a fonte dos dados. O navegador guarda só o que o Modo Palco
+  precisa: a última cópia dos shows, para a setlist abrir mesmo se a
+  internet do local cair, e a música em que a banda parou.
 */
 
-export function getStorageItem<T>(
-  key: string,
-  fallback: T
-): T {
+const SHOWS_PREFIX = "stagemanager-stage-shows-";
+const POSITION_PREFIX = "stagemanager-stage-position-";
+
+function read(key: string): unknown {
   try {
-    const saved = localStorage.getItem(key);
-
-    if (!saved) {
-      return fallback;
-    }
-
-    const parsed: unknown = JSON.parse(saved);
-
-    // Valor corrompido ou de outro formato (null, objeto no lugar
-    // de lista) quebraria as telas no .map, então volta ao padrão.
-    if (
-      parsed === null ||
-      Array.isArray(parsed) !== Array.isArray(fallback)
-    ) {
-      return fallback;
-    }
-
-    return parsed as T;
-  } catch (error) {
-    console.error(
-      `Erro ao carregar "${key}" do storage:`,
-      error
-    );
-
-    return fallback;
+    return JSON.parse(localStorage.getItem(key) ?? "null");
+  } catch {
+    return null;
   }
 }
 
-export function setStorageItem<T>(
-  key: string,
-  value: T
-) {
+function write(key: string, value: unknown) {
   try {
-    localStorage.setItem(
-      key,
-      JSON.stringify(value)
-    );
+    localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
-    console.error(
-      `Erro ao salvar "${key}" no storage:`,
-      error
-    );
+    // Armazenamento cheio ou bloqueado: o app segue sem a cópia local.
+    console.error(`Erro ao salvar "${key}" no storage:`, error);
   }
 }
 
-export function removeStorageItem(
-  key: string
-) {
+// A chave leva o ID da banda para uma conta nunca ver a cópia de outra.
+export function getCachedShows(bandId: number): ApiShow[] | null {
+  const saved = read(`${SHOWS_PREFIX}${bandId}`);
+  return Array.isArray(saved) ? (saved as ApiShow[]) : null;
+}
+
+export function cacheShows(bandId: number, shows: ApiShow[]) {
+  write(`${SHOWS_PREFIX}${bandId}`, shows);
+}
+
+/** Ao sair, nada da banda fica num computador compartilhado. */
+export function clearStageCache() {
   try {
-    localStorage.removeItem(key);
+    Object.keys(localStorage)
+      .filter(
+        (key) =>
+          key.startsWith(SHOWS_PREFIX) || key.startsWith(POSITION_PREFIX)
+      )
+      .forEach((key) => localStorage.removeItem(key));
   } catch (error) {
-    console.error(
-      `Erro ao remover "${key}" do storage:`,
-      error
-    );
+    console.error("Erro ao limpar o storage:", error);
   }
 }
 
-/*
-========================================
-MÚSICAS
-========================================
-*/
-
-export function getSongs<T>() {
-  return getStorageItem<T>(
-    STORAGE_KEYS.songs,
-    [] as T
-  );
+export function getStagePosition(showId: number): number {
+  const saved = read(`${POSITION_PREFIX}${showId}`);
+  return typeof saved === "number" && Number.isInteger(saved) ? saved : 0;
 }
 
-export function saveSongs<T>(
-  songs: T
-) {
-  setStorageItem(
-    STORAGE_KEYS.songs,
-    songs
-  );
-}
-
-/*
-========================================
-SHOWS
-========================================
-*/
-
-export function getShows<T>() {
-  return getStorageItem<T>(
-    STORAGE_KEYS.shows,
-    [] as T
-  );
-}
-
-export function saveShows<T>(
-  shows: T
-) {
-  setStorageItem(
-    STORAGE_KEYS.shows,
-    shows
-  );
-}
-
-/*
-========================================
-INTEGRANTES
-========================================
-*/
-
-export function getMembers<T>() {
-  return getStorageItem<T>(
-    STORAGE_KEYS.members,
-    [] as T
-  );
-}
-
-export function saveMembers<T>(
-  members: T
-) {
-  setStorageItem(
-    STORAGE_KEYS.members,
-    members
-  );
-}
-
-/*
-========================================
-EQUIPAMENTOS
-========================================
-*/
-
-export function getEquipment<T>() {
-  return getStorageItem<T>(
-    STORAGE_KEYS.equipment,
-    [] as T
-  );
-}
-
-export function saveEquipment<T>(
-  equipment: T
-) {
-  setStorageItem(
-    STORAGE_KEYS.equipment,
-    equipment
-  );
-}
-
-/*
-========================================
-ARQUIVOS TÉCNICOS
-========================================
-*/
-
-export function getTechnicalFiles<T>() {
-  return getStorageItem<T>(
-    STORAGE_KEYS.technicalFiles,
-    [] as T
-  );
-}
-
-export function saveTechnicalFiles<T>(
-  files: T
-) {
-  setStorageItem(
-    STORAGE_KEYS.technicalFiles,
-    files
-  );
-}
-
-/*
-========================================
-SETLIST POR SHOW
-========================================
-*/
-
-export function getShowSetlist<T>(
-  showId: number
-) {
-  return getStorageItem<T>(
-    `stagemanager-setlist-${showId}`,
-    [] as T
-  );
-}
-
-export function saveShowSetlist<T>(
-  showId: number,
-  setlist: T
-) {
-  setStorageItem(
-    `stagemanager-setlist-${showId}`,
-    setlist
-  );
-}
-
-/*
-========================================
-CHECKLIST POR SHOW
-========================================
-*/
-
-export function getShowChecklist<T>(
-  showId: number
-) {
-  return getStorageItem<T>(
-    `stagemanager-checklist-${showId}`,
-    {} as T
-  );
-}
-
-export function saveShowChecklist<T>(
-  showId: number,
-  checklist: T
-) {
-  setStorageItem(
-    `stagemanager-checklist-${showId}`,
-    checklist
-  );
-}
-
-/*
-========================================
-POSIÇÃO DO MODO PALCO
-========================================
-*/
-
-export function getStagePosition(
-  showId: number
-) {
-  return getStorageItem<number>(
-    `stagemanager-stage-position-${showId}`,
-    0
-  );
-}
-
-export function saveStagePosition(
-  showId: number,
-  position: number
-) {
-  setStorageItem(
-    `stagemanager-stage-position-${showId}`,
-    position
-  );
+export function saveStagePosition(showId: number, position: number) {
+  write(`${POSITION_PREFIX}${showId}`, position);
 }

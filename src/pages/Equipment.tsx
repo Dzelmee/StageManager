@@ -109,7 +109,7 @@ function Equipment() {
     setModalOpen(true);
   }
 
-  // Fechar durante o envio apagaria o formulário antes da resposta.
+  // não fecha enquanto está salvando
   function dismissModal() {
     if (!savingRef.current) closeModal();
   }

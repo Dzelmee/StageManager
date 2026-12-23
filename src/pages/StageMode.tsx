@@ -28,20 +28,19 @@ import { useResource } from "../services/useResource";
 
 type StageData = {
   shows: ApiShow[];
-  /** Veio da cópia do navegador porque o servidor não respondeu. */
   offline: boolean;
 };
 
 const NO_DATA: StageData = { shows: [], offline: false };
 
-/** Mesma regra da tela Setlists: vale a setlist mais antiga do show. */
+// pega a mais antiga, igual na tela de Setlists
 function setlistSongs(show: ApiShow): ApiSong[] {
   const [setlist] = [...(show.setlists ?? [])].sort((a, b) => a.id - b.id);
 
   return setlist?.songs.map((item) => item.song) ?? [];
 }
 
-/** Próximos shows primeiro; os que já passaram vão para o fim. */
+// shows que já passaram ficam no fim
 function sortForStage(shows: ApiShow[]): ApiShow[] {
   const today = todayIso();
   const isPast = (show: ApiShow) => show.date.slice(0, 10) < today;

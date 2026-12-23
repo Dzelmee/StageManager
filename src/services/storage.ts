@@ -1,10 +1,6 @@
 import type { ApiShow } from "./api";
 
-/*
-  O banco é a fonte dos dados. O navegador guarda só o que o Modo Palco
-  precisa: a última cópia dos shows, para a setlist abrir mesmo se a
-  internet do local cair, e a música em que a banda parou.
-*/
+// Cópia local só pro Modo Palco, caso a internet caia no meio do show.
 
 const SHOWS_PREFIX = "stagemanager-stage-shows-";
 const POSITION_PREFIX = "stagemanager-stage-position-";
@@ -21,12 +17,11 @@ function write(key: string, value: unknown) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
-    // Armazenamento cheio ou bloqueado: o app segue sem a cópia local.
     console.error(`Erro ao salvar "${key}" no storage:`, error);
   }
 }
 
-// A chave leva o ID da banda para uma conta nunca ver a cópia de outra.
+// chave por banda, pra não misturar contas no mesmo navegador
 export function getCachedShows(bandId: number): ApiShow[] | null {
   const saved = read(`${SHOWS_PREFIX}${bandId}`);
   return Array.isArray(saved) ? (saved as ApiShow[]) : null;
@@ -36,7 +31,6 @@ export function cacheShows(bandId: number, shows: ApiShow[]) {
   write(`${SHOWS_PREFIX}${bandId}`, shows);
 }
 
-/** Ao sair, nada da banda fica num computador compartilhado. */
 export function clearStageCache() {
   try {
     Object.keys(localStorage)

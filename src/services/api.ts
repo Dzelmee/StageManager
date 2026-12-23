@@ -327,7 +327,7 @@ export type MemberInput = {
 
 export type ApiMember = MemberInput & {
   id: number;
-  /** Preenchido quando o integrante é o dono de uma conta. */
+  // null quando o integrante não tem conta
   userId: string | null;
 };
 
@@ -413,7 +413,6 @@ export const technicalFilesApi = {
       file
     ),
 
-  /** A API responde como anexo, então o link baixa sem sair da tela. */
   downloadUrl: (id: number) =>
     `${API_URL}/api/technical-files/${id}/content`,
 };

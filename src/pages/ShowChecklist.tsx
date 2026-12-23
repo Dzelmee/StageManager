@@ -90,8 +90,7 @@ function ShowChecklistContent({
       .filter((id) => updated[id])
       .map(Number);
 
-    // Em fila: toques rápidos chegam ao servidor na ordem em que foram
-    // dados, e o último estado é o que fica.
+    // um por vez, senão cliques rápidos podem salvar fora de ordem
     pendingSave.current = pendingSave.current.then(async () => {
       try {
         await showsApi.saveChecklist(showId, ids);

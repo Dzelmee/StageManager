@@ -1,4 +1,3 @@
-/** "2026-12-31T12:00:00.000Z" ou "2026-12-31" vira "31/12/2026". */
 export function formatDate(date: string) {
   if (!date) {
     return "";
@@ -9,7 +8,7 @@ export function formatDate(date: string) {
   return `${day}/${month}/${year}`;
 }
 
-/** Data de hoje (AAAA-MM-DD) no fuso de quem está usando. */
+// toISOString usaria UTC e viraria o dia antes da hora
 export function todayIso() {
   const now = new Date();
   const month = String(now.getMonth() + 1).padStart(2, "0");
@@ -18,7 +17,7 @@ export function todayIso() {
   return `${now.getFullYear()}-${month}-${day}`;
 }
 
-/** Segundos em "3:42", ou "1:02:05" a partir de uma hora. */
+// 3:42 ou 1:02:05
 export function formatSeconds(totalSeconds: number) {
   const safe = Math.max(0, Math.floor(totalSeconds));
   const hours = Math.floor(safe / 3600);
@@ -30,7 +29,7 @@ export function formatSeconds(totalSeconds: number) {
     : `${minutes}:${seconds}`;
 }
 
-/** Segundos em "4h 03m" ou "12 min", para totais. */
+// 4h 03m ou 12 min
 export function formatTotal(totalSeconds: number) {
   const totalMinutes = Math.round(totalSeconds / 60);
   const hours = Math.floor(totalMinutes / 60);

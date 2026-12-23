@@ -99,7 +99,6 @@ export const http = {
   put: <T>(path: string, body: unknown) =>
     request<T>(path, { method: "PUT", body }),
 
-  /** Envia o arquivo puro, sem JSON nem multipart. */
   upload: <T>(path: string, file: Blob) =>
     request<T>(path, { method: "PUT", body: file }),
 

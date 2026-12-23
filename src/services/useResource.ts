@@ -9,11 +9,7 @@ type Resource<T> = {
   reload: () => void;
 };
 
-/**
- * Carrega dados da API ao abrir a tela, com erro e nova tentativa.
- * `load` e `initial` precisam ser estáveis (definidos fora do componente
- * ou memoizados), senão a busca se repete a cada renderização.
- */
+// load precisa ser fixo (fora do componente ou useCallback), senão entra em loop
 export function useResource<T>(
   load: (signal: AbortSignal) => Promise<T>,
   initial: T

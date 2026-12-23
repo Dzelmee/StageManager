@@ -1,5 +1,4 @@
-# Blueprint do Render: um único serviço entrega a API e o site.
-# Passo a passo em README.md, seção "Publicação".
+# Como publicar: ver "Publicação" no README
 services:
   - type: web
     name: stagemanager
@@ -15,7 +14,7 @@ services:
         value: production
       - key: SESSION_SECRET
         generateValue: true
-      # Preenchidas no painel ao criar o serviço.
+      # preencher no painel do Render
       - key: DATABASE_URL
         sync: false
       - key: SMTP_URL

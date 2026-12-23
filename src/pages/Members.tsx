@@ -105,7 +105,7 @@ function Members() {
     setModalOpen(true);
   }
 
-  // Fechar durante o envio apagaria o formulário antes da resposta.
+  // não fecha enquanto está salvando
   function dismissModal() {
     if (!savingRef.current) closeModal();
   }
@@ -289,7 +289,7 @@ function Members() {
                   <Edit3 size={14} />
                 </button>
 
-                {/* O dono da conta sai pela exclusão de conta, no Perfil. */}
+                {/* quem tem conta só sai excluindo a conta no Perfil */}
                 {member.userId === null && (
                   <button
                     type="button"

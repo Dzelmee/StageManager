@@ -4,12 +4,7 @@ import type { Request, Response } from "express";
 import { prisma } from "../lib/prisma";
 import { MAX_INT, isValidId, optionalText } from "../lib/validation";
 
-/**
- * Integrantes, equipamentos, checklist e arquivos técnicos.
- *
- * Montado depois de `requireAuth`: toda consulta filtra pela banda da
- * sessão, e registro de outra banda responde 404.
- */
+// Entra depois do requireAuth no app.ts, então request.auth sempre existe.
 const router = Router();
 
 const MEMBER_STATUSES = ["Ativo", "Convidado", "Inativo"];
@@ -27,7 +22,6 @@ const FILE_CATEGORIES = [
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const MAX_BAND_BYTES = 200 * 1024 * 1024;
 
-/** Erro de validação: vira a resposta 4xx com a mensagem para a tela. */
 class RequestError extends Error {
   constructor(
     readonly status: number,
@@ -169,8 +163,7 @@ router.delete(
     const id = paramId(request);
     const member = await findMember(id, request.auth!.bandId);
 
-    // Este vínculo é o que dá acesso ao workspace: sem ele a conta
-    // ficaria trancada do lado de fora.
+    // sem esse registro o dono da conta não consegue mais entrar
     if (member.userId) {
       throw new RequestError(
         409,
@@ -301,7 +294,7 @@ router.get(
   })
 );
 
-// Recebe a lista completa de itens marcados e substitui a anterior.
+// a lista enviada substitui a que estava salva
 router.put(
   "/shows/:id/checklist",
   handle(async (request, response) => {
@@ -424,8 +417,7 @@ router.delete(
   })
 );
 
-// O corpo é o arquivo puro (application/octet-stream) e o nome vem em
-// `?fileName=`, o que dispensa um parser de multipart.
+// O arquivo vem direto no corpo e o nome em ?fileName=
 router.put(
   "/technical-files/:id/content",
   express.raw({ type: "application/octet-stream", limit: MAX_FILE_BYTES }),
@@ -484,8 +476,7 @@ router.get(
       throw new RequestError(404, "Arquivo não encontrado.");
     }
 
-    // Sempre como download e sem tipo: um HTML enviado por alguém nunca
-    // é executado na origem do app.
+    // força o download, pra um HTML enviado não abrir dentro do app
     const fileName = encodeURIComponent(file.fileName ?? "arquivo").replace(
       /['()*]/g,
       (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`

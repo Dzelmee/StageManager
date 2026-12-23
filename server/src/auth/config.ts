@@ -31,7 +31,7 @@ export const PASSWORD_MAX_LENGTH = 128;
 export const CONSENT_VERSION = "2026-11-04";
 export const TERMS_VERSION = "2026-11-04";
 
-// O Render informa a URL pública do serviço nesta variável.
+// preenchida pelo Render
 const HOSTED_URL = process.env.RENDER_EXTERNAL_URL;
 
 export const FRONTEND_URL = trimUrl(

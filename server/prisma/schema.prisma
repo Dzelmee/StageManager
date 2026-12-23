@@ -138,8 +138,7 @@ model Equipment {
   updatedAt  DateTime @updatedAt
 }
 
-// O conteúdo fica no próprio banco: os documentos são pequenos (até 10 MB)
-// e isso dispensa um serviço de armazenamento à parte.
+// content guarda o arquivo no banco mesmo, o limite é 10 MB
 model TechnicalFile {
   id         Int      @id @default(autoincrement())
   name       String
@@ -161,7 +160,7 @@ model TechnicalFile {
   @@index([bandId])
 }
 
-// Uma linha por equipamento já conferido em cada show.
+// só tem linha pra item marcado
 model ChecklistItem {
   showId      Int
   show        Show      @relation(fields: [showId], references: [id], onDelete: Cascade)

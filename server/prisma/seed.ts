@@ -5,11 +5,7 @@ import { CONSENT_VERSION, IS_PRODUCTION } from "../src/auth/config";
 import { hashPassword } from "../src/auth/crypto";
 import { prisma } from "../src/lib/prisma";
 
-/**
- * Cria uma conta de demonstração com uma banda fictícia, para abrir o
- * app já com dados. Só para desenvolvimento: a senha é pública.
- * Rodar de novo não duplica nada.
- */
+// Banda de exemplo pra desenvolvimento. A senha é pública, não usar em produção.
 const DEMO_EMAIL = "demo@stagemanager.test";
 const DEMO_PASSWORD = "demo-stagemanager";
 

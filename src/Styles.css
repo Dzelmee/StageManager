@@ -4771,7 +4771,7 @@ button.danger:hover {
   color: #ff8a94;
 }
 
-/* DASHBOARD: ITENS CLICÁVEIS E ESTADO VAZIO */
+/* DASHBOARD */
 
 button.check-item {
   width: 100%;
@@ -4818,15 +4818,14 @@ button.check-item:focus-visible {
   margin: 0;
 }
 
-/* AJUSTES DE TABLET E CELULAR */
+/* TABLET E CELULAR */
 
 .menu-item svg,
 .stage-mode-button svg {
   flex-shrink: 0;
 }
 
-/* Com a barra lateral aberta, três colunas não cabem no tablet e o
-   cartão "Próxima" cobria o título. */
+/* o cartão "Próxima" ficava em cima do título */
 @media (max-width: 1280px) {
   .stage-current {
     grid-template-columns: 1fr;

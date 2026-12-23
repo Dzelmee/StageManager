@@ -623,7 +623,7 @@ router.get(
           where: { bandId: auth.bandId },
           include: { checklistItems: { select: { showId: true } } },
         }),
-        // Só os dados do cadastro: os documentos são baixados na tela Arquivos.
+        // sem o conteúdo, senão o JSON fica enorme
         prisma.technicalFile.findMany({
           where: { bandId: auth.bandId },
           omit: { content: true },

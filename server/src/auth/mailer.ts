@@ -18,13 +18,7 @@ if (IS_PRODUCTION && !transport) {
   );
 }
 
-/**
- * Ponto único de envio de e-mail.
- *
- * Usa o servidor de `SMTP_URL`. Sem ele, em desenvolvimento, o link é
- * impresso no terminal para permitir testar o fluxo. Em produção o
- * texto nunca vai para o log, porque contém o token.
- */
+// Sem SMTP_URL o link sai no console, mas só em dev: ele tem o token.
 export async function sendAccountEmail(email: AccountEmail) {
   if (transport) {
     try {
@@ -35,7 +29,7 @@ export async function sendAccountEmail(email: AccountEmail) {
         ...email,
       });
     } catch (error) {
-      // Falha no provedor não pode derrubar o cadastro.
+      // o cadastro segue mesmo se o e-mail falhar
       console.error(
         `[auth][email] Falha ao enviar para ${maskEmail(email.to)}:`,
         error instanceof Error ? error.message : error

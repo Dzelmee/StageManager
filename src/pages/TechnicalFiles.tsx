@@ -51,7 +51,6 @@ function TechnicalFiles() {
 
   const { data: shows } = useResource(showsApi.list, NO_SHOWS);
 
-  // Arquivo escolhido no formulário, enviado só ao salvar.
   const [upload, setUpload] = useState<File | null>(null);
 
   const [saving, setSaving] = useState(false);
@@ -144,7 +143,7 @@ function TechnicalFiles() {
     setModalOpen(true);
   }
 
-  // Fechar durante o envio apagaria o formulário antes da resposta.
+  // não fecha enquanto está salvando
   function dismissModal() {
     if (!savingRef.current) closeModal();
   }
@@ -190,8 +189,7 @@ function TechnicalFiles() {
           ? await technicalFilesApi.update(editingId, input)
           : await technicalFilesApi.create(input);
 
-      // Se o envio falhar, o cadastro já existe: tentar de novo edita
-      // este registro em vez de criar outro.
+      // se o upload falhar, salvar de novo não pode duplicar o arquivo
       setEditingId(saved.id);
       storeFile(saved);
 

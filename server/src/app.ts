@@ -14,8 +14,7 @@ const app = express();
 
 const SONG_STATUSES = ["Pronta", "Ensaiando", "Nova", "Pausada"];
 
-// Em produção a API também entrega o SPA compilado. Site e API na mesma
-// origem dispensam CORS e mantêm o cookie de sessão `SameSite=Lax`.
+// em produção o site sai daqui também, assim o cookie funciona sem CORS
 const WEB_DIST = path.resolve(__dirname, "../../dist");
 const SERVE_WEB =
   IS_PRODUCTION && existsSync(path.join(WEB_DIST, "index.html"));
@@ -66,7 +65,7 @@ app.use(express.json({ limit: "256kb" }));
 app.use(express.urlencoded({ extended: false, limit: "64kb" }));
 
 if (SERVE_WEB) {
-  // Arquivos em /assets têm hash no nome, então podem ficar em cache.
+  // o nome já tem hash, pode cachear à vontade
   app.use(
     "/assets",
     express.static(path.join(WEB_DIST, "assets"), {
@@ -99,7 +98,6 @@ app.use("/api/auth", authRouter);
 // A partir daqui, todo /api exige sessão válida.
 app.use("/api", requireAuth);
 
-// Integrantes, equipamentos, checklist e arquivos técnicos.
 app.use("/api", workspaceRouter);
 
 app.get("/api/bands", async (request, response) => {
@@ -1106,8 +1104,7 @@ app.delete("/api/shows/:id", async (request, response) => {
     return;
   }
 
-  // A setlist do show vai junto (itens caem por cascade); as músicas
-  // continuam no repertório e os arquivos viram arquivos gerais.
+  // sem isso a setlist do show ficaria solta como setlist geral
   await prisma.$transaction([
     prisma.setlist.deleteMany({ where: { showId: id } }),
     prisma.show.delete({ where: { id } }),

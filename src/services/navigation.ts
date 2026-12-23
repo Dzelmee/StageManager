@@ -15,7 +15,7 @@ const PAGES = [
 
 type Route = { page: string; showId: number | null };
 
-/** `#/setlists/12` abre a setlist do show 12. */
+// ex: #/setlists/12
 function parseHash(): Route {
   const [page, id] = window.location.hash.replace(/^#\/?/, "").split("/");
   const showId = Number(id);
@@ -26,7 +26,6 @@ function parseHash(): Route {
   };
 }
 
-/** A tela atual fica no endereço: recarregar e "voltar" funcionam. */
 export function useHashRoute() {
   const [route, setRoute] = useState<Route>(parseHash);
 

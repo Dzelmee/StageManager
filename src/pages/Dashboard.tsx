@@ -35,7 +35,6 @@ type DashboardData = {
   equipment: ApiEquipment[];
   files: ApiTechnicalFile[];
   nextShow: ApiShow | null;
-  /** Equipamentos já conferidos no checklist do próximo show. */
   checkedCount: number;
 };
 
@@ -125,7 +124,7 @@ function Dashboard({ onNavigate }: DashboardProps) {
     </header>
   );
 
-  // Sem os dados, os cartões mostrariam zeros que não são reais.
+  // evita mostrar tudo zerado enquanto carrega
   if (loading || error) {
     return (
       <div className="dashboard">

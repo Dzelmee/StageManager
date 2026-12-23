@@ -716,6 +716,7 @@ function Shows({
                 handleSubmit
               }
             >
+              <fieldset className="form-fields" disabled={saving}>
 
               <div className="form-group">
 
@@ -1049,6 +1050,7 @@ function Shows({
 
               </div>
 
+              </fieldset>
             </form>
 
           </div>

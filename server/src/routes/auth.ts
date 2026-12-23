@@ -65,6 +65,13 @@ const recoveryLimit = createRateLimit({
   key: (request) => `recovery:${request.ip}`,
 });
 
+const verificationLimit = createRateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 3,
+  key: (request) => `verification:${request.auth!.user.id}`,
+  message: "Você já pediu alguns e-mails. Aguarde uma hora e tente de novo.",
+});
+
 function text(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
@@ -102,6 +109,29 @@ async function createAccountToken(
   });
 
   return raw;
+}
+
+async function sendVerificationEmail(user: {
+  id: string;
+  name: string;
+  email: string;
+}) {
+  const token = await createAccountToken(
+    user.id,
+    "email_verification",
+    24 * 60 * 60 * 1000
+  );
+
+  return sendAccountEmail({
+    to: user.email,
+    subject: "Confirme seu e-mail no StageManager",
+    text: `Olá, ${user.name}!
+
+Para confirmar seu e-mail, abra este link:
+${API_PUBLIC_URL}/api/auth/verify-email?token=${token}
+
+O link vale por 24 horas. Se você não criou uma conta no StageManager, ignore esta mensagem.`,
+  });
 }
 
 router.get("/providers", (_request, response) => {
@@ -181,16 +211,9 @@ router.post(
           request.body?.marketingOptIn === true,
       });
 
-      const verificationToken = await createAccountToken(
-        user.id,
-        "email_verification",
-        24 * 60 * 60 * 1000
-      );
-
-      await sendAccountEmail({
-        to: user.email,
-        subject: "Confirme seu e-mail no StageManager",
-        text: `Olá, ${user.name}. Confirme seu e-mail em: ${API_PUBLIC_URL}/api/auth/verify-email?token=${verificationToken}`,
+      // não segura o cadastro esperando o servidor de e-mail
+      void sendVerificationEmail(user).catch((error) => {
+        console.error("Erro ao preparar a confirmação de e-mail:", error);
       });
 
       await logAuthEvent(user.id, "register", request.ip);
@@ -204,10 +227,6 @@ router.post(
 
       response.status(201).json({
         user: toPublicUser(user, band.id),
-        verificationToken:
-          process.env.NODE_ENV === "production"
-            ? undefined
-            : verificationToken,
       });
     } catch (error) {
       console.error("Erro ao criar conta:", error);
@@ -719,6 +738,41 @@ router.delete(
   }
 );
 
+router.post(
+  "/me/verification-email",
+  requireAuth,
+  verificationLimit,
+  async (request: Request, response: Response) => {
+    try {
+      const user = await prisma.user.findUniqueOrThrow({
+        where: { id: request.auth!.user.id },
+      });
+
+      if (user.emailVerified) {
+        response.status(409).json({ error: "Seu e-mail já está confirmado." });
+        return;
+      }
+
+      if (!(await sendVerificationEmail(user))) {
+        response.status(503).json({
+          error: "Não foi possível enviar o e-mail agora. Tente mais tarde.",
+        });
+        return;
+      }
+
+      response.status(202).json({
+        message: "E-mail enviado. Confira também a caixa de spam.",
+      });
+    } catch (error) {
+      console.error("Erro ao reenviar confirmação:", error);
+
+      response.status(500).json({
+        error: "Não foi possível enviar o e-mail.",
+      });
+    }
+  }
+);
+
 router.get("/verify-email", async (request, response) => {
   const token = text(request.query.token);
 
@@ -782,10 +836,16 @@ router.post(
           60 * 60 * 1000
         );
 
-        await sendAccountEmail({
+        // sem await: a demora do envio entregaria que a conta existe
+        void sendAccountEmail({
           to: user.email,
           subject: "Redefinição de senha no StageManager",
-          text: `Redefina sua senha em: ${FRONTEND_URL}/?reset_token=${token}`,
+          text: `Olá, ${user.name}!
+
+Para criar uma nova senha, abra este link:
+${FRONTEND_URL}/?reset_token=${token}
+
+O link vale por 1 hora. Se não foi você que pediu, ignore esta mensagem: sua senha continua a mesma.`,
         });
       }
 

@@ -4315,6 +4315,18 @@ button.danger:hover {
   font-weight: 700;
 }
 
+.profile-verification {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 4px 12px;
+
+  margin: 6px 0;
+
+  font-size: 13px;
+}
+
 .profile-identity small {
   color: #6f7885;
 

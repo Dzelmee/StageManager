@@ -50,6 +50,9 @@ function Profile() {
   const [profileMessage, setProfileMessage] = useState("");
   const [profileError, setProfileError] = useState("");
 
+  const [sendingVerification, setSendingVerification] = useState(false);
+  const [verificationMessage, setVerificationMessage] = useState("");
+
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -101,6 +104,24 @@ function Profile() {
 
   if (!user) {
     return null;
+  }
+
+  async function handleResendVerification() {
+    setSendingVerification(true);
+    setVerificationMessage("");
+
+    try {
+      const result = await authApi.resendVerification();
+      setVerificationMessage(result.message);
+    } catch (error) {
+      setVerificationMessage(
+        error instanceof Error
+          ? error.message
+          : "Não foi possível enviar o e-mail."
+      );
+    } finally {
+      setSendingVerification(false);
+    }
   }
 
   async function handleProfile(event: FormEvent<HTMLFormElement>) {
@@ -290,6 +311,22 @@ function Profile() {
               </span>
             )}
           </p>
+
+          {!user.emailVerified && (
+            <div className="profile-verification">
+              <button
+                type="button"
+                className="link-button"
+                onClick={() => void handleResendVerification()}
+                disabled={sendingVerification}
+              >
+                {sendingVerification
+                  ? "Enviando..."
+                  : "Enviar e-mail de confirmação"}
+              </button>
+              <span role="status">{verificationMessage}</span>
+            </div>
+          )}
 
           <small>
             Conta criada em {formatDate(user.createdAt)}

@@ -727,6 +727,7 @@ function Shows({
                 <input
                   id="show-form-name"
                   type="text"
+                  autoFocus
                   placeholder="Ex: Rock Festival"
                   value={
                     form.name

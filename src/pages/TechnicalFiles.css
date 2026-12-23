@@ -16,7 +16,7 @@
 .technical-files-eyebrow {
   margin: 0 0 10px;
   color: #34d399;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -32,7 +32,7 @@
 .technical-files-subtitle {
   margin: 10px 0 0;
   color: #94a3b8;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .technical-primary-button {
@@ -51,7 +51,7 @@
   color: #fff;
 
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 
   cursor: pointer;
@@ -85,7 +85,7 @@
   display: block;
   margin-bottom: 10px;
   color: #7f8aa3;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -117,7 +117,7 @@
   color: #aab2c5;
 
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 
   cursor: pointer;
@@ -157,7 +157,7 @@
 .technical-file-card p {
   margin: 0;
   color: #8f99ae;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -196,7 +196,7 @@
 .technical-empty-content p {
   margin: 0 0 18px;
   color: #7f8aa3;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* RESPONSIVO */
@@ -311,7 +311,7 @@
   margin-bottom: 18px;
 
   color: #818ba1;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .technical-file-name svg {
@@ -338,7 +338,7 @@
 
 .technical-file-info span {
   color: #667085;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -348,7 +348,7 @@
   overflow: hidden;
 
   color: #dce1eb;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 
   text-overflow: ellipsis;
@@ -379,7 +379,7 @@
   margin-bottom: 10px;
 
   color: #7f8aa3;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -446,7 +446,7 @@
   margin-bottom: 10px;
 
   color: #34d399;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.18em;
 
@@ -459,7 +459,7 @@
   margin: 10px 0 0;
 
   color: #8490a6;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -488,7 +488,7 @@
   color: #fff;
 
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 
   cursor: pointer;
@@ -577,7 +577,7 @@
 
   color: #6f7b91;
 
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
 
   letter-spacing: 0.1em;
@@ -621,7 +621,7 @@
   color: #8893a8;
 
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 
   cursor: pointer;
@@ -808,7 +808,7 @@
 
   color: #707c92;
 
-  font-size: 11px;
+  font-size: 13px;
 }
 
 
@@ -840,7 +840,7 @@
 .technical-file-info span {
   color: #606c82;
 
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
 
   letter-spacing: 0.1em;
@@ -853,7 +853,7 @@
 
   color: #cdd3df;
 
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
 
   text-overflow: ellipsis;
@@ -920,7 +920,7 @@
 
   color: #727e94;
 
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
 }
 

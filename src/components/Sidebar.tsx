@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "../auth/AuthContext";
+import Accessibility from "./Accessibility";
+import Logo from "./Logo";
 
 type SidebarProps = {
   page: string;
@@ -32,18 +34,9 @@ function Sidebar({ page, setPage }: SidebarProps) {
 
   return (
     <aside className="sidebar">
-      <div className="logo">
-        <div className="logo-icon">S</div>
+      <Logo />
 
-        <div className="logo-text">
-          <strong>StageManager</strong>
-          <span>Band Workspace</span>
-        </div>
-      </div>
-
-      <div className="menu-title">WORKSPACE</div>
-
-      <nav className="menu">
+      <nav className="menu" aria-label="Principal">
         <button
           type="button"
           className={
@@ -128,6 +121,8 @@ function Sidebar({ page, setPage }: SidebarProps) {
           Arquivos
         </button>
       </nav>
+
+      <Accessibility className="menu-item sidebar-a11y" />
 
       <button
         type="button"

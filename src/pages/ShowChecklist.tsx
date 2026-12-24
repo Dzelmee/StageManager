@@ -221,9 +221,6 @@ function ShowChecklistContent({
             Shows
           </button>
 
-          <span className="eyebrow">
-            PRODUÇÃO
-          </span>
 
           <h1>
             Checklist Técnico
@@ -239,20 +236,20 @@ function ShowChecklistContent({
 
           <button
             type="button"
-            className="secondary-button"
-            onClick={resetChecklist}
-          >
-            <RotateCcw size={14} />
-            Resetar
-          </button>
-
-          <button
-            type="button"
             className="primary-button"
             onClick={markAll}
           >
             <Check size={15} />
             Marcar tudo
+          </button>
+
+          <button
+            type="button"
+            className="secondary-button"
+            onClick={resetChecklist}
+          >
+            <RotateCcw size={14} />
+            Resetar
           </button>
 
         </div>
@@ -274,7 +271,7 @@ function ShowChecklistContent({
         <div>
           <CalendarDays size={15} />
 
-          <span>DATA</span>
+          <span>Data</span>
 
           <strong>
             {formatDate(
@@ -286,7 +283,7 @@ function ShowChecklistContent({
         <div>
           <MapPin size={15} />
 
-          <span>LOCAL</span>
+          <span>Local</span>
 
           <strong>
             {selectedShow.venue}
@@ -294,7 +291,7 @@ function ShowChecklistContent({
         </div>
 
         <div>
-          <span>CIDADE</span>
+          <span>Cidade</span>
 
           <strong>
             {selectedShow.city}
@@ -302,7 +299,7 @@ function ShowChecklistContent({
         </div>
 
         <div>
-          <span>SHOW</span>
+          <span>Show</span>
 
           <strong>
             {selectedShow.showTime}
@@ -319,7 +316,7 @@ function ShowChecklistContent({
 
           <div>
             <span>
-              PREPARAÇÃO DO SHOW
+              Preparação do show
             </span>
 
             <strong>
@@ -402,10 +399,6 @@ function ShowChecklistContent({
                 <div className="checklist-category-header">
 
                   <div>
-                    <span>
-                      CATEGORIA
-                    </span>
-
                     <h2>
                       {category}
                     </h2>
@@ -477,14 +470,10 @@ function ShowChecklistContent({
                           </div>
 
                           <div className="checklist-item-meta">
-
+                            <strong>{item.quantity}</strong>{" "}
                             <span>
-                              QTD
+                              {item.quantity === 1 ? "unidade" : "unidades"}
                             </span>
-
-                            <strong>
-                              {item.quantity}
-                            </strong>
 
                           </div>
 

@@ -14,6 +14,7 @@ import type {
 } from "../services/api";
 import { formatBytes } from "../services/format";
 import { errorMessage, useResource } from "../services/useResource";
+import { trapFocus } from "../services/focusTrap";
 
 import "./TechnicalFiles.css";
 
@@ -278,10 +279,6 @@ function TechnicalFiles() {
 <header className="technical-files-header">
 
         <div>
-        <span className="technical-files-eyebrow">
-            PRODUÇÃO
-          </span>
-
           <h1>
             Arquivos Técnicos
           </h1>
@@ -308,7 +305,7 @@ function TechnicalFiles() {
 
       <div className="technical-stat-card">
   <span className="technical-stat-label">
-    ARQUIVOS
+    Arquivos
   </span>
 
   <strong className="technical-stat-value">
@@ -318,7 +315,7 @@ function TechnicalFiles() {
 
 <div className="technical-stat-card">
   <span className="technical-stat-label">
-    RIDERS
+    Riders
   </span>
 
   <strong className="technical-stat-value">
@@ -334,7 +331,7 @@ function TechnicalFiles() {
 
 <div className="technical-stat-card">
   <span className="technical-stat-label">
-    STAGE PLOTS
+    Stage plots
   </span>
 
   <strong className="technical-stat-value">
@@ -350,7 +347,7 @@ function TechnicalFiles() {
 
 <div className="technical-stat-card">
   <span className="technical-stat-label">
-    SHOWS VINCULADOS
+    Shows vinculados
   </span>
 
   <strong className="technical-stat-value">
@@ -488,7 +485,7 @@ function TechnicalFiles() {
 
                 <div>
                   <span>
-                    VINCULADO A
+                    Vinculado a
                   </span>
 
                   <strong>
@@ -500,7 +497,7 @@ function TechnicalFiles() {
 
                 <div>
                   <span>
-                    ATUALIZADO
+                    Atualizado
                   </span>
 
                   <strong>
@@ -533,11 +530,11 @@ function TechnicalFiles() {
         size={38}
       />
 
-      <h3>
+      <h2>
         {files.length === 0
           ? "Nenhum arquivo cadastrado"
           : "Nenhum arquivo nesta categoria"}
-      </h3>
+      </h2>
 
       <p>
         {files.length === 0
@@ -568,6 +565,7 @@ function TechnicalFiles() {
         >
 
           <div
+            ref={trapFocus}
             className="modal"
             role="dialog"
             aria-modal="true"
@@ -581,9 +579,6 @@ function TechnicalFiles() {
 
               <div>
 
-                <span className="eyebrow">
-                  PRODUÇÃO
-                </span>
 
                 <h2 id="technical-file-modal-title">
                   {editingId !== null
@@ -841,6 +836,7 @@ function TechnicalFiles() {
         >
 
           <div
+            ref={trapFocus}
             className="delete-modal"
             role="alertdialog"
             aria-modal="true"

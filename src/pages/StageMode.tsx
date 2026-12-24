@@ -3,10 +3,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  CalendarDays,
   ChevronLeft,
   ChevronRight,
-  Clock3,
   Expand,
   MapPin,
   Music2,
@@ -15,9 +13,10 @@ import {
 
 import { useAuth } from "../auth/AuthContext";
 import LoadStatus from "../components/LoadStatus";
+import TicketDate from "../components/TicketDate";
 import { showsApi } from "../services/api";
 import type { ApiShow, ApiSong } from "../services/api";
-import { formatDate, formatSeconds, todayIso } from "../services/format";
+import { formatSeconds, todayIso } from "../services/format";
 import {
   cacheShows,
   getCachedShows,
@@ -32,6 +31,11 @@ type StageData = {
 };
 
 const NO_DATA: StageData = { shows: [], offline: false };
+
+// luz do andamento; acima de 150 BPM pisca a cada dois tempos, para não incomodar
+function beatLength(bpm: number) {
+  return `${(60 / bpm) * (bpm > 150 ? 2 : 1)}s`;
+}
 
 // pega a mais antiga, igual na tela de Setlists
 function setlistSongs(show: ApiShow): ApiSong[] {
@@ -283,9 +287,6 @@ function StageMode() {
 
           <div>
 
-            <span className="eyebrow">
-              LIVE PERFORMANCE
-            </span>
 
             <h1>
               Modo Palco
@@ -326,70 +327,30 @@ function StageMode() {
                   onClick={() => selectShow(show)}
                 >
 
-                  <div className="stage-show-card-top">
+                  <TicketDate date={show.date} />
 
-                    <span>
-                      {show.status}
-                    </span>
+                  <div className="stage-ticket">
+                  <span
+                    className={`show-badge ${show.status.toLowerCase()}`}
+                  >
+                    {show.status}
+                  </span>
 
-                    <strong>
-                      {
-                        showSongs.length
-                      }{" "}
-                      músicas
-                    </strong>
-
-                  </div>
-
-                  <h2>
-                    {show.name}
-                  </h2>
+                  <h2>{show.name}</h2>
 
                   <div className="stage-show-location">
-
-                    <MapPin
-                      size={14}
-                    />
-
-                    {show.venue}
-
-                    <span>•</span>
-
-                    {show.city}
-
+                    <MapPin size={14} />
+                    {show.venue}, {show.city}
                   </div>
 
-                  <div className="stage-show-details">
-
-                    <div>
-
-                      <CalendarDays
-                        size={14}
-                      />
-
-                      <span>
-                        {formatDate(
-                          show.date
-                        )}
-                      </span>
-
-                    </div>
-
-                    <div>
-
-                      <Clock3
-                        size={14}
-                      />
-
-                      <span>
-                        {
-                          show.showTime
-                        }
-                      </span>
-
-                    </div>
-
-                  </div>
+                  <p className="stage-show-time">
+                    {[
+                      show.showTime,
+                      `${showSongs.length} ${showSongs.length === 1 ? "música" : "músicas"}`,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </p>
 
                   <div className="stage-open">
 
@@ -399,6 +360,7 @@ function StageMode() {
                       size={15}
                     />
 
+                  </div>
                   </div>
 
                 </button>
@@ -463,9 +425,6 @@ function StageMode() {
           size={42}
         />
 
-        <span className="eyebrow">
-          MODO PALCO
-        </span>
 
         <h1>
           {selectedShow.name}
@@ -510,7 +469,7 @@ function StageMode() {
         <div className="stage-show-title">
 
           <span>
-            MODO PALCO
+            Modo palco
           </span>
 
           <strong>
@@ -575,12 +534,12 @@ function StageMode() {
 
       {/* CONTEÚDO */}
 
-      <main className="stage-current">
+      <div className="stage-current">
 
         <div className="stage-position">
 
           <span>
-            MÚSICA
+            Música
           </span>
 
           <strong>
@@ -605,7 +564,11 @@ function StageMode() {
 
         </div>
 
-        <div className="stage-song-main">
+        <div
+          key={currentIndex}
+          className="stage-song-main"
+          aria-live="polite"
+        >
 
           <span className="stage-artist">
             {currentSong.artist}
@@ -620,7 +583,7 @@ function StageMode() {
             <div>
 
               <span>
-                TOM
+                Tom
               </span>
 
               <strong>
@@ -637,6 +600,13 @@ function StageMode() {
               </span>
 
               <strong>
+                {currentSong.bpm ? (
+                  <i
+                    className="stage-beat"
+                    aria-hidden="true"
+                    style={{ animationDuration: beatLength(currentSong.bpm) }}
+                  />
+                ) : null}
                 {currentSong.bpm ||
                   "—"}
               </strong>
@@ -646,7 +616,7 @@ function StageMode() {
             <div>
 
               <span>
-                AFINAÇÃO
+                Afinação
               </span>
 
               <strong>
@@ -659,7 +629,7 @@ function StageMode() {
             <div>
 
               <span>
-                DURAÇÃO
+                Duração
               </span>
 
               <strong>
@@ -679,7 +649,7 @@ function StageMode() {
         <div className="stage-next">
 
           <span>
-            PRÓXIMA
+            Próxima
           </span>
 
           {nextSong ? (
@@ -709,7 +679,7 @@ function StageMode() {
 
         </div>
 
-      </main>
+      </div>
 
       {/* INFORMAÇÕES INFERIORES */}
 
@@ -718,7 +688,7 @@ function StageMode() {
         <div>
 
           <span>
-            RESTANTE
+            Restante
           </span>
 
           <strong>
@@ -732,7 +702,7 @@ function StageMode() {
         <div>
 
           <span>
-            LOCAL
+            Local
           </span>
 
           <strong>
@@ -744,7 +714,7 @@ function StageMode() {
         <div>
 
           <span>
-            HORÁRIO
+            Horário
           </span>
 
           <strong>
@@ -776,7 +746,7 @@ function StageMode() {
           />
 
           <span>
-            ANTERIOR
+            Anterior
           </span>
 
         </button>
@@ -797,7 +767,7 @@ function StageMode() {
         >
 
           <span>
-            PRÓXIMA
+            Próxima
           </span>
 
           <ChevronRight

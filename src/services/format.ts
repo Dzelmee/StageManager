@@ -8,6 +8,26 @@ export function formatDate(date: string) {
   return `${day}/${month}/${year}`;
 }
 
+/** Dia, mês curto e dia da semana, para o canhoto do ingresso. */
+export function dateParts(date: string) {
+  const day = new Date(`${date.slice(0, 10)}T12:00`);
+  const part = (options: Intl.DateTimeFormatOptions) =>
+    day.toLocaleDateString("pt-BR", options).replace(".", "");
+
+  return {
+    day: part({ day: "2-digit" }),
+    month: part({ month: "short" }),
+    weekday: part({ weekday: "short" }),
+    year: part({ year: "numeric" }),
+  };
+}
+
+export function daysUntil(date: string) {
+  const from = Date.parse(`${todayIso()}T12:00:00Z`);
+  const to = Date.parse(`${date.slice(0, 10)}T12:00:00Z`);
+  return Math.round((to - from) / 86_400_000);
+}
+
 // toISOString usaria UTC e viraria o dia antes da hora
 export function todayIso() {
   const now = new Date();

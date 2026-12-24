@@ -17,6 +17,7 @@ import type {
   EquipmentStatus,
 } from "../services/api";
 import { errorMessage, useResource } from "../services/useResource";
+import { trapFocus } from "../services/focusTrap";
 
 const NO_EQUIPMENT: ApiEquipment[] = [];
 const NO_MEMBERS: ApiMember[] = [];
@@ -247,9 +248,6 @@ function Equipment() {
       <header className="page-header">
 
         <div>
-          <span className="eyebrow">
-            INVENTÁRIO
-          </span>
 
           <h1>Equipamentos</h1>
 
@@ -275,14 +273,14 @@ function Equipment() {
       <section className="equipment-summary">
 
         <div>
-          <span>ITENS</span>
+          <span>Itens</span>
           <strong>
             {equipment.length}
           </strong>
         </div>
 
         <div>
-          <span>UNIDADES</span>
+          <span>Unidades</span>
           <strong>
             {totalUnits}
           </strong>
@@ -296,7 +294,7 @@ function Equipment() {
         </div>
 
         <div>
-          <span>MANUTENÇÃO</span>
+          <span>Manutenção</span>
           <strong>
             {maintenanceCount}
           </strong>
@@ -319,9 +317,18 @@ function Equipment() {
 
             <div className="equipment-card-header">
 
-              <div className="equipment-icon">
-                <Boxes size={19} />
-              </div>
+              <span
+                className={`equipment-status ${
+                  item.status === "OK"
+                    ? "ok"
+                    : item.status ===
+                      "Manutenção"
+                    ? "maintenance"
+                    : "unavailable"
+                }`}
+              >
+                {item.status}
+              </span>
 
               <div className="equipment-actions">
 
@@ -350,19 +357,6 @@ function Equipment() {
 
             </div>
 
-            <span
-              className={`equipment-status ${
-                item.status === "OK"
-                  ? "ok"
-                  : item.status ===
-                    "Manutenção"
-                  ? "maintenance"
-                  : "unavailable"
-              }`}
-            >
-              {item.status}
-            </span>
-
             <h2>
               {item.name}
             </h2>
@@ -374,7 +368,7 @@ function Equipment() {
             <div className="equipment-information">
 
               <div>
-                <span>QUANTIDADE</span>
+                <span>Quantidade</span>
 
                 <strong>
                   {item.quantity}
@@ -382,7 +376,7 @@ function Equipment() {
               </div>
 
               <div>
-                <span>RESPONSÁVEL</span>
+                <span>Responsável</span>
 
                 <strong>
                   {getResponsibleName(
@@ -442,6 +436,7 @@ function Equipment() {
         >
 
           <div
+            ref={trapFocus}
             className="modal"
             role="dialog"
             aria-modal="true"
@@ -454,9 +449,6 @@ function Equipment() {
             <div className="modal-header">
 
               <div>
-                <span className="eyebrow">
-                  INVENTÁRIO
-                </span>
 
                 <h2 id="equipment-modal-title">
                   {editingId !== null
@@ -702,6 +694,7 @@ function Equipment() {
         >
 
           <div
+            ref={trapFocus}
             className="delete-modal"
             role="alertdialog"
             aria-modal="true"

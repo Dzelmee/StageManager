@@ -10,10 +10,13 @@ import type {
   SongStatus,
 
 } from "../services/api";
+import { trapFocus } from "../services/focusTrap";
 
 
 
 import {
+
+  type CSSProperties,
 
   useEffect,
 
@@ -606,7 +609,7 @@ useEffect(() => {
 
 {apiError && (
 
-  <p role="alert" style={{ color: "#ef4444" }}>
+  <p role="alert" style={{ color: "var(--red)" }}>
 
     {apiError}
 
@@ -626,11 +629,6 @@ useEffect(() => {
 
         <div>
 
-          <span className="eyebrow">
-
-            BIBLIOTECA
-
-          </span>
 
 
 
@@ -762,19 +760,19 @@ useEffect(() => {
 
             <tr role="row">
 
-              <th role="columnheader">MÚSICA</th>
+              <th role="columnheader">Música</th>
 
               <th role="columnheader">BPM</th>
 
-              <th role="columnheader">TOM</th>
+              <th role="columnheader">Tom</th>
 
-              <th role="columnheader">AFINAÇÃO</th>
+              <th role="columnheader">Afinação</th>
 
-              <th role="columnheader">DURAÇÃO</th>
+              <th role="columnheader">Duração</th>
 
-              <th role="columnheader">STATUS</th>
+              <th role="columnheader">Status</th>
 
-              <th role="columnheader">AÇÕES</th>
+              <th role="columnheader">Ações</th>
 
             </tr>
 
@@ -798,7 +796,11 @@ useEffect(() => {
 
                   <td role="cell" className="song-cell-name">
 
-                    <div className="song-name">
+                    <div
+                      className="song-name"
+                      style={{ "--beat": `${60 / Math.max(40, song.bpm || 90)}s` } as CSSProperties}
+                    >
+                      <span className="song-disc" aria-hidden="true" />
 
 
 
@@ -1054,6 +1056,7 @@ useEffect(() => {
 
           <div
 
+            ref={trapFocus}
             className="modal"
             role="dialog"
             aria-modal="true"
@@ -1081,11 +1084,6 @@ useEffect(() => {
 
 
 
-                <span className="eyebrow">
-
-                  REPERTÓRIO
-
-                </span>
 
 
 
@@ -1754,6 +1752,7 @@ useEffect(() => {
 
           <div
 
+            ref={trapFocus}
             className="delete-modal"
             role="alertdialog"
             aria-modal="true"

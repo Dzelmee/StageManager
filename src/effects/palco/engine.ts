@@ -73,14 +73,17 @@ type Target = {
   height: number;
 };
 
-const FRAME_MS = 1000 / 30;
+const FRAME_MS = 1000 / 60;
+// abaixo de uns 17 quadros por segundo é melhor uma imagem parada
+const STILL_MS = 58;
+const MIN_SCALE = 0.7;
 const SHADOW_SIZE = 1024;
 const HALF_ANGLE = 0.36;
 const DUST = 90;
 const CONFETTI = 130;
 const CROWD_KIND = 8;
 // passar disso não melhora o que se vê e pesa no celular
-const MAX_PIXELS = 1_700_000;
+const MAX_PIXELS = window.matchMedia("(pointer: coarse)").matches ? 800_000 : 1_700_000;
 // só o espaço vazio em volta do título; texto e botões seguem normais
 const GRAB_AREA = ".page-header, .technical-files-header, .auth-screen, .scenery-canvas, .scenery canvas";
 const BACK_BEAMS = [-2.9, -1.2, 1.2, 2.9];
@@ -142,7 +145,7 @@ export function createEngine(host: HTMLElement): Engine | null {
   const context = canvas.getContext("webgl2", {
     alpha: false,
     antialias: false,
-    powerPreference: "low-power",
+    powerPreference: "high-performance",
   });
   if (!context) return null;
   const gl: WebGL2RenderingContext = context;
@@ -274,11 +277,12 @@ export function createEngine(host: HTMLElement): Engine | null {
   }
 
   let quality = Math.min(Math.max(window.devicePixelRatio || 1, 1.35), 2);
+  let scale = quality;
   let page: Vec3 = [0, 0, 0];
 
   function resize() {
     const area = Math.max(1, host.clientWidth * host.clientHeight);
-    const scale = Math.min(quality, Math.sqrt(MAX_PIXELS / area));
+    scale = Math.min(quality, Math.sqrt(MAX_PIXELS / area));
     const width = Math.max(8, Math.round(host.clientWidth * scale));
     const height = Math.max(8, Math.round(host.clientHeight * scale));
     if (targets.length && canvas.width === width && canvas.height === height) return;
@@ -320,8 +324,12 @@ export function createEngine(host: HTMLElement): Engine | null {
   let lift = 0;
   let party = 0;
   let scroll = 0;
-  let slowTotal = 0;
-  let slowCount = 0;
+  let due = 0;
+  let first = { scale: 0, pace: 0 };
+  let capped = false;
+  let waited = 0;
+  let stalls = 0;
+  const paces: number[] = [];
   const levels = new Array<number>(LIGHTS).fill(0);
   const pointer = { x: 0, y: 0, toX: 0, toY: 0 };
   // giro dado pela mão da pessoa: segue o mouse e, ao soltar, volta devagar
@@ -568,21 +576,41 @@ export function createEngine(host: HTMLElement): Engine | null {
   }
 
   function checkSpeed(delta: number) {
-    slowTotal += delta;
-    slowCount += 1;
-    if (slowCount < 40) return;
-    const average = slowTotal / slowCount;
-    slowTotal = 0;
-    slowCount = 0;
-    if (average < 58) return;
+    paces.push(delta);
+    waited += delta;
+    // em aparelho lento decide em um segundo e meio, sem esperar os 45 quadros
+    if (paces.length < 45 && (waited < 1500 || paces.length < 6)) return;
+    // média sem os piores: engasgo solto, como a troca de cena, não conta
+    const kept = paces.sort((a, b) => a - b).slice(0, Math.ceil(paces.length * 0.85));
+    const pace = kept.reduce((sum, ms) => sum + ms, 0) / kept.length;
+    paces.length = 0;
+    waited = 0;
+    if (pace < 20 || (capped && pace < STILL_MS)) return;
 
-    // aparelho não dá conta: baixa a resolução e, se não bastar, vira foto
-    if (quality > 0.7) {
-      quality = quality > 1 ? 1 : 0.7;
+    // não chegou aos 60: baixa a resolução aos poucos
+    if (scale > MIN_SCALE) {
+      if (!first.pace) first = { scale, pace };
+      quality = Math.max(MIN_SCALE, scale * 0.7);
       resize();
-    } else {
+    } else if (pace >= STILL_MS) {
       tooSlow = true;
+    } else {
+      // nem na menor melhorou: quem limita é a tela ou a economia de bateria
+      if (pace > first.pace * 0.85) {
+        quality = first.scale;
+        resize();
+      }
+      capped = true;
     }
+  }
+
+  // pausa longa pode ser só o navegador poupando a aba; ler um ponto da tela
+  // obriga o desenho a terminar e mostra quanto ele custa de verdade
+  function checkStall() {
+    const start = performance.now();
+    draw();
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    if (performance.now() - start > 150) tooSlow = true;
   }
 
   function tick(now: number) {
@@ -594,9 +622,16 @@ export function createEngine(host: HTMLElement): Engine | null {
     frame = requestAnimationFrame(tick);
 
     const delta = now - previous;
-    if (delta < FRAME_MS - 2) return;
+    // segue um relógio próprio: em tela de 90 ou 144 Hz a média continua em 60
+    if (now < due - 1) return;
+    due = Math.max(due + FRAME_MS, now);
     previous = now;
-    if (delta < 400) checkSpeed(delta);
+    if (delta < 400) {
+      checkSpeed(delta);
+      stalls = 0;
+    } else if (current && (stalls += 1) === 2) {
+      checkStall();
+    }
 
     const step = Math.min(delta, 60) / 1000;
     time += step;

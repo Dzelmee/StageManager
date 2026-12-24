@@ -193,6 +193,9 @@ exige sessão válida.
 
 Os documentos ficam no PostgreSQL, com limite de 200 MB por banda.
 
+Textos grandes demais são recusados com erro 400: música aceita título e
+artista de até 120 caracteres e tom de até 20; integrante, nome de até 80.
+
 ## Autenticação e segurança
 
 - Cadastro exige aceite dos Termos de Uso e da Política de Privacidade

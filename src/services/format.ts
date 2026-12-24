@@ -5,6 +5,11 @@ export function formatDate(date: string) {
 
   const [year, month, day] = date.slice(0, 10).split("-");
 
+  // texto fora do padrão AAAA-MM-DD aparece como veio, em vez de "undefined/undefined"
+  if (!year || !month || !day) {
+    return date;
+  }
+
   return `${day}/${month}/${year}`;
 }
 

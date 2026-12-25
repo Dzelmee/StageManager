@@ -266,6 +266,9 @@ npm test
 
 Defina `TEST_DATABASE_URL` se quiser usar outro banco de teste.
 
+Os testes dos helpers de validação (`server/src/lib/validation.test.ts`) não
+usam banco e rodam junto com os de integração no `npm test`.
+
 ## Dados guardados no navegador
 
 O banco é a fonte de todos os dados. O `localStorage` guarda só o que o Modo

@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 
 import type { Engine, View } from "../effects/palco/engine";
-import { useMotion, usePreferences } from "../services/preferences";
+import {
+  setPreferences,
+  useMotion,
+  usePreferences,
+} from "../services/preferences";
 
 type SceneryProps = {
   view: View;
@@ -49,6 +53,8 @@ function Scenery({ view, className = "" }: SceneryProps) {
   }, []);
 
   const { scene, lights, curtain, shift, lift, zoom } = view;
+  // o aparelho pede menos movimento e a pessoa ainda não escolheu nada aqui
+  const silenced = !motion && preferences.effects === "auto";
   const lit = lights?.map(Number).join("") ?? "";
 
   useEffect(() => {
@@ -97,18 +103,28 @@ function Scenery({ view, className = "" }: SceneryProps) {
     <div className={`scenery ${className}`}>
       <div ref={host} className="scenery-canvas" aria-hidden="true" />
 
-      {engine && motion && (
+      {engine && (motion || silenced) && (
         <button
           type="button"
-          className="scenery-toggle"
-          aria-label={paused ? "Retomar animação" : "Pausar animação"}
-          onClick={() => setPaused(!paused)}
+          className={`scenery-toggle${silenced ? " scenery-start" : ""}`}
+          aria-label={
+            silenced
+              ? undefined
+              : paused
+                ? "Retomar animação"
+                : "Pausar animação"
+          }
+          onClick={() => {
+            if (silenced) setPreferences({ effects: "on" });
+            else setPaused(!paused);
+          }}
         >
-          {paused ? (
+          {silenced || paused ? (
             <Play size={15} aria-hidden="true" />
           ) : (
             <Pause size={15} aria-hidden="true" />
           )}
+          {silenced && "Ligar animações"}
         </button>
       )}
     </div>

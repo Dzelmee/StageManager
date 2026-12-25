@@ -135,6 +135,7 @@
 .page-header h1,
 .technical-files-header h1 {
   font-size: clamp(2.6rem, 4.6vw, 4.25rem);
+  font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.02;
 }
@@ -924,15 +925,6 @@
 }
 
 @media (max-width: 720px) {
-  .sidebar .logo strong {
-    display: none;
-  }
-
-  .sidebar :is(.menu-item, .stage-mode-button) {
-    justify-content: center;
-    gap: 0;
-  }
-
   .panel-header {
     flex-wrap: wrap;
   }
@@ -972,7 +964,7 @@
 
 @media (max-width: 380px) {
   .main-content {
-    padding: 22px 14px;
+    padding-inline: 14px;
   }
 }
 

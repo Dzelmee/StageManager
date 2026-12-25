@@ -81,10 +81,13 @@ const SHADOW_SIZE = 1024;
 const HALF_ANGLE = 0.36;
 const DUST = 90;
 const CONFETTI = 130;
-const CROWD_KIND = 8;
+// plateia e celulares: desfocados, sem sombra nem reflexo
+const NEAR_KINDS = [8, 11];
+// raios que saem do globo: [altura, volta]
+const BALL_RAYS = Array.from({ length: 9 }, (_, i) => [Math.sin(i * 2.4) * 0.62, i * 0.698]);
 // passar disso não melhora o que se vê e pesa no celular
 const MAX_PIXELS = window.matchMedia("(pointer: coarse)").matches ? 800_000 : 1_700_000;
-// só o espaço vazio em volta do título; texto e botões seguem normais
+// só o espaço vazio em volta do título; texto e botões seguem normais (ver touch-action no CSS)
 const GRAB_AREA = ".page-header, .technical-files-header, .auth-screen, .scenery-canvas, .scenery canvas";
 const BACK_BEAMS = [-2.9, -1.2, 1.2, 2.9];
 
@@ -296,7 +299,7 @@ export function createEngine(host: HTMLElement): Engine | null {
     }
     const small = [Math.ceil(width / 4), Math.ceil(height / 4)] as const;
     const tiny = [Math.ceil(width / 12), Math.ceil(height / 12)] as const;
-    targets = [target(width, height), target(...small), target(...small), target(...tiny), target(...tiny)];
+    targets = [target(width, height), target(...small), target(...small), target(...tiny), target(...tiny), target(...small)];
 
     const samples = Math.min(4, gl.getParameter(gl.MAX_SAMPLES));
     gl.bindFramebuffer(gl.FRAMEBUFFER, smoothFrame);
@@ -334,6 +337,8 @@ export function createEngine(host: HTMLElement): Engine | null {
   const pointer = { x: 0, y: 0, toX: 0, toY: 0 };
   // giro dado pela mão da pessoa: segue o mouse e, ao soltar, volta devagar
   const spin = { held: false, from: 0, to: 0, now: 0 };
+
+  const isNear = (batch: Batch) => NEAR_KINDS.includes(batch.look.kind ?? 0);
 
   function drawBatch(batch: Batch, poses: Matrix[]) {
     const { look } = batch;
@@ -415,7 +420,7 @@ export function createEngine(host: HTMLElement): Engine | null {
     depth.use();
     gl.uniformMatrix4fv(depth.at("uCamera"), false, shadowView);
     for (const batch of batches) {
-      if (batch.look.kind === CROWD_KIND) continue;
+      if (isNear(batch)) continue;
       gl.uniformMatrix4fv(depth.at("uModel"), false, poses[batch.group]);
       gl.bindVertexArray(batch.mesh);
       gl.drawArrays(gl.TRIANGLES, 0, batch.count);
@@ -464,7 +469,7 @@ export function createEngine(host: HTMLElement): Engine | null {
 
     const everything = (reflected = false) => {
       for (const batch of batches) {
-        if (!reflected || batch.look.kind !== CROWD_KIND) drawBatch(batch, poses);
+        if (!reflected || !isNear(batch)) drawBatch(batch, poses);
       }
       if (model.curtain) drawCurtain();
     };
@@ -517,6 +522,33 @@ export function createEngine(host: HTMLElement): Engine | null {
       });
     }
 
+    if (model.rays) {
+      beam.use();
+      gl.bindVertexArray(nothing);
+      gl.uniformMatrix4fv(beam.at("uCamera"), false, camera);
+      gl.uniform3fv(beam.at("uEye"), eye);
+      gl.uniform1f(beam.at("uTime"), time);
+
+      // canhão de luz mirando o globo
+      const from: Vec3 = [3.6, 5.6, 1.6];
+      gl.uniform2f(beam.at("uSize"), 5.4, 0.95);
+      gl.uniform3fv(beam.at("uOrigin"), from);
+      gl.uniform3fv(beam.at("uDirection"), unit(sub(model.rays, from)));
+      gl.uniform3f(beam.at("uColor"), 0.62, 0.42, 0.28);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 82);
+
+      // e o que ele devolve, girando junto
+      gl.uniform2f(beam.at("uSize"), 5, 0.2);
+      gl.uniform3fv(beam.at("uOrigin"), model.rays);
+      BALL_RAYS.forEach(([up, turn], i) => {
+        const angle = turn + time * 0.28;
+        gl.uniform3fv(beam.at("uDirection"), unit([Math.cos(angle), up, Math.sin(angle)]));
+        const tint: Vec3 = i % 3 ? [0.5, 0.31, 0.19] : [0.6, 0.1, 0.15];
+        gl.uniform3fv(beam.at("uColor"), tint);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 82);
+      });
+    }
+
     dust.use();
     gl.bindVertexArray(nothing);
     gl.uniformMatrix4fv(dust.at("uCamera"), false, camera);
@@ -536,24 +568,31 @@ export function createEngine(host: HTMLElement): Engine | null {
     }
 
     // 3. brilho em volta das luzes e revelação final
-    const [sharp, nearA, nearB, wideA, wideB] = targets;
+    const [sharp, nearA, nearB, wideA, wideB, soft] = targets;
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, smoothFrame);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, sharp.frame);
     gl.blitFramebuffer(0, 0, sharp.width, sharp.height, 0, 0, sharp.width, sharp.height, gl.COLOR_BUFFER_BIT, gl.NEAREST);
     gl.disable(gl.BLEND);
     gl.disable(gl.DEPTH_TEST);
     gl.depthMask(true);
+    if (model.spots) {
+      // cena pequena no alto da tela pede menos desfoque
+      const blurry = current.top ? 0.35 : 0.8;
+      soften(sharp, nearA, blurry, 0);
+      soften(nearA, soft, 0, blurry);
+    }
     soften(sharp, nearA, 1, 0, 0.75);
     soften(nearA, nearB, 0, 1);
     soften(nearB, wideA, 1, 0);
     soften(wideA, wideB, 0, 1);
 
     pass(final, null);
-    [sharp, nearB, wideB].forEach((source, i) => {
+    [sharp, nearB, wideB, soft].forEach((source, i) => {
       gl.activeTexture(gl.TEXTURE0 + i);
       gl.bindTexture(gl.TEXTURE_2D, source.image);
-      gl.uniform1i(final.at(["uImage", "uNear", "uWide"][i]), i);
+      gl.uniform1i(final.at(["uImage", "uNear", "uWide", "uSoft"][i]), i);
     });
+    gl.uniform1f(final.at("uDepth"), model.spots ? 1 : 0);
     gl.uniform3fv(final.at("uPage"), page);
     gl.uniform1f(final.at("uExposure"), 1.25 * presence);
     gl.uniform1f(final.at("uTime"), time);
@@ -693,22 +732,23 @@ export function createEngine(host: HTMLElement): Engine | null {
   }
 
   function handlePointer(event: PointerEvent) {
-    if (event.pointerType !== "mouse") return;
     if (spin.held && current) {
       // o palco tem coxia dos lados; as peças soltas giram quase inteiras
       const limit = SCENES[current.scene].spots ? 0.4 : 1.5;
       const moved = ((spin.from - event.clientX) / window.innerWidth) * 5;
       spin.to = Math.max(-limit, Math.min(limit, moved));
     }
+    if (event.pointerType !== "mouse") return;
     pointer.toX = (event.clientX / window.innerWidth) * 2 - 1;
     pointer.toY = 1 - (event.clientY / window.innerHeight) * 2;
   }
 
   function handleGrab(event: PointerEvent) {
     const target = event.target;
-    if (event.pointerType !== "mouse" || event.button !== 0 || !frame) return;
+    if (!event.isPrimary || event.button !== 0 || !frame) return;
     if (!(target instanceof Element) || !target.matches(GRAB_AREA)) return;
-    event.preventDefault();
+    // no toque o navegador ainda decide se é giro ou rolagem
+    if (event.pointerType === "mouse") event.preventDefault();
     spin.held = true;
     spin.from = event.clientX + (spin.to * window.innerWidth) / 5;
     document.documentElement.classList.add("is-spinning");
@@ -745,6 +785,7 @@ export function createEngine(host: HTMLElement): Engine | null {
   window.addEventListener("pointermove", handlePointer, { passive: true });
   window.addEventListener("pointerdown", handleGrab);
   window.addEventListener("pointerup", handleRelease);
+  window.addEventListener("pointercancel", handleRelease);
   window.addEventListener("blur", handleRelease);
 
   return {
@@ -766,6 +807,7 @@ export function createEngine(host: HTMLElement): Engine | null {
       window.removeEventListener("pointermove", handlePointer);
       window.removeEventListener("pointerdown", handleGrab);
       window.removeEventListener("pointerup", handleRelease);
+      window.removeEventListener("pointercancel", handleRelease);
       window.removeEventListener("blur", handleRelease);
       handleRelease();
       gl.getExtension("WEBGL_lose_context")?.loseContext();

@@ -1262,3 +1262,185 @@
       linear-gradient(0deg, var(--bg) 6%, rgba(11, 8, 9, 0.93) 32%, transparent 58%);
   }
 }
+
+/* no toque, arrastar de lado gira a peça e para cima ou para baixo rola a página */
+[data-motion="on"] :is(.page-header, .technical-files-header, .auth-screen, .scenery-canvas) {
+  touch-action: pan-y pinch-zoom;
+}
+
+/* BARRA DO CELULAR */
+
+.tab-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5;
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+
+  border-top: 1px solid rgba(255, 226, 205, 0.14);
+
+  background: #120b0c;
+}
+
+.tab-bar .menu-item {
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+
+  min-height: 54px;
+  padding: 6px 0;
+
+  border-radius: 14px;
+
+  /* cresce com o texto maior só até onde "Repertório" ainda cabe */
+  font-size: min(0.8125rem, 3.5vw);
+  line-height: 1.2;
+}
+
+.tab-bar .menu-item.active {
+  background: radial-gradient(70% 90% at 50% 0, rgba(243, 205, 164, 0.24), transparent);
+}
+
+.tab-bar .menu-item.active::before {
+  inset: -7px 30% auto;
+  width: auto;
+  height: 3px;
+}
+
+[data-contrast="high"] .tab-bar {
+  border-top-color: var(--line);
+  background: #000;
+}
+
+.more-sheet {
+  width: 100%;
+  max-width: none;
+  max-height: 88dvh;
+  overflow-y: auto;
+
+  margin: auto 0 0;
+  padding: 0;
+
+  border: 0;
+  border-top: 1px solid rgba(255, 226, 205, 0.2);
+  border-radius: 24px 24px 0 0;
+
+  background: linear-gradient(180deg, #1d1315, #0d090a 80%);
+  color: var(--ink);
+}
+
+.more-sheet::backdrop {
+  background: rgba(5, 3, 4, 0.72);
+}
+
+.more-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  padding: 18px 20px calc(20px + env(safe-area-inset-bottom));
+}
+
+.more-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 10px;
+}
+
+.more-top .logo {
+  margin: 0;
+  padding: 0;
+}
+
+.more-content .stage-mode-button {
+  min-height: 48px;
+  margin: 10px 0 6px;
+  border-radius: 99px;
+}
+
+.more-sheet[open] {
+  animation: sheet-in 0.36s var(--out);
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  html {
+    scroll-padding-bottom: 90px;
+  }
+
+  /* números lado a lado, sem sobrar um sozinho na linha de baixo */
+  :is(.shows-summary, .equipment-summary, .members-summary, .setlist-summary, .technical-summary) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(9rem, 40%), 1fr));
+    gap: 16px 20px;
+  }
+
+  .members-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .technical-files-header .technical-primary-button {
+    width: auto;
+  }
+
+  .profile-hero {
+    flex-wrap: wrap;
+    max-width: none;
+  }
+
+  .profile-hero .profile-avatar {
+    width: 72px;
+    height: 72px;
+    font-size: 1.75rem;
+  }
+
+  .profile-identity {
+    flex: 1 1 220px;
+  }
+}
+
+/* no show: a barra sai da frente e os botões de trocar de música ficam sempre à mão */
+@media (max-width: 720px) {
+  .app:has(.stage-mode) .tab-bar {
+    display: none;
+  }
+
+  .main-content:has(.stage-mode) {
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .stage-mode {
+    min-height: calc(100dvh - 20px);
+    /* com hidden os botões não conseguiriam grudar embaixo */
+    overflow: clip;
+  }
+
+  .stage-controls {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+
+    border-radius: 0 0 21px 21px;
+
+    background: #0d0809;
+  }
+
+  .stage-keyboard-hint {
+    display: none;
+  }
+
+  .more-top .logo strong {
+    font-size: min(1.375rem, 6.4vw);
+  }
+}

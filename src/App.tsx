@@ -42,7 +42,7 @@ const VIEWS: Record<string, View> = {
   equipment: { scene: "guitarra", shift: 0.44, lift: 0.38, zoom: 0.64 },
   files: { scene: "cabos", shift: 0.46, lift: 0.4, zoom: 0.7 },
   checklist: { scene: "cabos", shift: 0.46, lift: 0.4, zoom: 0.7 },
-  profile: { scene: "microfones", shift: 0.46, lift: 0.4, zoom: 0.72 },
+  profile: { scene: "camarim", shift: 0.46, lift: 0.36, zoom: 0.8 },
   stage: { scene: "palco", shift: 0.36, lift: 0.3, zoom: 0.92 },
 };
 

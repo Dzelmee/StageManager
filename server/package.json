@@ -10,7 +10,7 @@
     "start:prod": "prisma migrate deploy && node dist/index.js",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "prisma db seed",
-    "test": "tsx --test src/app.test.ts",
+    "test": "tsx --test src/app.test.ts src/lib/validation.test.ts",
     "postinstall": "prisma skills sync || exit 0"
   },
   "keywords": [],

@@ -446,6 +446,21 @@
   cursor: pointer;
 }
 
+/* animações desligadas no aparelho: o botão diz o que faz */
+.scenery-start {
+  width: auto;
+  padding: 0 18px 0 16px;
+
+  grid-auto-flow: column;
+  gap: 8px;
+
+  border-color: var(--ink);
+  border-radius: 22px;
+
+  font: inherit;
+  font-weight: 600;
+}
+
 .page-header,
 .technical-files-header {
   min-height: min(400px, 46vh);

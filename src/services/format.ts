@@ -16,8 +16,10 @@ export function formatDate(date: string) {
 /** Dia, mês curto e dia da semana, para o canhoto do ingresso. */
 export function dateParts(date: string) {
   const day = new Date(`${date.slice(0, 10)}T12:00`);
+  const valid = !Number.isNaN(day.getTime());
+  // data quebrada vira vazio, em vez de "Invalid Date" no ingresso
   const part = (options: Intl.DateTimeFormatOptions) =>
-    day.toLocaleDateString("pt-BR", options).replace(".", "");
+    valid ? day.toLocaleDateString("pt-BR", options).replace(".", "") : "";
 
   return {
     day: part({ day: "2-digit" }),

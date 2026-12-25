@@ -14,6 +14,21 @@ const app = express();
 
 const SONG_STATUSES = ["Pronta", "Ensaiando", "Nova", "Pausada"];
 
+// Mesmos tamanhos que o formulário de música usa.
+const SONG_TEXT_LIMITS: Record<string, number> = {
+  title: 120,
+  artist: 120,
+  key: 20,
+};
+
+function songTextTooLong(fields: Record<string, unknown>) {
+  return Object.entries(SONG_TEXT_LIMITS).find(
+    ([field]) =>
+      typeof fields[field] === "string" &&
+      (fields[field] as string).trim().length > SONG_TEXT_LIMITS[field]
+  )?.[0];
+}
+
 // em produção o site sai daqui também, assim o cookie funciona sem CORS
 const WEB_DIST = path.resolve(__dirname, "../../dist");
 const SERVE_WEB =
@@ -148,6 +163,15 @@ app.post("/api/songs", async (request, response) => {
       }
     }
 
+    const tooLong = songTextTooLong({ title, artist, key });
+
+    if (tooLong) {
+      response.status(400).json({
+        error: `${tooLong} deve ter no máximo ${SONG_TEXT_LIMITS[tooLong]} caracteres.`,
+      });
+      return;
+    }
+
     for (const [field, value] of Object.entries({ bpm, duration })) {
       if (
         value !== undefined &&
@@ -246,6 +270,15 @@ app.put("/api/songs/:id", async (request, response) => {
         }
         Object.assign(data, { [field]: optionalText(value) });
       }
+    }
+
+    const tooLong = songTextTooLong({ title, artist, key });
+
+    if (tooLong) {
+      response.status(400).json({
+        error: `${tooLong} deve ter no máximo ${SONG_TEXT_LIMITS[tooLong]} caracteres.`,
+      });
+      return;
     }
 
     for (const [field, value] of Object.entries({

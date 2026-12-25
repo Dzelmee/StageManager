@@ -46,7 +46,10 @@ export function clearStageCache() {
 
 export function getStagePosition(showId: number): number {
   const saved = read(`${POSITION_PREFIX}${showId}`);
-  return typeof saved === "number" && Number.isInteger(saved) ? saved : 0;
+  // valor negativo (cache corrompido) cairia fora da lista de músicas
+  return typeof saved === "number" && Number.isInteger(saved) && saved >= 0
+    ? saved
+    : 0;
 }
 
 export function saveStagePosition(showId: number, position: number) {

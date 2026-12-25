@@ -1174,6 +1174,8 @@ useEffect(() => {
 
                   type="text"
 
+                  maxLength={120}
+
                   autoFocus
 
                   placeholder="Ex: Faint"
@@ -1233,6 +1235,8 @@ useEffect(() => {
                 <input id="song-artist"
 
                   type="text"
+
+                  maxLength={120}
 
                   placeholder="Ex: Linkin Park"
 
@@ -1353,6 +1357,8 @@ useEffect(() => {
                   <input id="song-key"
 
                     type="text"
+
+                    maxLength={20}
 
                     placeholder="Ex: C#m"
 

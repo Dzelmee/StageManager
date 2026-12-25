@@ -184,6 +184,7 @@ function longDate(date: string) {
 
 function countdown(date: string) {
   const days = daysUntil(date);
+  if (Number.isNaN(days)) return "";
   if (days <= 0) return "É hoje";
   return days === 1 ? "É amanhã" : `Faltam ${days} dias`;
 }

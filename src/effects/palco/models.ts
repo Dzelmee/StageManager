@@ -24,7 +24,8 @@ export type SceneName =
   | "piano"
   | "guitarra"
   | "microfones"
-  | "cabos";
+  | "cabos"
+  | "camarim";
 
 export type Material = {
   color: Vec3;
@@ -50,6 +51,8 @@ export type SceneModel = {
   spots?: boolean;
   curtain?: boolean;
   flecks?: number;
+  /** de onde saem os raios do globo */
+  rays?: Vec3;
   /** altura da peça, para enquadrar em tela estreita */
   tall?: number;
 };
@@ -61,7 +64,7 @@ const BRASS: Material = { color: [0.9, 0.6, 0.26], rough: 0.32, metal: 1 };
 const RUBBER: Material = { color: [0.03, 0.028, 0.03], rough: 0.7 };
 const WINE: Material = { color: [0.26, 0.012, 0.03], rough: 0.25, coat: 1 };
 const IVORY: Material = { color: [0.86, 0.8, 0.7], rough: 0.32, coat: 0.6 };
-const SKIN: Material = { color: [0.8, 0.75, 0.68], rough: 0.6 };
+const SKIN: Material = { color: [0.42, 0.38, 0.33], rough: 0.6 };
 const WOOD: Material = { color: [0.24, 0.07, 0.035], rough: 0.35, coat: 0.7 };
 const EBONY: Material = { color: [0.05, 0.028, 0.022], rough: 0.42 };
 const FELT: Material = { color: [0.5, 0.02, 0.05], rough: 0.95 };
@@ -71,6 +74,7 @@ const VINYL: Material = { color: [0.012, 0.011, 0.012], rough: 0.28, kind: 3 };
 const SUNBURST: Material = { color: [1, 1, 1], rough: 0.3, coat: 1, kind: 4 };
 
 const CROWD: Material = { color: [0, 0, 0], rough: 1, kind: 8 };
+const PHONE: Material = { color: [0, 0, 0], rough: 1, glow: [0.6, 0.36, 0.3], kind: 11 };
 const BULB: Material = { color: [0.3, 0.2, 0.12], rough: 0.4, glow: [3.4, 1.9, 0.85], kind: 9 };
 
 export const FLOOR_LOOK: Material = {
@@ -349,6 +353,8 @@ function crowd(): Part[] {
       }
       const arms: Geometry[] = [];
       const raised = chance(id + 21);
+      const turn: Vec3 = [0, chance(id + 2) - 0.5, 0];
+      const films = raised > 0.42 && raised < 0.56;
 
       if (raised > 0.42) {
         for (const side of raised > 0.72 ? [-1, 1] : [1]) {
@@ -361,7 +367,7 @@ function crowd(): Part[] {
             tube([[side * 0.43, 0.06, -0.05], [side * (lean + 0.05), reach * 0.62, -0.08], hand], 0.036, 10),
             stretch(move(sphere(0.047, 12, 8), [side * lean, (reach + 0.05) / 1.25, -0.1]), [1, 1.25, 1]),
             // indicador e mindinho para cima
-            ...(chance(id + 50) > 0.45
+            ...(!films && chance(id + 50) > 0.45
               ? [-0.032, 0.032].map((x) =>
                   tube([[side * lean + x, reach + 0.07, -0.1], [side * lean + x * 1.35, reach + 0.17, -0.1]], 0.012, 6)
                 )
@@ -370,7 +376,13 @@ function crowd(): Part[] {
         }
       }
 
-      people.push({ shape: move(join(body, ...arms), [x, y, z], [0, chance(id + 2) - 0.5, 0]), look: CROWD, group });
+      people.push({ shape: move(join(body, ...arms), [x, y, z], turn), look: CROWD, group });
+
+      if (films) {
+        // filmando: a tela fica virada para quem segura
+        const phone = move(box(0.21, 0.12, 0.016, 0.006), [0.36, 0.68, -0.08], [-0.12, 0, 0.05]);
+        people.push({ shape: move(phone, [x, y, z], turn), look: PHONE, group });
+      }
     }
   }
 
@@ -402,15 +414,11 @@ function stage(): Part[] {
     ),
     ...set(drum(0.32, 0.5, WINE), [0.92, 0.88, -1.25]),
     ...set(drum(0.26, 0.17, CHROME), [-0.82, 1.08, -1.05], [0.1, 0, 0]),
-    {
-      shape: join(
-        move(cymbal(0.46), [-1.28, 2.06, -1.45], [0.34, 0, -0.2]),
-        move(cymbal(0.52), [1.25, 2.2, -1.55], [0.34, 0, 0.2]),
-        move(cymbal(0.28), [-1.26, 1.34, -0.95]),
-        move(cymbal(0.28), [-1.26, 1.3, -0.95], [Math.PI, 0, 0])
-      ),
-      look: BRASS,
-    },
+    // cada prato balança por conta própria (ver a pose do palco)
+    { shape: cymbal(0.46), look: BRASS, group: 4 },
+    { shape: cymbal(0.52), look: BRASS, group: 5 },
+    { shape: cymbal(0.28), look: BRASS, group: 6 },
+    { shape: move(cymbal(0.28), [-1.26, 1.3, -0.95], [Math.PI, 0, 0]), look: BRASS },
     {
       shape: join(
         pole(-1.28, -1.45, 0.45, 2.05),
@@ -518,7 +526,7 @@ function mirrorBall(): Part[] {
       const angle = (i / count) * Math.PI * 2;
       // cada espelhinho colado um tiquinho torto, como no de verdade
       const wobble = (seed: number) =>
-        (((Math.sin((row * 57 + i) * seed) * 9999) % 1) * 0.09);
+        (((Math.sin((row * 57 + i) * seed) * 9999) % 1) * 0.05);
       const width = ((Math.cos(middle) * radius * Math.PI * 2) / count) * 0.94;
       return move(
         tile(width, ((radius * Math.PI) / rows) * 0.93),
@@ -527,16 +535,78 @@ function mirrorBall(): Part[] {
           Math.sin(middle) * radius,
           Math.cos(angle) * Math.cos(middle) * radius,
         ],
-        [angle + wobble(12.9), -middle + wobble(78.2), 0]
+        [-middle + wobble(12.9), angle + wobble(78.2), 0]
       );
     });
   });
 
   return [
-    { shape: tiles, look: { color: [0.95, 0.9, 0.86], rough: 0.05, metal: 1 }, group: 1 },
+    { shape: tiles, look: { color: [0.95, 0.9, 0.86], rough: 0.12, metal: 1, kind: 10 }, group: 1 },
     { shape: sphere(radius - 0.02, 40, 24), look: RUBBER, group: 1 },
     { shape: move(cylinder(0.2, 0.14, 32, 0.03), [0, radius + 0.05, 0]), look: GOLD, group: 1 },
     { shape: move(cylinder(0.018, 4, 10), [0, radius + 2, 0]), look: CHROME, group: 1 },
+  ];
+}
+
+// mesa de camarim: espelho com lâmpadas, fone e microfone largado
+function dressingRoom(): Part[] {
+  const [w, h] = [2.9, 2.1];
+  const middle = 1.98;
+  const bulbs: Vec3[] = [
+    ...Array.from({ length: 7 }, (_, i): Vec3 => [(i / 6 - 0.5) * w, middle + h / 2, -0.62]),
+    ...[-1, 1].flatMap((side) =>
+      Array.from({ length: 4 }, (_, i): Vec3 => [(side * w) / 2, middle + h / 2 - (i + 1) * 0.46, -0.62])
+    ),
+  ];
+  const band = curve<Vec3>(
+    [[-0.43, 0, 0], [-0.45, 0.3, 0], [-0.3, 0.62, 0], [0, 0.74, 0], [0.3, 0.62, 0], [0.45, 0.3, 0], [0.43, 0, 0]],
+    8
+  );
+  const cup = (radius: number, depth: number, x: number) =>
+    [-1, 1].map((side) => move(cylinder(radius, depth, 36, 0.03), [side * x, -0.05, 0], [0, 0, QUARTER]));
+
+  const headphones: Part[] = [
+    { shape: join(tube(band, 0.055, 16), ...cup(0.25, 0.12, 0.47)), look: LACQUER },
+    { shape: join(...cup(0.23, 0.13, 0.36)), look: FELT },
+    { shape: join(...cup(0.15, 0.02, 0.54), ...cup(0.256, 0.02, 0.43)), look: GOLD },
+  ];
+
+  return [
+    { shape: move(box(4.6, 0.16, 1.9, 0.05), [0, 0.72, 0]), look: LACQUER },
+    { shape: move(box(4.62, 0.025, 1.92, 0.01), [0, 0.67, 0]), look: GOLD },
+    {
+      shape: repeat(4, (i) =>
+        move(cylinder(0.05, 0.66, 20, 0.01), [i % 2 ? 2.05 : -2.05, 0.33, i < 2 ? 0.72 : -0.72])
+      ),
+      look: GOLD,
+    },
+    { shape: move(box(w + 0.42, h + 0.4, 0.16, 0.07), [0, middle, -0.78]), look: WINE },
+    { shape: move(box(w - 0.3, h - 0.3, 0.06, 0.02), [0, middle - 0.02, -0.7]), look: GOLD },
+    {
+      shape: move(box(w - 0.38, h - 0.38, 0.06, 0.02), [0, middle - 0.02, -0.68]),
+      look: { color: [0.62, 0.55, 0.53], rough: 0.05, metal: 1 },
+    },
+    { shape: join(...bulbs.map((at) => move(sphere(0.085, 20, 12), at))), look: { ...BULB, glow: [2.5, 1.5, 0.75], kind: 0 } },
+    {
+      shape: join(...bulbs.map(([x, y]) => move(cylinder(0.06, 0.06, 20, 0.01), [x, y, -0.69], [QUARTER, 0, 0]))),
+      look: GOLD,
+    },
+    // em pé, apoiado nas conchas
+    ...set(headphones, [-0.62, 1.08, 0.15], [-0.2, 0.55, 0], 0.92),
+    ...set(microphone(), [0.55, 0.935, 0.42], [QUARTER, 0, -1.15], 0.48),
+    { shape: move(cylinder(0.19, 0.3, 36, 0.02), [1.55, 0.95, -0.1]), look: { ...CHROME, color: [0.5, 0.42, 0.38] } },
+    // baquetas no copo
+    {
+      shape: join(
+        ...([[0.12, 0.1], [-0.16, 0.05], [0.02, -0.2]] as const).map(([lean, back]) =>
+          tube([[1.55, 0.84, -0.1], [1.55 + lean * 1.3, 1.85, -0.1 + back]], 0.026, 12)
+        ),
+        ...([[0.12, 0.1], [-0.16, 0.05], [0.02, -0.2]] as const).map(([lean, back]) =>
+          stretch(move(sphere(0.045, 14, 10), [1.55 + lean * 1.3, 1.87 / 1.4, -0.1 + back]), [1, 1.4, 1])
+        )
+      ),
+      look: { ...WOOD, color: [0.55, 0.3, 0.14] },
+    },
   ];
 }
 
@@ -598,6 +668,16 @@ function pressed(key: number, time: number) {
 }
 
 export const SCENES: Record<SceneName, SceneModel> = {
+  camarim: {
+    parts: dressingRoom,
+    pose: () => [place()],
+    tall: 4,
+    eye: [1.3, 2.3, 7],
+    target: [0, 1.6, 0],
+    key: [3.5, 6, 5],
+    keyPower: 1.1,
+    studio: 1,
+  },
   palco: {
     parts: stage,
     pose: (time) => [
@@ -605,6 +685,10 @@ export const SCENES: Record<SceneName, SceneModel> = {
       ...[0, 1, 2].map((i) =>
         place([Math.sin(time * 0.9 + i * 2) * 0.05, Math.abs(Math.sin(time * 1.5 + i * 1.1)) * 0.07, 0])
       ),
+      place([-1.28, 2.06, -1.45], [0.34 + Math.sin(time * 2.6) * 0.07, 0, -0.2 + Math.sin(time * 2.1) * 0.05]),
+      place([1.25, 2.2, -1.55], [0.34 + Math.sin(time * 2.3 + 2) * 0.08, 0, 0.2 + Math.sin(time * 1.9 + 1) * 0.05]),
+      // chimbal abre e fecha no tempo
+      place([-1.26, 1.34 + Math.max(0, Math.sin(time * 4.2)) * 0.035, -0.95]),
     ],
     tall: 5.4,
     eye: [0, 2.35, 9.2],
@@ -633,6 +717,7 @@ export const SCENES: Record<SceneName, SceneModel> = {
     keyPower: 1.2,
     studio: 1.15,
     flecks: 1,
+    rays: [0, 2.35, 0],
   },
   piano: {
     parts: piano,

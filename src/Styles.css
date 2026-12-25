@@ -424,35 +424,12 @@ button {
 }
 
 @media (max-width: 720px) {
-  .sidebar {
-    width: 72px;
-
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  .logo {
-    padding: 0;
-
-    justify-content: center;
-  }
-
-  .menu-item {
-    justify-content: center;
-
-    font-size: 0;
-  }
-
-  .stage-mode-button {
-    font-size: 0;
-  }
-
   .main-content {
-    width: calc(100% - 72px);
+    width: 100%;
 
-    margin-left: 72px;
+    margin-left: 0;
 
-    padding: 25px 20px;
+    padding: 25px 20px calc(104px + env(safe-area-inset-bottom));
   }
 
   .page-header {
@@ -4525,33 +4502,6 @@ button.danger:hover {
 }
 
 @media (max-width: 720px) {
-  .sidebar {
-    overflow-y: auto;
-  }
-
-  .sidebar-user {
-    flex-direction: column;
-
-    gap: 8px;
-  }
-
-  .sidebar-user-main {
-    justify-content: center;
-
-    padding: 6px;
-
-    width: 100%;
-  }
-
-  .sidebar-user-text {
-    display: none;
-  }
-
-  .sidebar-logout {
-    width: 100%;
-    height: 28px;
-  }
-
   .auth-card {
     padding: 28px 20px 22px;
   }

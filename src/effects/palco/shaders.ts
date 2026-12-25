@@ -111,6 +111,18 @@ vec3 studio(vec3 d, float rough) {
   return c * uStudio;
 }
 
+// no globo cada espelhinho pega um refletor diferente do salão
+vec3 room(vec3 d) {
+  vec2 g = vec2(atan(d.z, d.x) * 5.0, asin(clamp(d.y, -1.0, 1.0)) * 6.0);
+  vec2 cell = floor(g);
+  float pick = hash(cell);
+  float lamp = step(0.66, pick) * smoothstep(0.5, 0.12, length(fract(g) - 0.5));
+  vec3 tint = pick > 0.93 ? vec3(1.0, 0.95, 0.88) : pick > 0.8 ? vec3(1.0, 0.6, 0.28) : vec3(0.85, 0.1, 0.2);
+  vec3 c = mix(vec3(0.05, 0.012, 0.016), vec3(0.2, 0.07, 0.06), smoothstep(-0.7, 0.9, d.y));
+  c += vec3(0.24, 0.17, 0.12) * smoothstep(0.1, 0.9, dot(d, normalize(vec3(0.7, 0.4, 0.6))));
+  return c + tint * lamp * 1.7;
+}
+
 float shadow() {
   vec3 p = vShadow.xyz / vShadow.w * 0.5 + 0.5;
   if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0) return 1.0;
@@ -213,7 +225,7 @@ void main() {
 
   vec3 diffuse = vec3(0.075, 0.055, 0.06) * (0.65 + 0.35 * n.y) * (0.4 + uStudio);
   diffuse += vec3(1.0, 0.85, 0.68) * max(dot(n, toKey), 0.0) * lit * uKeyPower;
-  vec3 shine = studio(bounce, rough) * fresnel;
+  vec3 shine = (uKind == 10 ? room(bounce) : studio(bounce, rough)) * fresnel;
 
   if (dot(tangent, tangent) > 0.0) {
     float th = dot(tangent, h);
@@ -251,7 +263,7 @@ void main() {
     // plateia contra a luz: só o contorno acende
     vec3 stage = vec3(0.12, 0.06, 0.045);
     for (int i = 0; i < ${LIGHTS}; i++) stage += uLightColor[i] * 0.13;
-    result = vec3(0.003, 0.0015, 0.002) + stage * pow(1.0 - nv, 3.0) * smoothstep(0.05, 0.9, n.y) * 1.7;
+    result = vec3(0.003, 0.0015, 0.002) + stage * pow(1.0 - nv, 2.6) * smoothstep(0.0, 0.9, n.y) * 1.25;
   }
   if (uKind == 9) {
     // lâmpadas do arco, com a luz correndo devagar
@@ -285,7 +297,8 @@ void main() {
   result = min(result, vec3(2.8));
 
   if (uMirror < 0.0) result *= 0.62 * smoothstep(3.4, 0.0, vPosition.y);
-  color = vec4(result, 1.0);
+  // alfa zero marca o que está perto da câmera e sai desfocado no final
+  color = vec4(result, uKind == 8 || uKind == 11 ? 0.0 : 1.0);
 }`;
 
 export const DEPTH_VERTEX = `${HEADER}
@@ -433,15 +446,18 @@ uniform float uCut;
 out vec4 color;
 void main() {
   vec3 sum = vec3(0.0);
+  float focus = 0.0;
   float total = 0.0;
   for (int i = -5; i <= 5; i++) {
     float weight = exp(-float(i * i) * 0.11);
-    vec3 c = clamp(texture(uImage, vUv + uStep * float(i)).rgb, 0.0, 30.0);
+    vec4 here = texture(uImage, vUv + uStep * float(i));
+    vec3 c = clamp(here.rgb, 0.0, 30.0);
     float light = max(c.r, max(c.g, c.b));
     sum += c * (uCut > 0.0 ? smoothstep(uCut, uCut + 0.7, light) : 1.0) * weight;
+    focus += here.a * weight;
     total += weight;
   }
-  color = vec4(sum / total, 1.0);
+  color = vec4(sum, focus) / total;
 }`;
 
 export const FINAL_FRAGMENT = `${HEADER}
@@ -449,12 +465,19 @@ in vec2 vUv;
 uniform sampler2D uImage;
 uniform sampler2D uNear;
 uniform sampler2D uWide;
+uniform sampler2D uSoft;
+uniform float uDepth;
 uniform vec3 uPage;
 uniform float uExposure;
 uniform float uTime;
 out vec4 color;
 void main() {
   vec3 c = texture(uImage, vUv).rgb;
+  if (uDepth > 0.0) {
+    // quem está perto da câmera fica fora de foco, como numa foto do show
+    vec4 soft = texture(uSoft, vUv);
+    c = mix(c, soft.rgb, smoothstep(0.12, 0.6, 1.0 - soft.a));
+  }
   c += texture(uNear, vUv).rgb * 0.45 + texture(uWide, vUv).rgb * 0.55;
   c *= uExposure;
   c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0);

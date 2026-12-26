@@ -490,6 +490,7 @@ function Members() {
                     type="email"
                     autoComplete="off"
                     placeholder="email@banda.com"
+                    maxLength={254}
                     value={form.email}
                     onChange={(event) =>
                       setForm({
@@ -509,6 +510,7 @@ function Members() {
                     type="tel"
                     autoComplete="off"
                     placeholder="(21) 99999-9999"
+                    maxLength={40}
                     value={form.phone}
                     onChange={(event) =>
                       setForm({
@@ -584,6 +586,7 @@ function Members() {
                   id="member-notes"
                   className="form-textarea"
                   placeholder="Informações adicionais..."
+                  maxLength={2000}
                   value={form.notes}
                   onChange={(event) =>
                     setForm({

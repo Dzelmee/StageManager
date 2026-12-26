@@ -491,6 +491,7 @@ function Equipment() {
                     type="text"
                     autoFocus
                     placeholder="Ex: Shure SM58"
+                    maxLength={120}
                     value={form.name}
                     onChange={(event) =>
                       setForm({
@@ -514,6 +515,7 @@ function Equipment() {
                     id="equipment-category"
                     type="text"
                     placeholder="Ex: Microfone"
+                    maxLength={60}
                     value={form.category}
                     onChange={(event) =>
                       setForm({
@@ -638,6 +640,7 @@ function Equipment() {
                   id="equipment-notes"
                   className="form-textarea"
                   placeholder="Modelo, patrimônio, case, cabos necessários..."
+                  maxLength={2000}
                   value={form.notes}
                   onChange={(event) =>
                     setForm({

@@ -351,6 +351,7 @@ function Profile() {
               <label htmlFor="profile-name">Nome</label>
               <input
                 id="profile-name"
+                autoComplete="name"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 minLength={2}
@@ -384,6 +385,7 @@ function Profile() {
               <label htmlFor="profile-avatar">Foto (URL HTTPS)</label>
               <input
                 id="profile-avatar"
+                inputMode="url"
                 value={avatarUrl}
                 onChange={(event) => setAvatarUrl(event.target.value)}
                 placeholder="https://..."

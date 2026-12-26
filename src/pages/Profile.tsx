@@ -387,6 +387,7 @@ function Profile() {
                 value={avatarUrl}
                 onChange={(event) => setAvatarUrl(event.target.value)}
                 placeholder="https://..."
+                maxLength={500}
               />
             </div>
 

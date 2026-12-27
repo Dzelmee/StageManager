@@ -844,6 +844,7 @@ function Shows({
                   id="show-form-duration"
                     type="number"
                     min="1"
+                    max="2147483647"
                     step="1"
                     placeholder="60"
                     value={

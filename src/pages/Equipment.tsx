@@ -543,6 +543,7 @@ function Equipment() {
                     id="equipment-quantity"
                     type="number"
                     min="1"
+                    max="2147483647"
                     step="1"
                     value={form.quantity}
                     onChange={(event) =>

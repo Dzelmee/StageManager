@@ -46,7 +46,10 @@ export function todayIso() {
 
 // 3:42 ou 1:02:05
 export function formatSeconds(totalSeconds: number) {
-  const safe = Math.max(0, Math.floor(totalSeconds));
+  // NaN ou Infinity viravam "NaN:NaN" na tela
+  const safe = Number.isFinite(totalSeconds)
+    ? Math.max(0, Math.floor(totalSeconds))
+    : 0;
   const hours = Math.floor(safe / 3600);
   const minutes = Math.floor((safe % 3600) / 60);
   const seconds = String(safe % 60).padStart(2, "0");
@@ -58,7 +61,9 @@ export function formatSeconds(totalSeconds: number) {
 
 // 4h 03m ou 12 min
 export function formatTotal(totalSeconds: number) {
-  const totalMinutes = Math.round(totalSeconds / 60);
+  const totalMinutes = Number.isFinite(totalSeconds)
+    ? Math.max(0, Math.round(totalSeconds / 60))
+    : 0;
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
 

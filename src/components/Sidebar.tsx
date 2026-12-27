@@ -1,4 +1,4 @@
-import { useRef, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import {
   CalendarDays,
   FileText,
@@ -83,6 +83,8 @@ function StageButton({ page, setPage }: SidebarProps) {
 
 function UserCard({ page, setPage }: SidebarProps) {
   const { user, logout } = useAuth();
+  // guarda a URL que falhou, assim uma foto nova volta a ser tentada
+  const [brokenAvatar, setBrokenAvatar] = useState("");
   if (!user) return null;
 
   return (
@@ -95,8 +97,12 @@ function UserCard({ page, setPage }: SidebarProps) {
         title="Abrir perfil"
       >
         <span className="sidebar-avatar">
-          {user.avatarUrl ? (
-            <img src={user.avatarUrl} alt="" />
+          {user.avatarUrl && user.avatarUrl !== brokenAvatar ? (
+            <img
+              src={user.avatarUrl}
+              alt=""
+              onError={() => setBrokenAvatar(user.avatarUrl ?? "")}
+            />
           ) : (
             initials(user.name) || <UserRound size={16} />
           )}

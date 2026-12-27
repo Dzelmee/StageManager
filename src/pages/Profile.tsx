@@ -43,6 +43,8 @@ function Profile() {
   const [name, setName] = useState(user?.name ?? "");
   const [instrument, setInstrument] = useState(user?.instrument ?? "");
   const [avatarUrl, setAvatarUrl] = useState(user?.avatarUrl ?? "");
+  // guarda a URL que falhou, assim uma foto nova volta a ser tentada
+  const [brokenAvatar, setBrokenAvatar] = useState("");
   const [marketingOptIn, setMarketingOptIn] = useState(
     user?.marketingOptIn ?? false
   );
@@ -291,8 +293,12 @@ function Profile() {
 
       <section className="profile-hero panel">
         <div className="profile-avatar">
-          {user.avatarUrl ? (
-            <img src={user.avatarUrl} alt="" />
+          {user.avatarUrl && user.avatarUrl !== brokenAvatar ? (
+            <img
+              src={user.avatarUrl}
+              alt=""
+              onError={() => setBrokenAvatar(user.avatarUrl ?? "")}
+            />
           ) : (
             <span>{initials(user.name) || "S"}</span>
           )}

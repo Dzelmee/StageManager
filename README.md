@@ -268,8 +268,9 @@ npm test
 
 Defina `TEST_DATABASE_URL` se quiser usar outro banco de teste.
 
-Os testes dos helpers de validação (`server/src/lib/validation.test.ts`) não
-usam banco e rodam junto com os de integração no `npm test`.
+Os testes dos helpers de validação (`server/src/lib/validation.test.ts`) e do
+leitor de `SMTP_URL` (`server/src/auth/smtpUrl.test.ts`) não usam banco e rodam
+junto com os de integração no `npm test`.
 
 ## Dados guardados no navegador
 

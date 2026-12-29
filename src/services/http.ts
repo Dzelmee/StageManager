@@ -82,7 +82,13 @@ async function request<T>(
     return undefined as T;
   }
 
-  return (await response.json()) as T;
+  try {
+    return (await response.json()) as T;
+  } catch {
+    // proxy ou página de erro respondendo 200 com HTML: sem isso a tela
+    // mostraria "Unexpected token '<'"
+    throw new ApiError(response.status, "Resposta inesperada do servidor.");
+  }
 }
 
 /**

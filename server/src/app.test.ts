@@ -756,6 +756,40 @@ describe("POST /api/shows", () => {
     assert.equal(response.body.venue, "Arena");
     assert.equal(response.body.status, "Planejado");
   });
+
+  it("responde 400 quando nome, local, cidade ou observações passam do limite", async () => {
+    const { cookie } = await registerAccount();
+    const valid = { name: "Festival", venue: "Arena", date: "2026-12-20" };
+
+    const tooLong = [
+      { name: "a".repeat(121) },
+      { venue: "a".repeat(121) },
+      { city: "a".repeat(81) },
+      { notes: "a".repeat(2001) },
+    ];
+
+    for (const extra of tooLong) {
+      const body = { ...valid, ...extra };
+      const response = await api(
+        "/api/shows",
+        { method: "POST", body: JSON.stringify(body) },
+        cookie
+      );
+
+      assert.equal(response.status, 400, Object.keys(extra)[0]);
+    }
+
+    const atLimit = await api(
+      "/api/shows",
+      {
+        method: "POST",
+        body: JSON.stringify({ ...valid, name: "a".repeat(120) }),
+      },
+      cookie
+    );
+
+    assert.equal(atLimit.status, 201);
+  });
 });
 
 describe("POST /api/setlists", () => {
@@ -849,6 +883,40 @@ describe("PUT /api/shows/:id", () => {
     assert.equal(updated.body.loadIn, "16:00");
     assert.equal(updated.body.soundcheck, "18:00");
     assert.equal(updated.body.duration, 90);
+  });
+
+  it("responde 400 quando o texto passa do limite e não altera o show", async () => {
+    const { cookie } = await registerAccount();
+
+    const created = await api<{ id: number }>(
+      "/api/shows",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          name: "Show original",
+          venue: "Palco A",
+          date: "2026-12-01T20:00:00.000Z",
+        }),
+      },
+      cookie
+    );
+
+    const response = await api(
+      `/api/shows/${created.body.id}`,
+      { method: "PUT", body: JSON.stringify({ notes: "a".repeat(2001) }) },
+      cookie
+    );
+
+    assert.equal(response.status, 400);
+
+    const shows = await api<{ id: number; notes: string | null }[]>(
+      "/api/shows",
+      {},
+      cookie
+    );
+    const show = shows.body.find((item) => item.id === created.body.id);
+
+    assert.equal(show?.notes, null);
   });
 });
 

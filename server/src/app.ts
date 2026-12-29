@@ -29,6 +29,26 @@ function songTextTooLong(fields: Record<string, unknown>) {
   )?.[0];
 }
 
+// Mesmos tamanhos que o formulário de show usa.
+const SHOW_TEXT_LIMITS = {
+  name: { label: "Nome", max: 120 },
+  venue: { label: "Local", max: 120 },
+  city: { label: "Cidade", max: 80 },
+  notes: { label: "Observações", max: 2000 },
+};
+
+function showTextTooLong(fields: Record<string, unknown>) {
+  for (const [field, { label, max }] of Object.entries(SHOW_TEXT_LIMITS)) {
+    const value = fields[field];
+
+    if (typeof value === "string" && value.trim().length > max) {
+      return `${label} deve ter no máximo ${max} caracteres.`;
+    }
+  }
+
+  return null;
+}
+
 // em produção o site sai daqui também, assim o cookie funciona sem CORS
 const WEB_DIST = path.resolve(__dirname, "../../dist");
 const SERVE_WEB =
@@ -921,6 +941,13 @@ app.post("/api/shows", async (request, response) => {
       }
     }
 
+    const tooLong = showTextTooLong({ name, venue, city, notes });
+
+    if (tooLong) {
+      response.status(400).json({ error: tooLong });
+      return;
+    }
+
     const show = await prisma.show.create({
       data: {
         name: name.trim(),
@@ -1031,6 +1058,13 @@ app.put("/api/shows/:id", async (request, response) => {
         });
         return;
       }
+    }
+
+    const tooLong = showTextTooLong({ name, venue, city, notes });
+
+    if (tooLong) {
+      response.status(400).json({ error: tooLong });
+      return;
     }
 
     const existingShow = await prisma.show.findFirst({

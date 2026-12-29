@@ -807,6 +807,18 @@ describe("POST /api/setlists", () => {
     }
   });
 
+  it("responde 400 quando o nome passa de 200 caracteres", async () => {
+    const { cookie } = await registerAccount();
+
+    const response = await api(
+      "/api/setlists",
+      { method: "POST", body: JSON.stringify({ name: "a".repeat(201) }) },
+      cookie
+    );
+
+    assert.equal(response.status, 400);
+  });
+
   it("responde 404 quando o show é de outra conta", async () => {
     const owner = await registerAccount();
     const other = await registerAccount();

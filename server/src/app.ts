@@ -49,6 +49,9 @@ function showTextTooLong(fields: Record<string, unknown>) {
   return null;
 }
 
+// O app nomeia a setlist como "Setlist — " + nome do show (até 120), com folga.
+const MAX_SETLIST_NAME = 200;
+
 // em produção o site sai daqui também, assim o cookie funciona sem CORS
 const WEB_DIST = path.resolve(__dirname, "../../dist");
 const SERVE_WEB =
@@ -432,6 +435,13 @@ app.post("/api/setlists", async (request, response) => {
     if (typeof name !== "string" || !name.trim()) {
       response.status(400).json({
         error: "O nome da setlist é obrigatório.",
+      });
+      return;
+    }
+
+    if (name.trim().length > MAX_SETLIST_NAME) {
+      response.status(400).json({
+        error: `O nome da setlist deve ter no máximo ${MAX_SETLIST_NAME} caracteres.`,
       });
       return;
     }

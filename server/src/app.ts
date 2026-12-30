@@ -36,6 +36,10 @@ const SHOW_TEXT_LIMITS = {
   venue: { label: "Local", max: 120 },
   city: { label: "Cidade", max: 80 },
   notes: { label: "Observações", max: 2000 },
+  showTime: { label: "Horário do show", max: 40 },
+  loadIn: { label: "Chegada", max: 40 },
+  soundcheck: { label: "Passagem de som", max: 40 },
+  status: { label: "Status", max: 40 },
 };
 
 function showTextTooLong(fields: Record<string, unknown>) {
@@ -952,7 +956,16 @@ app.post("/api/shows", async (request, response) => {
       }
     }
 
-    const tooLong = showTextTooLong({ name, venue, city, notes });
+    const tooLong = showTextTooLong({
+      name,
+      venue,
+      city,
+      showTime,
+      loadIn,
+      soundcheck,
+      status,
+      notes,
+    });
 
     if (tooLong) {
       response.status(400).json({ error: tooLong });
@@ -1071,7 +1084,16 @@ app.put("/api/shows/:id", async (request, response) => {
       }
     }
 
-    const tooLong = showTextTooLong({ name, venue, city, notes });
+    const tooLong = showTextTooLong({
+      name,
+      venue,
+      city,
+      showTime,
+      loadIn,
+      soundcheck,
+      status,
+      notes,
+    });
 
     if (tooLong) {
       response.status(400).json({ error: tooLong });

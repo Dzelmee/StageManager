@@ -519,6 +519,43 @@ describe("limites numéricos", () => {
   });
 });
 
+describe("limites de texto da música", () => {
+  it("responde 400 quando título, artista, tom ou afinação passam do limite", async () => {
+    const { cookie } = await registerAccount();
+
+    const tooLong = [
+      { title: "a".repeat(121) },
+      { artist: "a".repeat(121) },
+      { key: "a".repeat(21) },
+      { tuning: "a".repeat(41) },
+    ];
+
+    for (const extra of tooLong) {
+      const response = await api(
+        "/api/songs",
+        {
+          method: "POST",
+          body: JSON.stringify({ title: "Valida", ...extra }),
+        },
+        cookie
+      );
+
+      assert.equal(response.status, 400, Object.keys(extra)[0]);
+    }
+
+    const atLimit = await api(
+      "/api/songs",
+      {
+        method: "POST",
+        body: JSON.stringify({ title: "Valida", tuning: "a".repeat(40) }),
+      },
+      cookie
+    );
+
+    assert.equal(atLimit.status, 201);
+  });
+});
+
 describe("POST /api/setlists/:id/songs", () => {
   it("recusa a mesma música duas vezes na mesma setlist", async () => {
     const { cookie, user } = await registerAccount();

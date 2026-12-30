@@ -794,7 +794,7 @@ describe("POST /api/shows", () => {
     assert.equal(response.body.status, "Planejado");
   });
 
-  it("responde 400 quando nome, local, cidade ou observações passam do limite", async () => {
+  it("responde 400 quando nome, local, cidade, horários, status ou observações passam do limite", async () => {
     const { cookie } = await registerAccount();
     const valid = { name: "Festival", venue: "Arena", date: "2026-12-20" };
 
@@ -803,6 +803,10 @@ describe("POST /api/shows", () => {
       { venue: "a".repeat(121) },
       { city: "a".repeat(81) },
       { notes: "a".repeat(2001) },
+      { showTime: "a".repeat(41) },
+      { loadIn: "a".repeat(41) },
+      { soundcheck: "a".repeat(41) },
+      { status: "a".repeat(41) },
     ];
 
     for (const extra of tooLong) {

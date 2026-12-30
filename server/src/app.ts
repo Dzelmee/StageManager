@@ -19,6 +19,7 @@ const SONG_TEXT_LIMITS: Record<string, number> = {
   title: 120,
   artist: 120,
   key: 20,
+  tuning: 40,
 };
 
 function songTextTooLong(fields: Record<string, unknown>) {
@@ -186,7 +187,7 @@ app.post("/api/songs", async (request, response) => {
       }
     }
 
-    const tooLong = songTextTooLong({ title, artist, key });
+    const tooLong = songTextTooLong({ title, artist, key, tuning });
 
     if (tooLong) {
       response.status(400).json({
@@ -295,7 +296,7 @@ app.put("/api/songs/:id", async (request, response) => {
       }
     }
 
-    const tooLong = songTextTooLong({ title, artist, key });
+    const tooLong = songTextTooLong({ title, artist, key, tuning });
 
     if (tooLong) {
       response.status(400).json({

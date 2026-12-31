@@ -269,6 +269,13 @@ npm test
 
 Defina `TEST_DATABASE_URL` se quiser usar outro banco de teste.
 
+No frontend, os testes dos formatadores e da busca (`src/services/*.test.ts`)
+não precisam de banco. Na raiz do projeto:
+
+```bash
+npm test
+```
+
 Os testes dos helpers de validação (`server/src/lib/validation.test.ts`) e do
 leitor de `SMTP_URL` (`server/src/auth/smtpUrl.test.ts`) não usam banco e rodam
 junto com os de integração no `npm test`.

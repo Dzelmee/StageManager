@@ -269,8 +269,8 @@ npm test
 
 Defina `TEST_DATABASE_URL` se quiser usar outro banco de teste.
 
-No frontend, os testes dos formatadores e da busca (`src/services/*.test.ts`)
-não precisam de banco. Na raiz do projeto:
+No frontend, os testes dos formatadores, da busca e da cópia local do Modo Palco
+(`src/services/*.test.ts`) não precisam de banco. Na raiz do projeto:
 
 ```bash
 npm test

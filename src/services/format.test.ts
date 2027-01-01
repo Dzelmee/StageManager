@@ -7,6 +7,8 @@ import {
   formatDate,
   formatSeconds,
   formatTotal,
+  daysUntil,
+  todayIso,
 } from "./format.ts";
 
 describe("formatDate", () => {
@@ -86,5 +88,31 @@ describe("formatBytes", () => {
   it("trata NaN e Infinity como 0 KB", () => {
     assert.equal(formatBytes(Number.NaN), "0 KB");
     assert.equal(formatBytes(Number.POSITIVE_INFINITY), "0 KB");
+  });
+});
+
+describe("todayIso", () => {
+  it("devolve a data de hoje no formato AAAA-MM-DD", () => {
+    assert.match(todayIso(), /^\d{4}-\d{2}-\d{2}$/);
+  });
+});
+
+describe("daysUntil", () => {
+  it("dá zero para hoje", () => {
+    assert.equal(daysUntil(todayIso()), 0);
+  });
+
+  it("conta os dias até uma data futura e passados como negativo", () => {
+    const [year, month, day] = todayIso().split("-").map(Number);
+    const shift = (days: number) =>
+      new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
+
+    assert.equal(daysUntil(shift(1)), 1);
+    assert.equal(daysUntil(shift(30)), 30);
+    assert.equal(daysUntil(shift(-2)), -2);
+  });
+
+  it("devolve NaN para data inválida", () => {
+    assert.ok(Number.isNaN(daysUntil("data quebrada")));
   });
 });

@@ -13,6 +13,9 @@ const PAGES = [
   "stage",
 ];
 
+// mesmo teto da coluna Int do banco: acima disso a API responde 400
+const MAX_ID = 2_147_483_647;
+
 type Route = { page: string; showId: number | null };
 
 // ex: #/setlists/12
@@ -22,7 +25,7 @@ function parseHash(): Route {
 
   return {
     page: PAGES.includes(page) ? page : "dashboard",
-    showId: Number.isInteger(showId) && showId > 0 ? showId : null,
+    showId: Number.isInteger(showId) && showId > 0 && showId <= MAX_ID ? showId : null,
   };
 }
 

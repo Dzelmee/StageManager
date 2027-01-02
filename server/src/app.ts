@@ -577,6 +577,14 @@ app.post("/api/setlists/:id/songs", async (request, response) => {
 
     response.status(201).json(item);
   } catch (error) {
+    // duas adições ao mesmo tempo disputam a mesma posição (ou a mesma música)
+    if ((error as { code?: string }).code === "P2002") {
+      response.status(409).json({
+        error: "Outra alteração foi feita na setlist ao mesmo tempo. Tente novamente.",
+      });
+      return;
+    }
+
     console.error("Erro ao adicionar música:", error);
     response.status(500).json({
       error: "Erro ao adicionar música à setlist.",

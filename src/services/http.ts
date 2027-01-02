@@ -73,7 +73,9 @@ async function request<T>(
 
     throw new ApiError(
       response.status,
-      payload?.error ?? `Erro da API (HTTP ${response.status}).`
+      typeof payload?.error === "string"
+        ? payload.error
+        : `Erro da API (HTTP ${response.status}).`
     );
   }
 
